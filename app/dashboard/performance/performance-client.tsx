@@ -50,7 +50,7 @@ function WeightList({ entries }: { entries: { key: string; weight: number }[] })
       {entries.map((entry) => (
         <li key={entry.key} className="px-5 py-3">
           <div className="flex items-baseline justify-between gap-4">
-            <span className="text-sm font-bold text-foreground">{entry.key}</span>
+            <span className="text-sm font-semibold text-foreground">{entry.key}</span>
             <span className="num text-sm text-muted-foreground">
               {(entry.weight * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %
             </span>
@@ -130,7 +130,7 @@ export function PerformanceClient() {
                 onClick={() => setWindowId(entry.id)}
                 aria-pressed={windowId === entry.id}
                 className={cn(
-                  "num shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors",
+                  "shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-micro transition-colors",
                   windowId === entry.id
                     ? "bg-card text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -145,7 +145,7 @@ export function PerformanceClient() {
 
       {!hasEnoughHistory && (
         <Notice>
-          <span className="font-bold text-chart-4">Historique court</span> — {observedDays} jour
+          <span className="font-semibold text-chart-4">Historique court</span> — {observedDays} jour
           {observedDays > 1 ? "s" : ""} observé{observedDays > 1 ? "s" : ""}. En dessous d&apos;une
           trentaine de jours, les ratios annualisés relèvent davantage du bruit que de la mesure.
           Ils sont affichés pour information.
@@ -208,10 +208,10 @@ export function PerformanceClient() {
           <Reveal delay={60}>
             <div className="float-card p-4 sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                <p className="text-micro font-semibold text-faint">
                   Base 100 · contre achat-conservation Bitcoin
                 </p>
-                <div className="flex items-center gap-4 text-[11px] text-muted-foreground" aria-hidden>
+                <div className="flex items-center gap-4 text-micro text-muted-foreground" aria-hidden>
                   <span className="flex items-center gap-1.5">
                     <span className="h-0.5 w-4 rounded-full bg-chart-1" /> Portefeuille
                   </span>
@@ -373,7 +373,7 @@ export function PerformanceClient() {
         </Reveal>
 
         <Reveal delay={60}>
-          <p className="mb-2 mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+          <p className="mb-2 mt-2 text-micro font-semibold text-faint">
             Risque extrême · méthode historique, sans hypothèse de loi normale
           </p>
           <MetricGrid>
@@ -446,7 +446,7 @@ export function PerformanceClient() {
         <div className="grid gap-4 lg:grid-cols-12">
           <Reveal delay={60} className="lg:col-span-7">
             <div className="float-card h-full overflow-hidden">
-              <p className="border-b border-line px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+              <p className="border-b border-line px-5 py-3 text-micro font-semibold text-faint">
                 Répartition par actif
               </p>
               {assetConcentration.weights.length === 0 ? (
@@ -512,19 +512,19 @@ export function PerformanceClient() {
               <table className="w-full border-collapse sm:min-w-[560px]">
                 <thead>
                   <tr className="border-b border-line bg-surface/60">
-                    <th className="py-3 pl-5 pr-4 text-left text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                    <th className="py-3 pl-5 pr-4 text-left text-micro font-semibold text-faint">
                       Actif
                     </th>
-                    <th className="py-3 pr-4 text-right text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                    <th className="py-3 pr-4 text-right text-micro font-semibold text-faint">
                       Poids
                     </th>
-                    <th className="hidden py-3 pr-4 sm:table-cell text-right text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                    <th className="hidden py-3 pr-4 sm:table-cell text-right text-micro font-semibold text-faint">
                       Rendement propre
                     </th>
-                    <th className="py-3 pr-4 text-right text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                    <th className="py-3 pr-4 text-right text-micro font-semibold text-faint">
                       Résultat
                     </th>
-                    <th className="py-3 pr-5 text-right text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                    <th className="py-3 pr-5 text-right text-micro font-semibold text-faint">
                       Part du résultat
                     </th>
                   </tr>
@@ -539,10 +539,10 @@ export function PerformanceClient() {
                         key={row.key}
                         className="border-b border-line transition-colors last:border-b-0 hover:bg-surface/60"
                       >
-                        <td className="py-3 pl-5 pr-4 text-sm font-bold text-foreground">
+                        <td className="py-3 pl-5 pr-4 text-sm font-semibold text-foreground">
                           {row.key}
                           {isDriver && (
-                            <span className="chip chip-violet ml-2 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em]">
+                            <span className="chip chip-violet ml-2 px-2 py-0.5 text-micro">
                               moteur
                             </span>
                           )}
@@ -608,12 +608,12 @@ export function PerformanceClient() {
           ) : (
             <div className="float-card overflow-hidden">
               <div className="border-b border-line px-5 py-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                <p className="text-micro font-semibold text-faint">
                   Corrélation moyenne
                 </p>
                 <p
                   className={cn(
-                    "num mt-1 text-3xl font-semibold tracking-[-0.02em]",
+                    "num mt-1 text-3xl font-semibold",
                     correlation.matrix.averagePairwise > 0.8
                       ? "text-negative"
                       : correlation.matrix.averagePairwise > 0.5
@@ -637,13 +637,13 @@ export function PerformanceClient() {
                 <table className="border-separate border-spacing-1 text-sm">
                   <thead>
                     <tr>
-                      <th className="num sticky left-0 bg-card py-2 pr-3 text-left text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                      <th className="sticky left-0 bg-card py-2 pr-3 text-left text-micro text-muted-foreground">
                         &nbsp;
                       </th>
                       {correlation.matrix.keys.map((key) => (
                         <th
                           key={key}
-                          className="num px-3 py-2 text-center text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
+                          className="px-3 py-2 text-center text-micro text-muted-foreground"
                         >
                           {key}
                         </th>
@@ -683,7 +683,7 @@ export function PerformanceClient() {
               </div>
 
               {correlation.missingSymbols.length > 0 && (
-                <p className="border-t border-line px-5 py-3 text-[11px] text-muted-foreground">
+                <p className="border-t border-line px-5 py-3 text-micro text-muted-foreground">
                   Sans historique : {correlation.missingSymbols.join(" · ")}
                 </p>
               )}
@@ -712,7 +712,7 @@ export function PerformanceClient() {
             <div className="space-y-4">
               {topVenue && topVenue.weight > 0.5 && (
                 <Notice>
-                  <span className="num font-bold text-chart-4">
+                  <span className="num font-semibold text-chart-4">
                     {(topVenue.weight * 100).toFixed(0)} %
                   </span>{" "}
                   de votre portefeuille est conservé sur {topVenue.key}. Une défaillance de cette
@@ -727,7 +727,7 @@ export function PerformanceClient() {
         </Reveal>
       </section>
 
-      <p className="text-center text-[11px] text-faint">
+      <p className="text-center text-micro text-faint">
         Calculs effectués sur {observedDays} jours · rendements neutralisés des apports
       </p>
     </div>

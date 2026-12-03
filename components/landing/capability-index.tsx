@@ -56,7 +56,7 @@ export function CapabilityIndex({ items }: { items: readonly Capability[] }) {
                 className="capability-trigger grid w-full grid-cols-[2.25rem_1fr] items-baseline gap-3 py-5 text-left sm:grid-cols-[3.5rem_1fr_auto] sm:gap-4 sm:py-6"
               >
                 <span className="num text-sm text-faint">{String(index + 1).padStart(2, "0")}</span>
-                <span className="capability-title text-2xl font-bold tracking-[-0.02em] sm:text-[2rem] sm:leading-tight">
+                <span className="capability-title text-2xl font-semibold sm:text-[2rem] sm:leading-tight">
                   {item.title}
                 </span>
                 <span
@@ -94,7 +94,7 @@ export function CapabilityIndex({ items }: { items: readonly Capability[] }) {
                 {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
               </span>
             </div>
-            <p className="mt-10 text-2xl font-bold leading-snug tracking-[-0.015em] text-foreground">
+            <p className="mt-10 text-2xl font-semibold leading-snug text-foreground">
               {current.title}
             </p>
             <p className="mt-4 min-h-[7.5em] text-[17px] leading-relaxed text-muted-foreground">

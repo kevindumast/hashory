@@ -108,7 +108,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
                 />
               </div>
 
-              <main className="flex-1">{children}</main>
+              <main className="reveal-product flex-1">{children}</main>
 
               <BottomNav />
             </div>

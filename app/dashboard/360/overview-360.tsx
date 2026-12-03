@@ -32,7 +32,7 @@ const GRADE_TONE: Record<Grade, string> = {
 
 function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline">
+    <Link href={href} className="inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline">
       {children}
       <ArrowUpRight className="size-3.5" />
     </Link>
@@ -106,13 +106,13 @@ export function Overview360() {
               {lines.map((line) => (
                 <li key={line.id} className="flex items-start gap-4 bg-card px-5 py-4">
                   <span
-                    className={cn("num grid size-10 shrink-0 place-items-center rounded-xl text-lg font-bold", GRADE_TONE[line.grade])}
+                    className={cn("num grid size-10 shrink-0 place-items-center rounded-xl text-lg font-semibold", GRADE_TONE[line.grade])}
                     aria-label={`Note ${line.grade}`}
                   >
                     {line.grade}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-foreground">{line.label}</span>
+                    <span className="block text-sm font-semibold text-foreground">{line.label}</span>
                     <span className="block text-xs leading-relaxed text-muted-foreground">{line.reading}</span>
                   </span>
                 </li>
@@ -122,7 +122,7 @@ export function Overview360() {
         </Reveal>
         {!analytics.hasEnoughHistory && (
           <Notice>
-            <span className="font-bold text-chart-4">Moins de 30 jours d&apos;historique</span> — les ratios de risque sont
+            <span className="font-semibold text-chart-4">Moins de 30 jours d&apos;historique</span> — les ratios de risque sont
             encore du bruit statistique : lisez-les comme des indications.
           </Notice>
         )}
@@ -202,7 +202,7 @@ export function Overview360() {
                           key={label}
                           scope="col"
                           className={cn(
-                            "px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground",
+                            "px-5 py-3 text-micro font-semibold text-muted-foreground",
                             index > 0 && "text-right"
                           )}
                         >
@@ -216,10 +216,10 @@ export function Overview360() {
                       const net = report.netGainLossEur ?? 0;
                       return (
                         <tr key={report.year} className="border-b border-line last:border-b-0 hover:bg-surface">
-                          <td className="num px-5 py-3 text-sm font-bold">{report.year}</td>
+                          <td className="num px-5 py-3 text-sm font-semibold">{report.year}</td>
                           <td className="num px-5 py-3 text-right text-sm text-muted-foreground">{report.events.length}</td>
                           <td className="num px-5 py-3 text-right text-sm">{eur.format(report.totalProceedsEur ?? 0)}</td>
-                          <td className={cn("num px-5 py-3 text-right text-sm font-bold", net >= 0 ? "text-positive" : "text-negative")}>
+                          <td className={cn("num px-5 py-3 text-right text-sm font-semibold", net >= 0 ? "text-positive" : "text-negative")}>
                             {net >= 0 ? "+" : ""}
                             {eur.format(net)}
                           </td>
@@ -307,12 +307,12 @@ export function Overview360() {
                   style={{ width: `${Math.round(readiness.score * 100)}%` }}
                 />
               </div>
-              <span className="num text-sm font-bold">{Math.round(readiness.score * 100)} %</span>
+              <span className="num text-sm font-semibold">{Math.round(readiness.score * 100)} %</span>
             </div>
             <ul className="grid gap-px bg-line sm:grid-cols-2">
               {readiness.checks.map((check) => (
                 <li key={check.id} className="bg-card px-5 py-3">
-                  <p className="flex items-center gap-2 text-sm font-bold text-foreground">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
                     <span
                       className={cn(
                         "size-2 rounded-full",

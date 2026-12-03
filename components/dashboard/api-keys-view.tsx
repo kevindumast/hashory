@@ -41,7 +41,7 @@ export function ApiKeysView() {
       <h1 className="title mt-3 text-3xl text-foreground sm:text-4xl">Clés d&apos;API</h1>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
         Pour lire l&apos;historique d&apos;un wallet, Hashory interroge un service tiers. Vous
-        utilisez <span className="font-bold text-foreground">votre propre clé</span> : c&apos;est
+        utilisez <span className="font-semibold text-foreground">votre propre clé</span> : c&apos;est
         votre crédit qui est consommé, jamais celui d&apos;un autre, et vous pouvez la révoquer à
         tout moment chez le fournisseur. Les offres gratuites suffisent pour un portefeuille
         personnel.
@@ -119,9 +119,9 @@ function ProviderKeyCard({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-bold text-foreground">{provider.label}</h2>
+            <h2 className="text-lg font-semibold text-foreground">{provider.label}</h2>
             {provider.serves.map((source) => (
-              <span key={source} className="chip py-0.5 text-[11px]">
+              <span key={source} className="chip py-0.5 text-micro">
                 {source}
               </span>
             ))}
@@ -165,20 +165,19 @@ function ProviderKeyCard({
           href={provider.signupUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-bold text-violet hover:opacity-80"
+          className="inline-flex items-center gap-1 font-semibold text-violet hover:opacity-80"
         >
           Obtenir une clé gratuite
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
         {saved && (
-          <Button
+          <Button leadingIcon={Trash2}
             type="button"
             variant="ghost"
             size="sm"
             onClick={handleRemove}
             className="text-muted-foreground hover:text-negative"
           >
-            <Trash2 className="h-3.5 w-3.5" />
             Supprimer la clé
           </Button>
         )}

@@ -473,7 +473,7 @@ function ProviderPicker({ onPick, connected }: { onPick: (config: ProviderConfig
             aria-pressed={filter === option.id}
             onClick={() => setFilter(option.id)}
             className={cn(
-              "rounded-full px-3 py-1 text-[11px] font-bold transition-colors",
+              "rounded-full px-3 py-1 text-micro font-semibold transition-colors",
               filter === option.id ? "bg-foreground text-background" : "bg-surface text-muted-foreground hover:text-foreground"
             )}
           >
@@ -504,12 +504,12 @@ function ProviderPicker({ onPick, connected }: { onPick: (config: ProviderConfig
                   <ProviderAvatar id={config.value} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
-                      <span className="truncate text-sm font-bold text-foreground">{config.label}</span>
+                      <span className="truncate text-sm font-semibold text-foreground">{config.label}</span>
                       {connected.has(config.value) && <Check className="size-3.5 shrink-0 text-jade" aria-label="Déjà connecté" />}
                     </span>
-                    <span className="block truncate text-[11px] text-muted-foreground">{config.description}</span>
+                    <span className="block truncate text-micro text-muted-foreground">{config.description}</span>
                   </span>
-                  <span className={cn("chip shrink-0 px-1.5 py-0 text-[10px]", kind.className)}>{kind.label}</span>
+                  <span className={cn("chip shrink-0 px-1.5 py-0 text-micro", kind.className)}>{kind.label}</span>
                 </button>
               </li>
             );
@@ -769,7 +769,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn("max-h-[90dvh] gap-4 overflow-y-auto", step === "pick" ? "sm:max-w-2xl" : "max-w-md")}>
+      <DialogContent size={step === "pick" ? "xl" : "lg"} className="max-h-[90dvh] gap-4 overflow-y-auto">
         {step === "pick" ? (
           <>
             <DialogHeader className="space-y-1">
@@ -800,7 +800,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
               setStep("pick");
               setError(null);
             }}
-            className="inline-flex w-fit items-center gap-1 text-xs font-bold text-muted-foreground hover:text-foreground"
+            className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             Changer de source
@@ -841,7 +841,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                     aria-pressed={kucoinMode === mode}
                     onClick={() => { setKucoinMode(mode); setError(null); }}
                     className={cn(
-                      "num h-9 cursor-pointer text-[11px] uppercase tracking-[0.16em] transition-colors",
+                      "h-9 cursor-pointer text-micro transition-colors",
                       kucoinMode === mode
                         ? "bg-muted/40 text-foreground"
                         : "text-muted-foreground hover:bg-muted/20 hover:text-foreground"
@@ -851,7 +851,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-micro text-muted-foreground leading-tight">
                 {kucoinMode === "file"
                   ? "Tout l'historique, sans clé. À privilégier si KuCoin ne vous est plus accessible ou que votre clé est récente : l'API ne remonte pas au-delà."
                   : "Synchronisation automatique, mais historique limité. Les exports pourront compléter le passé ensuite, sans doublon."}
@@ -870,7 +870,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                   onChange={(event) => setLabel(event.target.value)}
                   className="h-9 text-sm"
                 />
-                <p className="text-[11px] text-muted-foreground leading-tight">
+                <p className="text-micro text-muted-foreground leading-tight">
                   Visible uniquement dans Hashory pour distinguer vos connexions.
                 </p>
               </div>
@@ -1009,7 +1009,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                           </button>
                         )}
                       </div>
-                      {field.helper ? <p className="text-[11px] text-muted-foreground leading-tight">{field.helper}</p> : null}
+                      {field.helper ? <p className="text-micro text-muted-foreground leading-tight">{field.helper}</p> : null}
                     </div>
                   );
                 })
@@ -1047,7 +1047,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                         setAlsoChains((list) => (active ? list.filter((value) => value !== id) : [...list, id]))
                       }
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold transition-colors",
                         active ? "border-jade bg-jade/10 text-jade" : "border-line text-muted-foreground hover:text-foreground"
                       )}
                     >
@@ -1058,7 +1058,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
                   );
                 })}
               </div>
-              <p className="text-[11px] leading-tight text-muted-foreground">
+              <p className="text-micro leading-tight text-muted-foreground">
                 Une adresse 0x… est la même sur toutes les chaînes EVM : cochez celles où vous l&apos;avez utilisée.
               </p>
             </div>
@@ -1067,10 +1067,10 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
           {missingKey ? (
             <div className="rounded-xl bg-violet-soft px-4 py-3 text-xs leading-relaxed text-foreground">
               Ce wallet est lu via {dataProviderLabel(missingKey)}, avec{" "}
-              <span className="font-bold">votre propre clé d&apos;API</span> : c&apos;est votre
+              <span className="font-semibold">votre propre clé d&apos;API</span> : c&apos;est votre
               crédit qui est consommé. Vous pouvez le connecter maintenant ; sa synchronisation
               démarrera une fois la clé ajoutée dans{" "}
-              <Link href="/dashboard/settings/api-keys" className="font-bold text-violet hover:opacity-80">
+              <Link href="/dashboard/settings/api-keys" className="font-semibold text-violet hover:opacity-80">
                 Réglages › Clés d&apos;API
               </Link>
               .
@@ -1136,7 +1136,7 @@ function ConnectProviderDialogInner({ open, onOpenChange }: ConnectProviderDialo
 function ConnectProviderDialogPlaceholder({ open, onOpenChange }: ConnectProviderDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle className="title text-2xl leading-tight">Intégrations indisponibles</DialogTitle>
           <DialogDescription>

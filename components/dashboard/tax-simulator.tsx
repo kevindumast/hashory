@@ -114,12 +114,12 @@ export function TaxSimulator({ index }: { index: string }) {
           l&apos;actif vendu.{" "}
           {isLoading ? null : inLoss ? (
             <>
-              Votre portefeuille est aujourd&apos;hui en <span className="font-bold text-foreground">moins-value fiscale</span>{" "}
+              Votre portefeuille est aujourd&apos;hui en <span className="font-semibold text-foreground">moins-value fiscale</span>{" "}
               : une vente ne déclencherait aucun impôt.
             </>
           ) : (
             <>
-              Aujourd&apos;hui, <span className="num font-bold text-foreground">{share(capitalShare)}</span> de toute vente
+              Aujourd&apos;hui, <span className="num font-semibold text-foreground">{share(capitalShare)}</span> de toute vente
               n&apos;est que la récupération de votre capital.
             </>
           )}
@@ -173,7 +173,7 @@ export function TaxSimulator({ index }: { index: string }) {
                     onClick={() => setMode(entry.id)}
                     aria-pressed={mode === entry.id}
                     className={cn(
-                      "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors",
+                      "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
                       mode === entry.id ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -183,7 +183,7 @@ export function TaxSimulator({ index }: { index: string }) {
               </div>
 
               <div className="min-w-[180px] flex-1">
-                <label htmlFor="tax-amount" className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                <label htmlFor="tax-amount" className="text-micro font-semibold text-faint">
                   {mode === "net" ? "Montant net visé" : "Montant vendu"} (USD)
                 </label>
                 <input
@@ -194,7 +194,7 @@ export function TaxSimulator({ index }: { index: string }) {
                   step={100}
                   value={amount}
                   onChange={(event) => setChosenAmount(Math.max(0, Number(event.target.value)))}
-                  className="num mt-1 w-full border-b border-border bg-transparent pb-1 text-3xl font-semibold tracking-[-0.02em] text-foreground outline-none focus:border-violet"
+                  className="num mt-1 w-full border-b border-border bg-transparent pb-1 text-3xl font-semibold text-foreground outline-none focus:border-violet"
                 />
               </div>
 
@@ -218,7 +218,7 @@ export function TaxSimulator({ index }: { index: string }) {
                     setMode("gross");
                     setChosenAmount(Math.floor(portfolioValue));
                   }}
-                  className="chip cursor-pointer text-xs font-bold transition-colors hover:text-foreground"
+                  className="chip cursor-pointer text-xs font-semibold transition-colors hover:text-foreground"
                 >
                   Tout vendre
                 </button>
@@ -227,7 +227,7 @@ export function TaxSimulator({ index }: { index: string }) {
 
             {result === null ? (
               <p className="border-t border-line bg-surface px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                <span className="font-bold text-chart-4">Objectif hors d&apos;atteinte</span> —{" "}
+                <span className="font-semibold text-chart-4">Objectif hors d&apos;atteinte</span> —{" "}
                 {amount >= portfolioValue ? (
                   // L'impôt n'y est pour rien : le portefeuille entier vaut moins que la somme visée.
                   <>votre portefeuille entier vaut {money(portfolioValue)}, moins que le montant visé.</>
@@ -267,8 +267,8 @@ export function TaxSimulator({ index }: { index: string }) {
 
                 <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line px-5 py-5">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">Vous encaissez</p>
-                    <p className="num mt-1 text-3xl font-bold tracking-[-0.03em] text-foreground">{money(result.net)}</p>
+                    <p className="text-micro font-semibold text-faint">Vous encaissez</p>
+                    <p className="num mt-1 text-3xl font-semibold text-foreground">{money(result.net)}</p>
                   </div>
                   {split && (
                     <div className="w-full max-w-md space-y-2">
@@ -281,7 +281,7 @@ export function TaxSimulator({ index }: { index: string }) {
                         <span className="bg-positive" style={{ width: `${split.gainAfterTax * 100}%` }} />
                         <span className="bg-negative" style={{ width: `${split.tax * 100}%` }} />
                       </div>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground" aria-hidden>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-micro text-muted-foreground" aria-hidden>
                         <span className="flex items-center gap-1.5">
                           <span className="size-2 rounded-full bg-slate/40" /> Capital {share(split.capital)}
                         </span>
@@ -302,7 +302,7 @@ export function TaxSimulator({ index }: { index: string }) {
       )}
 
       {!isLoading && (
-        <p className="text-[11px] leading-relaxed text-faint">
+        <p className="text-micro leading-relaxed text-faint">
           Vente réalisée aujourd&apos;hui, sur la valeur de marché de votre portefeuille ({money(portfolioValue)}) et un prix
           total d&apos;acquisition de {money(state.totalAcquisitionCost)}, au taux forfaitaire de {share(PFU_RATE)}. Ni vos
           autres revenus, ni les moins-values de l&apos;année, ni le seuil de 305 € ne sont pris en compte. Ce n&apos;est pas

@@ -54,7 +54,7 @@ export function PlatformMarquee() {
                   unoptimized
                 />
                 <span className="text-sm text-foreground">{platform.name}</span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.16em]">
+                <span className="text-micro font-semibold">
                   {platform.kind}
                 </span>
               </div>

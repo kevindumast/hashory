@@ -143,14 +143,14 @@ export function TokenHistoryChart({
     <div className="bg-[var(--surface-low)] border border-border/40 rounded-lg p-4">
       <div className="flex items-center justify-between mb-3 pb-3 border-b border-border/40">
         <div>
-          <h3 className="text-xs font-bold tracking-tight text-foreground">
+          <h3 className="text-xs font-semibold text-foreground">
             Historique {symbol} / USD
           </h3>
-          <p className="text-[9px] text-muted-foreground uppercase tracking-widest mt-0.5">
+          <p className="text-[9px] text-muted-foreground mt-0.5">
             Cours quotidien · marqueurs Achat / Vente · taille selon le montant
           </p>
         </div>
-        <div className="flex items-center gap-3 text-[10px] font-bold">
+        <div className="flex items-center gap-3 text-micro font-semibold">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[var(--positive)]" />
             <span className="text-muted-foreground">Achat</span>

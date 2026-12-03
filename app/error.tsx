@@ -25,7 +25,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   return (
     <main className="mx-auto flex min-h-[70vh] w-full max-w-6xl items-center px-4 py-24 sm:px-6">
       <div className="w-full max-w-2xl">
-        <p className="num flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="flex items-center gap-3 text-micro text-muted-foreground">
           <span className="h-px w-6 bg-destructive" />
           Erreur inattendue
         </p>
@@ -46,7 +46,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         ) : null}
 
         {error.digest ? (
-          <p className="num mt-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+          <p className="mt-4 text-micro text-muted-foreground/60">
             Référence : {error.digest}
           </p>
         ) : null}

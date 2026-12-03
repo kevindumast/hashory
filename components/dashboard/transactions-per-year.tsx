@@ -17,18 +17,18 @@ export function TransactionsPerYear({ transactions }: { transactions: Transactio
   return (
     <section className="mb-9 rounded-lg border border-border bg-card">
       <div className="px-5 pt-4 pb-3">
-        <p className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Activité</p>
+        <p className="text-micro text-muted-foreground">Activité</p>
         <h2 className="title text-lg leading-tight text-foreground">Transactions par an</h2>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-y border-border">
-              <th className="px-5 py-2 text-left num text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-normal">Année</th>
-              <th className="px-3 py-2 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-normal">Échanges</th>
-              <th className="px-3 py-2 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-normal">Entrées</th>
-              <th className="px-3 py-2 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-normal">Sorties</th>
-              <th className="px-5 py-2 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-normal">Total</th>
+              <th className="px-5 py-2 text-left text-micro text-muted-foreground font-normal">Année</th>
+              <th className="px-3 py-2 text-right text-micro text-muted-foreground font-normal">Échanges</th>
+              <th className="px-3 py-2 text-right text-micro text-muted-foreground font-normal">Entrées</th>
+              <th className="px-3 py-2 text-right text-micro text-muted-foreground font-normal">Sorties</th>
+              <th className="px-5 py-2 text-right text-micro text-muted-foreground font-normal">Total</th>
             </tr>
           </thead>
           <tbody>
@@ -43,7 +43,7 @@ export function TransactionsPerYear({ transactions }: { transactions: Transactio
                     <span className="hidden sm:block h-1.5 w-24 rounded-full bg-muted" aria-hidden>
                       <span className="block h-full rounded-full bg-primary" style={{ width: `${(row.total / max) * 100}%` }} />
                     </span>
-                    <span className="num font-bold text-foreground">{format(row.total)}</span>
+                    <span className="num font-semibold text-foreground">{format(row.total)}</span>
                   </div>
                 </td>
               </tr>

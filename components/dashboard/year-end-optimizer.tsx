@@ -48,7 +48,7 @@ export function YearEndOptimizer({ index, result }: { index: string; result: Tax
       <Reveal delay={40}>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Ce que vous pouvez encore faire pour l&apos;impôt de {year} : il reste{" "}
-          <span className="num font-bold text-foreground">{daysLeft}</span> jour{daysLeft > 1 ? "s" : ""} avant le
+          <span className="num font-semibold text-foreground">{daysLeft}</span> jour{daysLeft > 1 ? "s" : ""} avant le
           31 décembre.
         </p>
       </Reveal>
@@ -71,7 +71,7 @@ function LeverCard({ lever, year }: { lever: Lever; year: number }) {
   if (lever.kind === "threshold") {
     return (
       <div className="float-card flex flex-col gap-2 px-5 py-5">
-        <p className="eyebrow text-jade">Seuil de 305 €</p>
+        <p className="eyebrow">Seuil de 305 €</p>
         <p className="title text-xl text-foreground">
           Encore <span className="num">{eur.format(lever.remainingEur)}</span> de ventes exonérées
         </p>
@@ -86,13 +86,13 @@ function LeverCard({ lever, year }: { lever: Lever; year: number }) {
   if (lever.kind === "offset") {
     return (
       <div className="float-card flex flex-col gap-2 px-5 py-5">
-        <p className="eyebrow text-jade">Compenser la plus-value</p>
+        <p className="eyebrow">Compenser la plus-value</p>
         <p className="title text-xl text-foreground">
           <span className="num">{eur.format(lever.taxSavedEur)}</span> d&apos;impôt évitable
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Votre portefeuille est en moins-value latente. Vendre{" "}
-          <span className="num font-bold text-foreground">{eur.format(lever.saleEur)}</span> avant le 31 décembre
+          <span className="num font-semibold text-foreground">{eur.format(lever.saleEur)}</span> avant le 31 décembre
           réaliserait <span className="num text-foreground">{eur.format(lever.lossEur)}</span> de moins-value,
           imputée sur la plus-value de l&apos;année
           {lever.partial ? " — même une vente totale ne l'efface pas entièrement" : ", qui serait effacée"}.
@@ -107,11 +107,11 @@ function LeverCard({ lever, year }: { lever: Lever; year: number }) {
 
   return (
     <div className="float-card flex flex-col gap-2 px-5 py-5">
-      <p className="eyebrow text-violet">Attendre janvier</p>
+      <p className="eyebrow">Attendre janvier</p>
       <p className="title text-xl text-foreground">Un an de plus pour payer</p>
       <p className="text-sm leading-relaxed text-muted-foreground">
         Chaque euro vendu aujourd&apos;hui contient{" "}
-        <span className="num font-bold text-foreground">
+        <span className="num font-semibold text-foreground">
           {Math.round(lever.taxablePerEuro * 100)} centime{Math.round(lever.taxablePerEuro * 100) > 1 ? "s" : ""}
         </span>{" "}
         de plus-value imposable. Une vente prévue peut attendre le 1er janvier : l&apos;impôt se déclarera alors au

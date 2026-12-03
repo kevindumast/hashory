@@ -22,8 +22,8 @@ export function SeasonalPageClient() {
           <CalendarDays className="size-4" />
         </div>
         <div>
-          <h1 className="text-lg font-bold tracking-tight text-foreground">Saisonnalité</h1>
-          <p className="text-[11px] text-muted-foreground uppercase tracking-widest font-semibold">
+          <h1 className="text-lg font-semibold text-foreground">Saisonnalité</h1>
+          <p className="text-micro text-muted-foreground font-semibold">
             Analyse des rendements périodiques
           </p>
         </div>

@@ -35,7 +35,7 @@ export function SiteFooter() {
           <div className="max-w-xs space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
               <HashoryLogo size={24} />
-              <span className="text-sm font-bold uppercase tracking-[0.28em] text-foreground">
+              <span className="text-sm font-semibold text-foreground">
                 {siteConfig.name}
               </span>
             </Link>
@@ -48,7 +48,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((column) => (
               <div key={column.title}>
-                <p className="eyebrow mb-4 text-[11px]">
+                <p className="eyebrow mb-4">
                   {column.title}
                 </p>
                 <ul className="space-y-2">

@@ -551,7 +551,7 @@ export function AccountsView() {
       {/* Header */}
       <div className="flex flex-row justify-between items-center mb-9">
         <div className="flex flex-col gap-1">
-          <p className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Portefeuille</p>
+          <p className="text-micro text-muted-foreground">Portefeuille</p>
           <h1 className="title text-3xl leading-tight text-foreground">Mes comptes</h1>
         </div>
         <Button
@@ -671,14 +671,14 @@ export function AccountsView() {
                             className="flex shrink-0 items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full border border-border bg-muted/50"
                             title={`${account.subAccountsCount} sous-comptes`}
                           >
-                            <span className="text-[11px] font-medium text-muted-foreground">{account.subAccountsCount}</span>
+                            <span className="text-micro font-medium text-muted-foreground">{account.subAccountsCount}</span>
                           </div>
                         )}
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[12px] text-muted-foreground hidden sm:inline whitespace-nowrap">
+                      <span className="text-caption text-muted-foreground hidden sm:inline whitespace-nowrap">
                         {/* Pendant une synchronisation, sa durée renseigne
                             davantage que la date du dernier import réussi. */}
                         {account.health && account.health.kind !== "idle" && account.health.elapsedMs !== null
@@ -702,7 +702,7 @@ export function AccountsView() {
                   {account.health?.message && (
                     <div className="flex flex-wrap items-center gap-3 border-b border-chart-4/30 bg-chart-4/5 px-5 py-3">
                       <AlertCircle className="w-4 h-4 text-chart-4 shrink-0" />
-                      <p className="text-[13px] text-foreground min-w-0 flex-1">
+                      <p className="text-body text-foreground min-w-0 flex-1">
                         {account.health.message}{" "}
                         <span className="text-muted-foreground">
                           {account.health.kind === "orphaned"
@@ -711,7 +711,7 @@ export function AccountsView() {
                         </span>
                       </p>
                       <Button
-                        variant="outline"
+                        variant="tertiary"
                         size="sm"
                         className="gap-1.5 shrink-0 cursor-pointer"
                         onClick={() => void handleCancelSync(account.id as Id<"integrations">, account.name)}
@@ -739,7 +739,7 @@ export function AccountsView() {
                       <div className="w-5 h-5 flex items-center justify-center bg-primary/15 rounded-[4px]">
                         <Calendar className="w-3 h-3 text-primary" />
                       </div>
-                      <span className="text-[12px] font-medium text-foreground">{account.type}</span>
+                      <span className="text-caption font-medium text-foreground">{account.type}</span>
                     </div>
 
                     {/* Transactions Link */}
@@ -754,11 +754,11 @@ export function AccountsView() {
                     {/* Status & Actions */}
                     <div className="flex items-center justify-end gap-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-[12px] text-muted-foreground whitespace-nowrap">
+                        <span className="text-caption text-muted-foreground whitespace-nowrap">
                           {account.syncEnabled === false ? "En pause" : account.lastSync}
                         </span>
                         {account.syncEnabled === false ? (
-                          <span className="num border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                          <span className="border border-border px-2 py-0.5 text-micro text-muted-foreground">
                             Non synchronisé
                           </span>
                         ) : account.missingKey ? (
@@ -772,7 +772,7 @@ export function AccountsView() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 gap-1.5 px-2 text-[12px] text-muted-foreground hover:text-foreground cursor-pointer"
+                            className="h-7 gap-1.5 px-2 text-caption text-muted-foreground hover:text-foreground cursor-pointer"
                             onClick={() => void handleCancelSync(account.id as Id<"integrations">, account.name)}
                           >
                             <CircleStop className="w-3.5 h-3.5" />
@@ -783,10 +783,11 @@ export function AccountsView() {
                         {account.type === "API" && (
                           <Switch
                             checked={account.syncEnabled !== false}
-                            onCheckedChange={(checked) =>
+                            label="Synchro"
+                            onToggle={() =>
                               void handleToggleSync(
                                 account.id as Id<"integrations">,
-                                checked,
+                                account.syncEnabled === false,
                                 account.name
                               )
                             }
@@ -797,14 +798,13 @@ export function AccountsView() {
                       </div>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button
+                          <Button leadingIcon={MoreVertical}
                             variant="ghost"
                             size="icon"
                             aria-label="Actions sur le compte"
                             className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
                           >
-                            <MoreVertical className="w-4 h-4" />
-                          </Button>
+                            </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-56">
                           <DropdownMenuItem
@@ -951,7 +951,7 @@ export function AccountsView() {
       )}
 
       <Dialog open={renameTarget !== null} onOpenChange={(open) => !open && setRenameTarget(null)}>
-        <DialogContent className="max-w-sm gap-4">
+        <DialogContent className="gap-4">
           <DialogHeader className="space-y-1">
             <DialogTitle>Renommer le compte</DialogTitle>
             <DialogDescription className="text-xs">Laissez vide pour reprendre le nom de la plateforme.</DialogDescription>
@@ -1009,7 +1009,7 @@ function CopyableAddress({ address }: { address: string }) {
       onClick={handleCopy}
       title={copied ? "Copié !" : `Copier ${address}`}
       aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
-      className="group flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded max-w-[260px]"
+      className="group flex items-center gap-1.5 text-caption text-muted-foreground hover:text-foreground cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded max-w-[260px]"
     >
       <span className="truncate">{address}</span>
       {copied ? (
@@ -1044,7 +1044,7 @@ function MissingKeyChip({ provider }: { provider: string }) {
   return (
     <Link
       href="/dashboard/settings/api-keys"
-      className="chip chip-violet whitespace-nowrap py-0.5 text-[11px] hover:opacity-80"
+      className="chip chip-violet whitespace-nowrap py-0.5 text-micro hover:opacity-80"
     >
       <KeyRound className="h-3 w-3" />
       Clé <span className="hidden sm:inline">{dataProviderLabel(provider)}</span> requise
@@ -1055,17 +1055,17 @@ function MissingKeyChip({ provider }: { provider: string }) {
 function StatusBadge({ status, showText }: { status: AccountStatus, showText?: boolean }) {
   if (status === 'synced') {
     return (
-      <div className="num flex items-center gap-1.5 border border-positive/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-positive">
+      <div className="flex items-center gap-1.5 border border-positive/40 px-2 py-0.5 text-micro text-positive">
         <Check className="w-3.5 h-3.5" />
-        {showText && <span className="text-[12px] font-medium">Synchronisé</span>}
+        {showText && <span className="text-caption font-medium">Synchronisé</span>}
       </div>
     )
   }
   if (status === 'syncing') {
     return (
-      <div className="num flex items-center gap-1.5 border border-chart-4/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-chart-4">
+      <div className="flex items-center gap-1.5 border border-chart-4/40 px-2 py-0.5 text-micro text-chart-4">
         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-        {showText && <span className="text-[12px] font-medium">Synchronisation…</span>}
+        {showText && <span className="text-caption font-medium">Synchronisation…</span>}
       </div>
     )
   }
@@ -1073,7 +1073,7 @@ function StatusBadge({ status, showText }: { status: AccountStatus, showText?: b
     return (
       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-destructive/10 text-destructive border border-destructive/20">
         <AlertCircle className="w-3.5 h-3.5" />
-        {showText && <span className="text-[12px] font-medium">Erreur</span>}
+        {showText && <span className="text-caption font-medium">Erreur</span>}
       </div>
     )
   }
@@ -1081,7 +1081,7 @@ function StatusBadge({ status, showText }: { status: AccountStatus, showText?: b
     return (
       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted text-muted-foreground border border-border">
         <X className="w-3.5 h-3.5" />
-        {showText && <span className="text-[12px] font-medium">Non supportée</span>}
+        {showText && <span className="text-caption font-medium">Non supportée</span>}
       </div>
     )
   }
@@ -1120,8 +1120,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
       <p className="text-sm text-muted-foreground max-w-sm mb-5">
         Ajoutez votre premier exchange ou wallet pour démarrer la synchronisation de vos transactions.
       </p>
-      <Button onClick={onAdd} className="gap-2 cursor-pointer">
-        <Plus className="w-4 h-4" />
+      <Button leadingIcon={Plus} onClick={onAdd} className="gap-2 cursor-pointer">
         Ajouter un compte
       </Button>
     </div>
@@ -1140,7 +1139,7 @@ function NoResultsState({ query, onReset }: { query: string; onReset: () => void
           ? <>Aucun compte ne correspond à <span className="font-medium text-foreground">&ldquo;{query}&rdquo;</span>.</>
           : "Aucun compte ne correspond aux filtres actuels."}
       </p>
-      <Button variant="outline" onClick={onReset} className="cursor-pointer">
+      <Button variant="tertiary" onClick={onReset} className="cursor-pointer">
         Réinitialiser les filtres
       </Button>
     </div>

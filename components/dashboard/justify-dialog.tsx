@@ -118,11 +118,11 @@ export function JustifyDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent size="lg" className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Pointer cette {direction === "in" ? "entrée" : "sortie"}</DialogTitle>
           <DialogDescription>
-            <span className="num font-bold text-foreground">
+            <span className="num font-semibold text-foreground">
               {direction === "in" ? "+" : "−"}
               {qty.format(item.quantity)} {item.asset}
             </span>{" "}
@@ -132,7 +132,7 @@ export function JustifyDialog({
         </DialogHeader>
 
         <fieldset className="space-y-2">
-          <legend className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          <legend className="mb-2 text-micro font-semibold text-muted-foreground">
             De quoi s&apos;agit-il ?
           </legend>
           {(Object.entries(categories) as [JustificationCategory, (typeof categories)[keyof typeof categories]][]).map(
@@ -153,9 +153,9 @@ export function JustifyDialog({
                   className="mt-1 accent-[var(--violet)]"
                 />
                 <span className="min-w-0">
-                  <span className="flex items-center gap-2 text-sm font-bold text-foreground">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
                     {value.label}
-                    {value.taxable && <span className="chip bg-chart-4/10 px-1.5 py-0 text-[10px] text-chart-4">Cession</span>}
+                    {value.taxable && <span className="chip bg-chart-4/10 px-1.5 py-0 text-micro text-chart-4">Cession</span>}
                   </span>
                   <span className="block text-xs leading-relaxed text-muted-foreground">{value.hint}</span>
                 </span>
@@ -176,7 +176,7 @@ export function JustifyDialog({
               aria-invalid={costInvalid || undefined}
               className="num"
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-micro text-muted-foreground">
               {costInvalid
                 ? "Montant invalide."
                 : item.valueEur !== null
@@ -202,17 +202,17 @@ export function JustifyDialog({
                       type="button"
                       onClick={() => setLinked(candidate.id!)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left text-[13px] transition-colors",
+                        "flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left text-body transition-colors",
                         linked === candidate.id ? "bg-violet/5" : "hover:bg-surface"
                       )}
                     >
                       <span className="min-w-0">
-                        <span className="num font-bold">
+                        <span className="num font-semibold">
                           {direction === "in" ? "−" : "+"}
                           {qty.format(candidate.quantity)} {candidate.asset}
                         </span>
                         <span className="text-muted-foreground"> · {nameOf(candidate.account)}</span>
-                        <span className="num block text-[11px] text-muted-foreground">
+                        <span className="num block text-micro text-muted-foreground">
                           {dateLabel(candidate.date)}
                           {candidate.id === item.suggestion?.id && " · piste la plus probable"}
                         </span>
@@ -237,7 +237,7 @@ export function JustifyDialog({
             onChange={(event) => setNote(event.target.value)}
             className="w-full resize-y rounded-xl border border-line bg-card px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-violet/40"
           />
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-micro text-muted-foreground">
             En cas de contrôle, c&apos;est cette pièce qu&apos;on vous demandera : notez où la retrouver.
           </p>
         </div>

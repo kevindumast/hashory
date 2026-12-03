@@ -9,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Odometer, Reveal, RollingText, ScrollStack, WordReveal, staggerDelay } from "@/components/motion";
+import { Odometer, Reveal, ScrollStack, WordReveal, staggerDelay } from "@/components/motion";
 import { CapabilityIndex } from "@/components/landing/capability-index";
 import { FlowDiagram } from "@/components/landing/flow-diagram";
 import { HeroPreview } from "@/components/landing/hero-preview";
@@ -213,7 +213,7 @@ export default async function Home() {
               <WordReveal
                 as="h1"
                 delay={120}
-                className="mt-6 text-5xl font-bold leading-[1] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl"
+                className="mt-6 text-5xl font-semibold leading-[1] text-foreground sm:text-6xl lg:text-7xl"
                 segments={[
                   { text: "Tous vos actifs crypto," },
                   { text: "réunis", tone: "violet" },
@@ -233,11 +233,10 @@ export default async function Home() {
                 <div className="mt-10 flex flex-wrap items-center gap-3">
                   <Button asChild size="lg" className="group px-7">
                     <Link href="/sign-up">
-                      <RollingText text="Créer un compte gratuit" />
-                      <ArrowRight className="h-4 w-4" />
+                      <span className="inline-flex items-center gap-1.5">Créer un compte gratuit<ArrowRight className="size-4" /></span>
                     </Link>
                   </Button>
-                  <Button asChild size="lg" variant="outline" className="px-7">
+                  <Button asChild size="lg" variant="tertiary" className="px-7">
                     <a href="#apercu">Voir l&apos;aperçu</a>
                   </Button>
                 </div>
@@ -285,10 +284,10 @@ export default async function Home() {
           <Reveal delay={120}>
             <div className="mt-14 overflow-hidden rounded-3xl border border-line bg-card">
               <div className="grid grid-cols-1 gap-4 border-b border-line bg-surface/60 px-6 py-4 sm:grid-cols-2 sm:gap-10 sm:px-8">
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-faint">
+                <span className="text-micro font-semibold text-faint">
                   Aujourd&apos;hui
                 </span>
-                <span className="hidden text-[11px] font-bold uppercase tracking-[0.22em] text-jade sm:block">
+                <span className="hidden text-micro font-semibold text-jade sm:block">
                   Avec Hashory
                 </span>
               </div>
@@ -415,12 +414,12 @@ export default async function Home() {
                     className="rounded-3xl border border-line bg-card p-8 shadow-[var(--shadow-float)] sm:p-10"
                   >
                     <div className="flex items-baseline justify-between gap-6">
-                      <h3 className="text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-3xl">
+                      <h3 className="text-2xl font-semibold text-foreground sm:text-3xl">
                         {item.title}
                       </h3>
                       <span
                         className={cn(
-                          "num text-5xl font-bold tracking-[-0.04em] sm:text-6xl",
+                          "num text-5xl font-semibold sm:text-6xl",
                           index === 0 && "text-violet",
                           index === 1 && "text-[color-mix(in_srgb,var(--violet),var(--jade))]",
                           index === 2 && "text-jade"
@@ -448,10 +447,10 @@ export default async function Home() {
               {metrics.map((metric, index) => (
                 <Reveal key={metric.label} delay={staggerDelay(index, 70)}>
                   <div className="h-full rounded-2xl border border-line bg-card px-7 py-8">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-faint">
+                    <p className="text-micro font-semibold text-faint">
                       {metric.label}
                     </p>
-                    <p className="mt-4 text-6xl font-bold tracking-[-0.04em] text-foreground">
+                    <p className="mt-4 text-6xl font-semibold text-foreground">
                       <Odometer value={metric.value} suffix={metric.suffix} className="font-sans" />
                     </p>
                     <p className="mt-3 text-[15px] text-muted-foreground">{metric.description}</p>
@@ -477,7 +476,7 @@ export default async function Home() {
                 ]}
               />
               <Reveal delay={120}>
-                <Button asChild variant="outline" size="lg" className="mt-10 px-6">
+                <Button asChild variant="tertiary" size="lg" className="mt-10 px-6">
                   <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                       <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
@@ -492,7 +491,7 @@ export default async function Home() {
               {transparency.map((item, index) => (
                 <Reveal key={item.title} delay={staggerDelay(index, 60)}>
                   <div className="h-full rounded-2xl bg-surface p-7">
-                    <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                    <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
@@ -527,7 +526,7 @@ export default async function Home() {
                     value={`item-${index + 1}`}
                     className="rounded-2xl border border-line bg-card px-6 last:border-b"
                   >
-                    <AccordionTrigger className="py-5 text-left text-base font-bold hover:no-underline">
+                    <AccordionTrigger className="py-5 text-left text-base font-semibold hover:no-underline">
                       {item.question}
                     </AccordionTrigger>
                     <AccordionContent className="max-w-2xl pb-6 text-[15px] leading-relaxed text-muted-foreground">
@@ -560,11 +559,10 @@ export default async function Home() {
                 <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
                   <Button asChild size="lg" className="group px-7">
                     <Link href="/sign-up">
-                      <RollingText text="Créer un compte" />
-                      <ArrowRight className="h-4 w-4" />
+                      <span className="inline-flex items-center gap-1.5">Créer un compte<ArrowRight className="size-4" /></span>
                     </Link>
                   </Button>
-                  <Button asChild size="lg" variant="outline" className="px-6">
+                  <Button asChild size="lg" variant="tertiary" className="px-6">
                     <Link href="/sign-in">J&apos;ai déjà un compte</Link>
                   </Button>
                 </div>

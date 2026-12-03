@@ -41,7 +41,7 @@ function ProviderAvatar({ provider, name }: { provider: string; name: string }) 
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt={name} className="w-7 h-7 shrink-0 rounded-full object-cover border border-border bg-muted" />
   ) : (
-    <div className="w-7 h-7 shrink-0 bg-violet-soft rounded-full flex items-center justify-center text-[10px] font-bold text-violet uppercase">
+    <div className="w-7 h-7 shrink-0 bg-violet-soft rounded-full flex items-center justify-center text-micro font-semibold text-violet">
       {name.slice(0, 2)}
     </div>
   );
@@ -463,14 +463,14 @@ export function DashboardNewLayout({
       {/* ── Period selector + filter pill ── */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
-          <p className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Période</p>
+          <p className="text-micro text-muted-foreground">Période</p>
           {chartFilter.type !== "all" && (
             <button
               onClick={() => setChartFilter({ type: "all" })}
-              className="flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-bold rounded bg-primary/10 text-primary hover:bg-primary/20 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 text-micro font-semibold rounded bg-primary/10 text-primary hover:bg-primary/20 transition-colors cursor-pointer"
               title="Cliquez pour afficher tous les marqueurs"
             >
-              <span className="uppercase tracking-wide opacity-70">Marqueurs</span>
+              <span className="opacity-70">Marqueurs</span>
               <span>
                 {chartFilter.type === "token"
                   ? chartFilter.symbol
@@ -502,7 +502,7 @@ export function DashboardNewLayout({
                     : p === "1M" ? "Un point par mois"
                     : "Tous les points journaliers"
                 }
-                className={`px-3 py-1 text-[11px] font-bold rounded transition-colors duration-150 ${
+                className={`px-3 py-1 text-micro font-semibold rounded transition-colors duration-150 ${
                   disabled
                     ? "opacity-30 cursor-not-allowed bg-muted/20 text-muted-foreground"
                     : activePeriod === p
@@ -524,13 +524,13 @@ export function DashboardNewLayout({
         <div className="bg-[var(--surface-low)] border border-border/60 rounded-lg p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-border/40">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-foreground">Avoirs</h2>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">
+              <h2 className="text-sm font-semibold text-foreground">Avoirs</h2>
+              <p className="text-micro text-muted-foreground mt-0.5">
                 Valeur de marché (USD)
                 {snapshotsComputing && " · calcul en cours…"}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-bold">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-micro font-semibold">
               <div className="flex border border-border/60" role="group" aria-label="Mode d'affichage">
                 {([
                   { id: "total" as const, label: "Total" },
@@ -541,7 +541,7 @@ export function DashboardNewLayout({
                     type="button"
                     onClick={() => setChartMode(option.id)}
                     aria-pressed={chartMode === option.id}
-                    className={`num cursor-pointer px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                    className={`cursor-pointer px-2.5 py-1 text-micro transition-colors ${
                       chartMode === option.id
                         ? "bg-muted/40 text-foreground"
                         : "text-muted-foreground hover:bg-muted/20 hover:text-foreground"
@@ -766,7 +766,7 @@ export function DashboardNewLayout({
           {/* Écarter des actifs sans le dire fausserait la lecture des
               proportions : on nomme ce qui manque. */}
           {chartMode === "platform" && platformHistory.omittedSymbols.length > 0 && (
-            <p className="num mt-3 border-t border-border/40 pt-3 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/60">
+            <p className="mt-3 border-t border-border/40 pt-3 text-micro text-muted-foreground/60">
               {platformHistory.omittedSymbols.length} actif
               {platformHistory.omittedSymbols.length > 1 ? "s" : ""} de faible poids écarté
               {platformHistory.omittedSymbols.length > 1 ? "s" : ""} de la ventilation ·{" "}
@@ -780,10 +780,10 @@ export function DashboardNewLayout({
         <div className="bg-[var(--surface-low)] border border-border/60 rounded-lg p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-border/40">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-foreground">Performance</h2>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">% depuis le début</p>
+              <h2 className="text-sm font-semibold text-foreground">Performance</h2>
+              <p className="text-micro text-muted-foreground mt-0.5">% depuis le début</p>
             </div>
-            <div className="flex items-center gap-3 text-[10px] font-bold">
+            <div className="flex items-center gap-3 text-micro font-semibold">
               <span className="flex items-center gap-1.5">
                 <span
                   className="w-2.5 h-2.5 rounded-full"
@@ -900,7 +900,7 @@ export function DashboardNewLayout({
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3 py-1.5 text-xs font-bold rounded transition-colors duration-150 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors duration-150 cursor-pointer ${
                   activeTab === tab
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -911,19 +911,19 @@ export function DashboardNewLayout({
             ))}
           </div>
           <div className="flex items-center gap-3">
-            {pricesError && <span className="text-[10px] text-negative">{pricesError}</span>}
+            {pricesError && <span className="text-micro text-negative">{pricesError}</span>}
             <CurrencyToggle value={displayCurrency} onChange={setDisplayCurrency} />
             <button
               onClick={refreshPrices}
               disabled={pricesLoading}
-              className="flex items-center gap-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors disabled:opacity-40 cursor-pointer"
+              className="flex items-center gap-1.5 text-micro text-muted-foreground hover:text-primary transition-colors disabled:opacity-40 cursor-pointer"
             >
               <RefreshCw className={`w-3 h-3 ${pricesLoading ? "animate-spin" : ""}`} />
               {pricesLoading ? "Chargement…" : "Rafraîchir"}
             </button>
             <button
               onClick={onOpenIntegrations}
-              className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+              className="text-micro font-semibold text-primary hover:underline cursor-pointer"
             >
               + Ajouter
             </button>
@@ -933,7 +933,7 @@ export function DashboardNewLayout({
         {activeTab === "jetons" && (
           <>
             <div className="px-5 py-2 border-b border-border/50 flex items-center gap-2">
-              <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer select-none">
+              <label className="flex items-center gap-2 text-micro text-muted-foreground cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={hideZeroBalance}
@@ -988,7 +988,7 @@ export function DashboardNewLayout({
 
               const SortTh = ({ col, label, align = "right" }: { col: SortCol; label: string; align?: string }) => (
                 <th
-                  className={`px-4 py-3 num text-[10px] uppercase tracking-[0.24em] text-muted-foreground cursor-pointer hover:text-primary transition-colors ${align === "left" ? "text-left" : "text-right"}`}
+                  className={`px-4 py-3 text-micro text-muted-foreground cursor-pointer hover:text-primary transition-colors ${align === "left" ? "text-left" : "text-right"}`}
                   onClick={() => {
                     if (sortColumn === col) setSortAsc(!sortAsc);
                     else { setSortColumn(col); setSortAsc(true); }
@@ -1029,12 +1029,12 @@ export function DashboardNewLayout({
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={icon} alt="" className="size-9 shrink-0 rounded-full object-cover bg-muted" />
                           ) : (
-                            <div className="size-9 shrink-0 rounded-full bg-violet-soft flex items-center justify-center text-[11px] font-bold uppercase text-violet">
+                            <div className="size-9 shrink-0 rounded-full bg-violet-soft flex items-center justify-center text-micro font-semibold text-violet">
                               {token.symbol.slice(0, 2)}
                             </div>
                           )}
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-[15px] font-bold text-foreground">{token.symbol}</div>
+                            <div className="truncate text-[15px] font-semibold text-foreground">{token.symbol}</div>
                             <div className="truncate text-xs text-muted-foreground">
                               <span className="num">
                                 {token.currentQuantity.toLocaleString("fr-FR", { maximumSignificantDigits: 6 })}
@@ -1046,8 +1046,8 @@ export function DashboardNewLayout({
                           </div>
                           {currentValue !== null ? (
                             <div className="text-right">
-                              <div className="num text-[15px] font-bold text-foreground">{money(currentValue)}</div>
-                              <div className={`num text-xs font-bold ${pnl === null ? "text-muted-foreground/70" : pnl >= 0 ? "text-positive" : "text-negative"}`}>
+                              <div className="num text-[15px] font-semibold text-foreground">{money(currentValue)}</div>
+                              <div className={`num text-xs font-semibold ${pnl === null ? "text-muted-foreground/70" : pnl >= 0 ? "text-positive" : "text-negative"}`}>
                                 {totalPnl !== null ? signed(totalPnl, totalPnlEur) : "—"}
                               </div>
                             </div>
@@ -1076,19 +1076,19 @@ export function DashboardNewLayout({
                         <SortTh col="symbol" label="Actif" align="left" />
                         <SortTh col="qty" label="Quantité" />
                         <SortTh col="avgPrice" label="Prix achat" />
-                        <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                        <th className="px-4 py-3 text-right text-micro text-muted-foreground">
                           <span className="flex items-center justify-end gap-1">
                             Prix actuel
                             {pricesLoading && <LoaderCircle className="w-3 h-3 animate-spin text-primary" />}
                           </span>
                         </th>
-                        <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+                        <th className="px-4 py-3 text-right text-micro text-muted-foreground">
                           Écart au PRU
                         </th>
                         <SortTh col="value" label="Valeur" />
-                        <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">% portefeuille</th>
-                        <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PnL réalisé</th>
-                        <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PnL latent</th>
+                        <th className="px-4 py-3 text-right text-micro text-muted-foreground">% portefeuille</th>
+                        <th className="px-4 py-3 text-right text-micro text-muted-foreground">PnL réalisé</th>
+                        <th className="px-4 py-3 text-right text-micro text-muted-foreground">PnL latent</th>
                         <SortTh col="pnlTotal" label="PnL total" />
                       </tr>
                     </thead>
@@ -1150,19 +1150,19 @@ export function DashboardNewLayout({
                                         // Fallback to initials if image fails
                                         const container = e.currentTarget.parentElement;
                                         if (container) {
-                                          container.innerHTML = `<div class="w-7 h-7 bg-muted rounded-full flex items-center justify-center text-[10px] font-semibold text-primary">${token.symbol.slice(0, 2)}</div>`;
+                                          container.innerHTML = `<div class="w-7 h-7 bg-muted rounded-full flex items-center justify-center text-micro font-semibold text-primary">${token.symbol.slice(0, 2)}</div>`;
                                         }
                                       }}
                                     />
                                   ) : (
-                                    <div className="w-7 h-7 bg-muted rounded-full flex items-center justify-center text-[10px] font-semibold text-primary">
+                                    <div className="w-7 h-7 bg-muted rounded-full flex items-center justify-center text-micro font-semibold text-primary">
                                       {token.symbol.slice(0, 2)}
                                     </div>
                                   )}
                                 </div>
                                 <div>
-                                  <div className="font-bold text-foreground text-xs">{token.symbol}</div>
-                                  <div className="text-[10px] text-muted-foreground uppercase">{assetKind(token.symbol)}</div>
+                                  <div className="font-semibold text-foreground text-xs">{token.symbol}</div>
+                                  <div className="text-micro text-muted-foreground">{assetKind(token.symbol)}</div>
                                 </div>
                               </div>
                             </td>
@@ -1174,7 +1174,7 @@ export function DashboardNewLayout({
                             <td className="num px-4 py-3 text-right text-muted-foreground">
                               {token.avgCostBasis > 0 ? amount(token.avgCostBasis, token.avgCostBasisEur) : "—"}
                             </td>
-                            <td className="num px-4 py-3 text-right font-bold text-primary">
+                            <td className="num px-4 py-3 text-right font-semibold text-primary">
                               {/* Recharger une seule ligne : une requête isolée
                                   aboutit là où un lot de plusieurs dizaines de
                                   paires peut être écourté par la place de marché. */}
@@ -1211,7 +1211,7 @@ export function DashboardNewLayout({
                                 <span className="text-muted-foreground">—</span>
                               )}
                             </td>
-                            <td className="num px-4 py-3 text-right font-bold text-foreground">
+                            <td className="num px-4 py-3 text-right font-semibold text-foreground">
                               {currentValue !== null ? money(currentValue) : "—"}
                             </td>
                             <td className="px-4 py-3 text-right">
@@ -1223,7 +1223,7 @@ export function DashboardNewLayout({
                                       style={{ width: `${Math.min(100, (currentValue / totalTokensValue) * 100)}%` }}
                                     />
                                   </div>
-                                  <span className="num font-bold text-foreground min-w-[44px]">
+                                  <span className="num font-semibold text-foreground min-w-[44px]">
                                     {formatPercent((currentValue / totalTokensValue) * 100)}
                                   </span>
                                 </div>
@@ -1231,17 +1231,17 @@ export function DashboardNewLayout({
                                 <span className="text-muted-foreground/70">—</span>
                               )}
                             </td>
-                            <td className={`num px-4 py-3 text-right font-bold ${shown(realized, realizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                            <td className={`num px-4 py-3 text-right font-semibold ${shown(realized, realizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
                               {realized !== 0
                                 ? signed(realized, realizedEur)
                                 : <span className="text-muted-foreground/70">—</span>}
                             </td>
-                            <td className={`num px-4 py-3 text-right font-bold ${unrealized === null ? "text-muted-foreground/70" : shown(unrealized, unrealizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                            <td className={`num px-4 py-3 text-right font-semibold ${unrealized === null ? "text-muted-foreground/70" : shown(unrealized, unrealizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
                               {unrealized !== null
                                 ? signed(unrealized, unrealizedEur)
                                 : "—"}
                             </td>
-                            <td className={`num px-4 py-3 text-right font-bold ${totalPnl === null ? "text-muted-foreground/70" : shown(totalPnl, totalPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                            <td className={`num px-4 py-3 text-right font-semibold ${totalPnl === null ? "text-muted-foreground/70" : shown(totalPnl, totalPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
                               {totalPnl !== null
                                 ? signed(totalPnl, totalPnlEur)
                                 : amount(realized, realizedEur)}
@@ -1516,17 +1516,17 @@ export function DashboardNewLayout({
                   <li key={s.provider} className="flex items-center gap-3 px-4 py-3">
                     <ProviderAvatar provider={s.provider} name={s.providerDisplayName} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-bold text-foreground">{s.providerDisplayName}</div>
-                      <div className="truncate text-[11px] text-muted-foreground">
+                      <div className="truncate text-sm font-semibold text-foreground">{s.providerDisplayName}</div>
+                      <div className="truncate text-micro text-muted-foreground">
                         {s.tokenCount} jeton{s.tokenCount > 1 ? "s" : ""}
                         {s.costBasisUsd > 0 ? ` · investi ${amount(s.costBasisUsd, s.costBasisEur)}` : ""}
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="num text-sm font-bold text-foreground">
+                      <div className="num text-sm font-semibold text-foreground">
                         {hasCurrentPrices && s.currentValueUsd > 0 ? money(s.currentValueUsd) : "—"}
                       </div>
-                      <div className={`num text-[11px] font-bold ${pnl === null ? "text-muted-foreground/70" : pnl >= 0 ? "text-positive" : "text-negative"}`}>
+                      <div className={`num text-micro font-semibold ${pnl === null ? "text-muted-foreground/70" : pnl >= 0 ? "text-positive" : "text-negative"}`}>
                         {s.totalPnl !== null ? signed(s.totalPnl, s.totalPnlEur) : "—"}
                       </div>
                     </div>
@@ -1538,15 +1538,15 @@ export function DashboardNewLayout({
               <table className="w-full text-left border-collapse tabular-nums">
                 <thead>
                   <tr className="bg-muted/20">
-                    <th className="px-4 py-3 text-left num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Plateforme</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Jetons</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Coût investi</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Valeur</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">% portefeuille</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PnL réalisé</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PnL latent</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PnL total</th>
-                    <th className="px-4 py-3 text-right num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Dernière activité</th>
+                    <th className="px-4 py-3 text-left text-micro text-muted-foreground">Plateforme</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">Jetons</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">Coût investi</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">Valeur</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">% portefeuille</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">PnL réalisé</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">PnL latent</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">PnL total</th>
+                    <th className="px-4 py-3 text-right text-micro text-muted-foreground">Dernière activité</th>
                   </tr>
                 </thead>
                 <tbody className="text-xs font-medium">
@@ -1592,8 +1592,8 @@ export function DashboardNewLayout({
                           </button>
                           <ProviderAvatar provider={s.provider} name={s.providerDisplayName} />
                           <div>
-                            <div className="font-bold text-foreground text-xs">{s.providerDisplayName}</div>
-                            <div className="text-[10px] text-muted-foreground uppercase">
+                            <div className="font-semibold text-foreground text-xs">{s.providerDisplayName}</div>
+                            <div className="text-micro text-muted-foreground">
                               {s.provider}
                               {s.reportedAt !== null && (
                                 <span
@@ -1619,7 +1619,7 @@ export function DashboardNewLayout({
                       <td className="num px-4 py-3 text-right text-muted-foreground">
                         {s.costBasisUsd > 0 ? amount(s.costBasisUsd, s.costBasisEur) : "—"}
                       </td>
-                      <td className="num px-4 py-3 text-right font-bold text-foreground">
+                      <td className="num px-4 py-3 text-right font-semibold text-foreground">
                         {hasCurrentPrices && s.currentValueUsd > 0 ? (
                           <span className="inline-flex items-center gap-1">
                             {money(s.currentValueUsd)}
@@ -1638,7 +1638,7 @@ export function DashboardNewLayout({
                                 style={{ width: `${Math.min(100, (s.currentValueUsd / totalPlatformValue) * 100)}%` }}
                               />
                             </div>
-                            <span className="num font-bold text-foreground min-w-[44px]">
+                            <span className="num font-semibold text-foreground min-w-[44px]">
                               {formatPercent((s.currentValueUsd / totalPlatformValue) * 100)}
                             </span>
                           </div>
@@ -1646,22 +1646,22 @@ export function DashboardNewLayout({
                           <span className="text-muted-foreground/70">—</span>
                         )}
                       </td>
-                      <td className={`num px-4 py-3 text-right font-bold ${shown(s.realizedPnl, s.realizedPnlEur) > 0 ? "text-positive" : shown(s.realizedPnl, s.realizedPnlEur) < 0 ? "text-negative" : "text-muted-foreground/70"}`}>
+                      <td className={`num px-4 py-3 text-right font-semibold ${shown(s.realizedPnl, s.realizedPnlEur) > 0 ? "text-positive" : shown(s.realizedPnl, s.realizedPnlEur) < 0 ? "text-negative" : "text-muted-foreground/70"}`}>
                         {s.realizedPnl !== 0
                           ? signed(s.realizedPnl, s.realizedPnlEur)
                           : "—"}
                       </td>
-                      <td className={`num px-4 py-3 text-right font-bold ${s.unrealizedPnl === null ? "text-muted-foreground/70" : shown(s.unrealizedPnl, s.unrealizedPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                      <td className={`num px-4 py-3 text-right font-semibold ${s.unrealizedPnl === null ? "text-muted-foreground/70" : shown(s.unrealizedPnl, s.unrealizedPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
                         {s.unrealizedPnl !== null
                           ? signed(s.unrealizedPnl, s.unrealizedPnlEur)
                           : "—"}
                       </td>
-                      <td className={`num px-4 py-3 text-right font-bold ${s.totalPnl === null ? "text-muted-foreground/70" : shown(s.totalPnl, s.totalPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                      <td className={`num px-4 py-3 text-right font-semibold ${s.totalPnl === null ? "text-muted-foreground/70" : shown(s.totalPnl, s.totalPnlEur) >= 0 ? "text-positive" : "text-negative"}`}>
                         {s.totalPnl !== null
                           ? signed(s.totalPnl, s.totalPnlEur)
                           : "—"}
                       </td>
-                      <td className="num px-4 py-3 text-right text-muted-foreground text-[11px]">
+                      <td className="num px-4 py-3 text-right text-muted-foreground text-micro">
                         {s.lastActivityAt > 0
                           ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "short" }).format(new Date(s.lastActivityAt))
                           : "—"}
@@ -1671,19 +1671,19 @@ export function DashboardNewLayout({
                       <tr className="bg-muted/10 border-t border-border/30">
                         <td colSpan={9} className="px-4 py-3">
                           {s.tokens.length === 0 ? (
-                            <div className="text-[11px] text-muted-foreground text-center py-2">Aucun jeton sur cette plateforme.</div>
+                            <div className="text-micro text-muted-foreground text-center py-2">Aucun jeton sur cette plateforme.</div>
                           ) : (
                             <div className="pl-9">
                               <table className="w-full text-left border-collapse tabular-nums">
                                 <thead>
                                   <tr>
-                                    <th className="px-3 py-1.5 text-left text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Jeton</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Quantité</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Coût investi</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">PRU</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Valeur</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">PnL réalisé</th>
-                                    <th className="px-3 py-1.5 text-right text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">PnL latent</th>
+                                    <th className="px-3 py-1.5 text-left text-[9px] font-semibold text-muted-foreground/70">Jeton</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">Quantité</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">Coût investi</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">PRU</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">Valeur</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">PnL réalisé</th>
+                                    <th className="px-3 py-1.5 text-right text-[9px] font-semibold text-muted-foreground/70">PnL latent</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -1704,37 +1704,37 @@ export function DashboardNewLayout({
                                               {t.symbol.slice(0, 2)}
                                             </div>
                                           )}
-                                          <span className="font-bold text-foreground text-[11px]">{t.symbol}</span>
+                                          <span className="font-semibold text-foreground text-micro">{t.symbol}</span>
                                         </div>
                                       </td>
-                                      <td className="num px-3 py-2 text-right text-muted-foreground text-[11px]">
+                                      <td className="num px-3 py-2 text-right text-muted-foreground text-micro">
                                         {t.qty > 0 ? t.qty.toLocaleString("fr-FR", { maximumFractionDigits: 6 }) : "—"}
                                         {s.balanceGaps.has(t.symbol) && (
                                           <div
-                                            className="text-[10px] text-orange-600 dark:text-orange-400"
+                                            className="text-micro text-orange-600 dark:text-orange-400"
                                             title={`Calculé : ${s.balanceGaps.get(t.symbol)!.computed.toLocaleString("fr-FR", { maximumFractionDigits: 8 })}`}
                                           >
                                             publié : {s.balanceGaps.get(t.symbol)!.reported.toLocaleString("fr-FR", { maximumFractionDigits: 6 })}
                                           </div>
                                         )}
                                       </td>
-                                      <td className="num px-3 py-2 text-right text-muted-foreground text-[11px]">
+                                      <td className="num px-3 py-2 text-right text-muted-foreground text-micro">
                                         {t.costBasis > 0 ? amount(t.costBasis, t.costBasisEur) : "—"}
                                       </td>
-                                      <td className="num px-3 py-2 text-right text-muted-foreground text-[11px]">
+                                      <td className="num px-3 py-2 text-right text-muted-foreground text-micro">
                                         {t.qty > 0 && t.costBasis > 0
                                           ? amount(t.costBasis / t.qty, t.costBasisEur !== null ? t.costBasisEur / t.qty : null)
                                           : "—"}
                                       </td>
-                                      <td className="num px-3 py-2 text-right font-bold text-foreground text-[11px]">
+                                      <td className="num px-3 py-2 text-right font-semibold text-foreground text-micro">
                                         {t.currentValue !== null ? money(t.currentValue) : "—"}
                                       </td>
-                                      <td className={`num px-3 py-2 text-right font-bold text-[11px] ${shown(t.realized, t.realizedEur) > 0 ? "text-positive" : shown(t.realized, t.realizedEur) < 0 ? "text-negative" : "text-muted-foreground/70"}`}>
+                                      <td className={`num px-3 py-2 text-right font-semibold text-micro ${shown(t.realized, t.realizedEur) > 0 ? "text-positive" : shown(t.realized, t.realizedEur) < 0 ? "text-negative" : "text-muted-foreground/70"}`}>
                                         {t.realized !== 0
                                           ? signed(t.realized, t.realizedEur)
                                           : "—"}
                                       </td>
-                                      <td className={`num px-3 py-2 text-right font-bold text-[11px] ${t.unrealized === null ? "text-muted-foreground/70" : shown(t.unrealized, t.unrealizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
+                                      <td className={`num px-3 py-2 text-right font-semibold text-micro ${t.unrealized === null ? "text-muted-foreground/70" : shown(t.unrealized, t.unrealizedEur) >= 0 ? "text-positive" : "text-negative"}`}>
                                         {t.unrealized !== null
                                           ? signed(t.unrealized, t.unrealizedEur)
                                           : "—"}

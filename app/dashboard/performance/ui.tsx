@@ -16,10 +16,10 @@ export function Metric({
 }) {
   return (
     <div className="flex h-full flex-col gap-1 bg-card px-5 py-4">
-      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">{label}</span>
+      <span className="text-micro font-semibold text-faint">{label}</span>
       <span
         className={cn(
-          "num font-semibold tracking-[-0.02em]",
+          "num font-semibold",
           large ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl",
           tone === "positive" && "text-positive",
           tone === "negative" && "text-negative",
@@ -36,7 +36,7 @@ export function Metric({
 export function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="chip chip-violet num px-2 py-0.5 text-[11px]">{index}</span>
+      <span className="chip chip-violet num px-2 py-0.5 text-micro">{index}</span>
       <h2 className="title text-xl text-foreground sm:text-2xl">{children}</h2>
     </div>
   );

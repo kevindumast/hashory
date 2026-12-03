@@ -34,7 +34,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           backgroundColor: "#ffffff",
           color: "#151b23",
           fontFamily:
-            "Calibri, Carlito, 'Segoe UI', Arial, sans-serif",
+            "Inter, ui-sans-serif, system-ui, sans-serif",
         }}
       >
         <div style={{ maxWidth: "32rem", textAlign: "center" }}>
@@ -42,8 +42,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             style={{
               margin: 0,
               fontSize: "0.75rem",
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
               opacity: 0.7,
             }}
           >

@@ -45,7 +45,7 @@ export function ClaudeAccessPanel() {
     <section className={cn("rounded-2xl border bg-card p-6", enabled ? "border-line" : "border-violet/40")}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-foreground">Accès de Claude</h2>
+          <h2 className="text-lg font-semibold text-foreground">Accès de Claude</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {access === undefined
               ? "Chargement…"
@@ -59,22 +59,22 @@ export function ClaudeAccessPanel() {
         <Switch
           checked={enabled}
           disabled={access === undefined || access === null}
-          onCheckedChange={(checked) => void toggle(checked)}
-          aria-label="Autoriser Claude à lire mon portefeuille"
+          label={enabled ? "Ouvert" : "Fermé"}
+          onToggle={() => void toggle(!enabled)}
           className="mt-1 cursor-pointer"
         />
       </div>
 
       {access && access.activity.length > 0 && (
         <details className="group mt-5">
-          <summary className="cursor-pointer text-sm font-bold text-foreground">
+          <summary className="cursor-pointer text-sm font-semibold text-foreground">
             Derniers appels ({access.activity.length})
           </summary>
           <ul className="mt-3 divide-y divide-line rounded-2xl border border-line text-xs">
             {access.activity.map((entry) => (
               <li key={entry.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-muted-foreground">
                 <span className="num text-foreground">{dateTime.format(entry.createdAt)}</span>
-                <span className="font-bold text-foreground">{TOOL_LABELS[entry.tool] ?? entry.tool}</span>
+                <span className="font-semibold text-foreground">{TOOL_LABELS[entry.tool] ?? entry.tool}</span>
                 <span className="num">
                   {entry.rowCount} élément{entry.rowCount > 1 ? "s" : ""}
                 </span>

@@ -56,14 +56,14 @@ function fmt(v: number | null) {
 
 function ReturnCell({ value }: { value: number | null }) {
   return (
-    <td className={`num px-2 py-2 text-center text-[12px] font-bold rounded ${cellColor(value)}`} style={cellBg(value)}>
+    <td className={`num px-2 py-2 text-center text-caption font-semibold rounded ${cellColor(value)}`} style={cellBg(value)}>
       {fmt(value)}
     </td>
   );
 }
 
 function SummaryCell({ value }: { value: number | null }) {
-  return <td className="num px-2 py-2 text-center text-[12px] font-semibold bg-muted/30 text-muted-foreground">{fmt(value)}</td>;
+  return <td className="num px-2 py-2 text-center text-caption font-semibold bg-muted/30 text-muted-foreground">{fmt(value)}</td>;
 }
 
 function ReturnsTable({ title, data, cols, colsFull }: { title: string; data: Map<number, (number | null)[]>; cols: string[]; colsFull: string[] }) {
@@ -73,7 +73,7 @@ function ReturnsTable({ title, data, cols, colsFull }: { title: string; data: Ma
   const yearTotals = years.map((y) => compoundReturns(data.get(y) ?? []));
   return (
     <div className="space-y-3">
-      <h2 className="text-sm font-bold tracking-tight text-foreground">{title}</h2>
+      <h2 className="text-sm font-semibold text-foreground">{title}</h2>
       {/* Téléphone : le tableau pivote — une ligne par période, une colonne
           par année. Treize colonnes ne tiennent pas en 400 px ; trois ou
           quatre années, si. */}
@@ -81,21 +81,21 @@ function ReturnsTable({ title, data, cols, colsFull }: { title: string; data: Ma
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-border/60">
-              <th className="px-3 py-2.5 text-left num text-[10px] uppercase tracking-[0.2em] text-muted-foreground" />
+              <th className="px-3 py-2.5 text-left text-micro text-muted-foreground" />
               {years.map((year) => (
-                <th key={year} className="px-1 py-2.5 text-center num text-[11px] font-bold text-foreground">{year}</th>
+                <th key={year} className="px-1 py-2.5 text-center num text-micro font-semibold text-foreground">{year}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {cols.map((col, i) => (
               <tr key={col} className="border-b border-border/30">
-                <td title={colsFull[i]} className="px-3 py-1 num text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{col}</td>
+                <td title={colsFull[i]} className="px-3 py-1 text-micro text-muted-foreground">{col}</td>
                 {years.map((year) => <ReturnCell key={year} value={data.get(year)?.[i] ?? null} />)}
               </tr>
             ))}
             <tr>
-              <td className="px-3 py-1.5 num text-[10px] font-bold uppercase tracking-[0.16em] text-foreground">Total</td>
+              <td className="px-3 py-1.5 text-micro font-semibold text-foreground">Total</td>
               {yearTotals.map((total, yi) => <ReturnCell key={years[yi]} value={total} />)}
             </tr>
           </tbody>
@@ -105,15 +105,15 @@ function ReturnsTable({ title, data, cols, colsFull }: { title: string; data: Ma
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-border/60">
-              <th className="px-4 py-3 text-left num text-[10px] uppercase tracking-[0.24em] text-muted-foreground w-16">Année</th>
-              {cols.map((col, i) => <th key={col} title={colsFull[i]} className="px-2 py-3 text-center num text-[10px] uppercase tracking-[0.24em] text-muted-foreground min-w-[80px]">{col}</th>)}
-              <th className="px-2 py-3 text-center num text-[10px] uppercase tracking-[0.24em] text-muted-foreground min-w-[80px]">Total</th>
+              <th className="px-4 py-3 text-left text-micro text-muted-foreground w-16">Année</th>
+              {cols.map((col, i) => <th key={col} title={colsFull[i]} className="px-2 py-3 text-center text-micro text-muted-foreground min-w-[80px]">{col}</th>)}
+              <th className="px-2 py-3 text-center text-micro text-muted-foreground min-w-[80px]">Total</th>
             </tr>
           </thead>
           <tbody>
             {years.map((year, yi) => (
               <tr key={year} className="border-b border-border/30 hover:bg-muted/10 transition-colors">
-                <td className="num px-4 py-1.5 text-[12px] font-bold text-foreground">{year}</td>
+                <td className="num px-4 py-1.5 text-caption font-semibold text-foreground">{year}</td>
                 {(data.get(year) ?? []).map((val, i) => <ReturnCell key={i} value={val} />)}
                 <ReturnCell value={yearTotals[yi]} />
               </tr>
@@ -121,12 +121,12 @@ function ReturnsTable({ title, data, cols, colsFull }: { title: string; data: Ma
           </tbody>
           <tfoot>
             <tr className="border-t border-border/60">
-              <td className="px-4 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Moyenne</td>
+              <td className="px-4 py-2 text-micro font-semibold text-muted-foreground">Moyenne</td>
               {colAvgs.map((v, i) => <SummaryCell key={i} value={v} />)}
               <SummaryCell value={avg(yearTotals)} />
             </tr>
             <tr>
-              <td className="px-4 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Médiane</td>
+              <td className="px-4 py-2 text-micro font-semibold text-muted-foreground">Médiane</td>
               {colMeds.map((v, i) => <SummaryCell key={i} value={v} />)}
               <SummaryCell value={median(yearTotals)} />
             </tr>
@@ -153,15 +153,15 @@ export function SeasonalReturnsView({ snapshots, integrations, selectedIntegrati
     <div className="space-y-6">
       {/* Integration filter */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Portefeuille</span>
+        <span className="text-micro text-muted-foreground">Portefeuille</span>
         <div className="flex flex-wrap gap-1">
           <button onClick={() => onSelectIntegration("all")}
-            className={`px-3 py-1 text-[11px] font-bold rounded transition-colors cursor-pointer ${selectedIntegration === "all" ? "bg-primary text-primary-foreground" : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+            className={`px-3 py-1 text-micro font-semibold rounded transition-colors cursor-pointer ${selectedIntegration === "all" ? "bg-primary text-primary-foreground" : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
             Tous
           </button>
           {integrations.map((intg) => (
             <button key={intg._id} onClick={() => onSelectIntegration(String(intg._id))}
-              className={`px-3 py-1 text-[11px] font-bold rounded transition-colors cursor-pointer ${selectedIntegration === String(intg._id) ? "bg-primary text-primary-foreground" : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+              className={`px-3 py-1 text-micro font-semibold rounded transition-colors cursor-pointer ${selectedIntegration === String(intg._id) ? "bg-primary text-primary-foreground" : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
               {accountName(intg)}
             </button>
           ))}
@@ -181,7 +181,7 @@ export function SeasonalReturnsView({ snapshots, integrations, selectedIntegrati
         <>
           <ReturnsTable title="Rendements mensuels (%)" data={monthly} cols={MONTHS_SHORT} colsFull={MONTHS} />
           <ReturnsTable title="Rendements trimestriels (%)" data={quarterly} cols={QUARTERS} colsFull={quarterColsFull} />
-          <p className="text-[10px] text-muted-foreground/70 italic">
+          <p className="text-micro text-muted-foreground/70 italic">
             Rendement pondéré par le temps, en dollars : apports et retraits n&apos;entrent pas dans la
             performance, seuls les cours et les frais la font varier. Euros et stablecoins détenus comptent
             dans la valeur.

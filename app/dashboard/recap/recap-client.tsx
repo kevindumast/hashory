@@ -105,7 +105,7 @@ export function RecapClient() {
                   onClick={() => setSelectedYear(entry)}
                   aria-pressed={entry === year}
                   className={cn(
-                    "num shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors",
+                    "shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-micro transition-colors",
                     entry === year ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -177,7 +177,7 @@ export function RecapClient() {
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {recap.profiles.slice(0, 3).map((profile) => (
                     <div key={profile.id} className="float-card px-5 py-4">
-                      <p className="eyebrow text-jade">{profile.title}</p>
+                      <p className="eyebrow">{profile.title}</p>
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{profile.description}</p>
                     </div>
                   ))}
@@ -188,14 +188,14 @@ export function RecapClient() {
             <Reveal delay={80}>
               <div className="float-card space-y-5 px-5 py-5">
                 <p className="text-sm text-muted-foreground">
-                  Votre créneau favori : le <span className="font-bold text-foreground">{WEEKDAYS[peak.weekday]}</span>{" "}
-                  vers <span className="num font-bold text-foreground">{peak.hour} h</span>. Mois le plus chargé :{" "}
-                  <span className="font-bold text-foreground">{MONTH_NAMES[busiestMonth]}</span>
+                  Votre créneau favori : le <span className="font-semibold text-foreground">{WEEKDAYS[peak.weekday]}</span>{" "}
+                  vers <span className="num font-semibold text-foreground">{peak.hour} h</span>. Mois le plus chargé :{" "}
+                  <span className="font-semibold text-foreground">{MONTH_NAMES[busiestMonth]}</span>
                   {recap.busiestDay && recap.busiestDay.count > 1 && (
                     <>
                       , et une journée record le{" "}
-                      <span className="font-bold text-foreground">{dayLabel(recap.busiestDay.timestamp)}</span> avec{" "}
-                      <span className="num font-bold text-foreground">{recap.busiestDay.count}</span> opérations
+                      <span className="font-semibold text-foreground">{dayLabel(recap.busiestDay.timestamp)}</span> avec{" "}
+                      <span className="num font-semibold text-foreground">{recap.busiestDay.count}</span> opérations
                     </>
                   )}
                   .
@@ -231,7 +231,7 @@ export function RecapClient() {
                     <p className="eyebrow">Bilan de {recap.verdicts.items.length} cessions</p>
                     <p
                       className={cn(
-                        "num mt-2 text-3xl font-bold tracking-[-0.03em]",
+                        "num mt-2 text-3xl font-semibold",
                         recap.verdicts.totalDeltaUsd >= 0 ? "text-positive" : "text-negative"
                       )}
                     >
@@ -268,7 +268,7 @@ export function RecapClient() {
                     {recap.fees.byAccount.map((entry) => (
                       <li key={entry.account} className="px-5 py-3">
                         <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-sm font-bold text-foreground">{entry.account}</span>
+                          <span className="text-sm font-semibold text-foreground">{entry.account}</span>
                           <span className="num text-sm text-muted-foreground">{usdCents.format(entry.usd)}</span>
                         </div>
                         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface" aria-hidden>
@@ -309,7 +309,7 @@ export function RecapClient() {
                   ) : (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {recap.discoveries.map((asset) => (
-                        <span key={asset} className="chip chip-violet text-xs font-bold">{asset}</span>
+                        <span key={asset} className="chip chip-violet text-xs font-semibold">{asset}</span>
                       ))}
                     </div>
                   )}
@@ -321,7 +321,7 @@ export function RecapClient() {
                       <li key={entry.asset} className="flex items-baseline justify-between text-sm">
                         <span className="text-foreground">
                           <span className="num mr-2 text-faint">{index + 1}</span>
-                          <span className="font-bold">{entry.asset}</span>
+                          <span className="font-semibold">{entry.asset}</span>
                         </span>
                         <span className="num text-muted-foreground">{entry.count} op.</span>
                       </li>
@@ -368,7 +368,7 @@ function Heatmap({ grid }: { grid: number[][] }) {
       >
         {grid.map((row, weekday) => (
           <div key={weekday} className="contents">
-            <span className="num self-center text-[10px] text-faint">{HEAT_DAYS[weekday]}</span>
+            <span className="num self-center text-micro text-faint">{HEAT_DAYS[weekday]}</span>
             {row.map((count, hour) => (
               <span
                 key={hour}
@@ -406,7 +406,7 @@ function MonthBars({ monthly }: { monthly: number[] }) {
               style={{ height: `${Math.max(4, (count / max) * 100)}%` }}
             />
           </div>
-          <span className="num text-[10px] text-faint">{MONTHS[month]}</span>
+          <span className="num text-micro text-faint">{MONTHS[month]}</span>
         </div>
       ))}
     </div>
@@ -426,7 +426,7 @@ function VerdictList({
 }) {
   return (
     <div className="bg-card px-5 py-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">{title}</p>
+      <p className="text-micro font-semibold text-faint">{title}</p>
       {items.length === 0 ? (
         <p className="mt-2 text-sm text-muted-foreground">{empty}</p>
       ) : (
@@ -435,15 +435,15 @@ function VerdictList({
             <li key={`${item.timestamp}-${item.given.asset}`} className="flex items-baseline justify-between gap-3 py-2.5">
               <div className="min-w-0">
                 <p className="truncate text-sm text-foreground">
-                  <span className="num">{quantity(item.given.quantity)}</span> <span className="font-bold">{item.given.asset}</span>
+                  <span className="num">{quantity(item.given.quantity)}</span> <span className="font-semibold">{item.given.asset}</span>
                   <span className="text-faint"> → </span>
-                  <span className="num">{quantity(item.received.quantity)}</span> <span className="font-bold">{item.received.asset}</span>
+                  <span className="num">{quantity(item.received.quantity)}</span> <span className="font-semibold">{item.received.asset}</span>
                 </p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-micro text-muted-foreground">
                   {dayLabel(item.timestamp)} · {item.account}
                 </p>
               </div>
-              <span className={cn("num shrink-0 text-sm font-bold", tone === "positive" ? "text-positive" : "text-negative")}>
+              <span className={cn("num shrink-0 text-sm font-semibold", tone === "positive" ? "text-positive" : "text-negative")}>
                 {signedUsd(item.deltaUsd)}
               </span>
             </li>

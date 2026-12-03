@@ -10,7 +10,8 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HashoryLogo } from "@/components/hashory-logo";
-import { RollingText, ScrollProgress } from "@/components/motion";
+import { ScrollProgress } from "@/components/motion";
+import { FluidHoverItem, FluidHoverList } from "@/components/fluid-hover-list";
 
 const navLinks = [
   { href: "/#apercu", label: "Aperçu" },
@@ -39,32 +40,38 @@ export function SiteHeader() {
         <div className="flex h-16 w-full items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 text-foreground">
             <HashoryLogo size={24} />
-            <span className="text-sm font-bold uppercase leading-none tracking-[0.28em]">Hashory</span>
+            <span className="text-sm font-semibold leading-none">Hashory</span>
           </Link>
-          <nav className="hidden items-center gap-8 text-[15px] text-slate lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "group transition-colors hover:text-foreground",
-                  pathname === link.href && "text-foreground"
-                )}
-              >
-                <RollingText text={link.label} />
-              </Link>
+          <FluidHoverList
+            as="nav"
+            axis="x"
+            aria-label="Navigation"
+            className="hidden items-center text-body lg:flex"
+          >
+            {navLinks.map((link, index) => (
+              <FluidHoverItem key={link.href} index={index}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "flex h-9 items-center px-3 text-muted-foreground transition-colors duration-80 hover:text-foreground",
+                    pathname === link.href && "text-foreground"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              </FluidHoverItem>
             ))}
-          </nav>
+          </FluidHoverList>
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <SignedOut>
               <Link
                 href="/sign-in"
-                className="hidden px-2 text-[15px] text-slate transition-colors hover:text-foreground md:inline"
+                className="hidden px-2 text-body text-muted-foreground transition-colors duration-80 hover:text-foreground md:inline"
               >
                 Se connecter
               </Link>
-              <Button asChild size="sm" className="hidden h-9 px-4 md:inline-flex">
+              <Button asChild className="hidden md:inline-flex">
                 <Link href="/sign-up">Commencer</Link>
               </Button>
             </SignedOut>
@@ -97,24 +104,25 @@ export function SiteHeader() {
                 side="right"
                 className="flex w-full max-w-xs flex-col gap-6 bg-background overscroll-contain"
               >
-                <div className="flex flex-col gap-2 pt-6">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "pressable rounded-xl px-3 py-3 text-base font-bold hover:bg-muted hover:text-foreground",
-                        pathname === link.href && "bg-muted text-foreground"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
+                <FluidHoverList as="nav" aria-label="Navigation" className="flex flex-col pt-6">
+                  {navLinks.map((link, index) => (
+                    <FluidHoverItem key={link.href} index={index}>
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          "flex h-11 items-center rounded-lg px-3 text-subtitle text-muted-foreground transition-colors duration-80 hover:text-foreground",
+                          pathname === link.href && "bg-active text-foreground"
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    </FluidHoverItem>
                   ))}
-                </div>
+                </FluidHoverList>
                 <div className="flex flex-col gap-3">
                   <SignedOut>
-                    <Button asChild variant="outline" className="w-full" onClick={() => setIsOpen(false)}>
+                    <Button asChild variant="tertiary" className="w-full" onClick={() => setIsOpen(false)}>
                       <Link href="/sign-in">Se connecter</Link>
                     </Button>
                     <Button asChild className="w-full" onClick={() => setIsOpen(false)}>
@@ -122,7 +130,7 @@ export function SiteHeader() {
                     </Button>
                   </SignedOut>
                   <SignedIn>
-                    <Button asChild variant="outline" className="w-full" onClick={() => setIsOpen(false)}>
+                    <Button asChild variant="tertiary" className="w-full" onClick={() => setIsOpen(false)}>
                       <Link href="/dashboard">Mon espace</Link>
                     </Button>
                     <div className="flex justify-start">

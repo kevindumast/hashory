@@ -126,7 +126,7 @@ export function FlaggedFlows({
 
   if (items === undefined) {
     // Rapport enregistré avant l'ajout du détail : le prochain recalcul le complète.
-    return <p className="mt-1.5 text-[11px] text-faint">Le détail s&apos;affichera après la prochaine mise à jour du portefeuille.</p>;
+    return <p className="mt-1.5 text-micro text-faint">Le détail s&apos;affichera après la prochaine mise à jour du portefeuille.</p>;
   }
   if (items.length === 0) return null;
   const noun = direction === "in" ? "entrée" : "envoi";
@@ -136,8 +136,8 @@ export function FlaggedFlows({
     <div className="mt-2.5">
       <div className="flex flex-wrap gap-1.5">
         {byAccount.map(([account, group]) => (
-          <span key={account} className="chip bg-surface text-[11px] text-foreground">
-            <span className="font-bold">{nameOf(account)}</span>
+          <span key={account} className="chip bg-surface text-micro text-foreground">
+            <span className="font-semibold">{nameOf(account)}</span>
             <span className="num font-normal text-muted-foreground">
               {group.count} · {eur.format(group.valueEur)}
             </span>
@@ -149,13 +149,13 @@ export function FlaggedFlows({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline"
+        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline"
       >
         {open ? "Masquer le détail" : `Voir et pointer ${listed > 1 ? `les ${listed} ${noun}s` : `l'${noun}`}`}
         <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
       </button>
       {justified > 0 && (
-        <span className="ml-3 inline-flex items-center gap-1 text-[11px] font-bold text-jade">
+        <span className="ml-3 inline-flex items-center gap-1 text-micro font-semibold text-jade">
           <CheckCircle2 className="size-3" />
           {justified} déjà pointée{justified > 1 ? "s" : ""}
         </span>
@@ -171,7 +171,7 @@ export function FlaggedFlows({
               return (
                 <Fragment key={i}>
                 {firstSmall && (
-                  <li className="bg-surface px-3.5 py-2 text-[11px] text-muted-foreground">
+                  <li className="bg-surface px-3.5 py-2 text-micro text-muted-foreground">
                     Moins de 1 € : poussière, récompenses en sats, jetons promotionnels. Sans effet notable sur l&apos;impôt.
                   </li>
                 )}
@@ -190,11 +190,11 @@ export function FlaggedFlows({
             })}
           </ul>
           {listed > items.length && (
-            <p className="border-t border-line bg-surface px-3.5 py-2 text-[11px] text-muted-foreground">
+            <p className="border-t border-line bg-surface px-3.5 py-2 text-micro text-muted-foreground">
               Les {items.length} plus importantes sur {listed}.
             </p>
           )}
-          <p className="border-t border-line bg-surface px-3.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="border-t border-line bg-surface px-3.5 py-2 text-micro leading-relaxed text-muted-foreground">
             {direction === "in"
               ? "Si ces jetons viennent d'une autre plateforme ou d'un wallet à vous, connectez-le : leur prix d'achat sera repris. Sinon, pointez-les : achat payé ailleurs, airdrop, revenu… avec la référence du justificatif."
               : "Si l'adresse est à vous, connectez-la : le transfert devient interne. Sinon, pointez l'envoi : un paiement en crypto est une cession à déclarer."}
@@ -262,17 +262,17 @@ function FlowRow({
     <li className={cn("px-3.5 py-2.5", item.justification && "bg-jade/[0.03]")}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
         <div className="min-w-0">
-          <p className="text-[13px] text-foreground">
-            <span className="font-bold">
+          <p className="text-body text-foreground">
+            <span className="font-semibold">
               {direction === "out" ? "−" : "+"}
               <span className="num">{qty.format(item.quantity)}</span> {item.asset}
             </span>
             <span className="text-muted-foreground"> · {nameOf(item.account)}</span>
           </p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-micro text-muted-foreground">
             <span className="num">{dateLabel(item.date)}</span>
             {pointed ? (
-              <span className="chip chip-jade px-1.5 py-0 text-[10px]" title={item.justification?.note ?? pointed.hint}>
+              <span className="chip chip-jade px-1.5 py-0 text-micro" title={item.justification?.note ?? pointed.hint}>
                 <Stamp className="size-3" />
                 {pointed.label}
                 {item.justification?.costEur !== undefined && pointed.needsCost && (
@@ -282,12 +282,12 @@ function FlowRow({
             ) : (
               <span
                 title={reason.hint}
-                className={cn("chip px-1.5 py-0 text-[10px]", reason.tone === "ok" ? "chip-jade" : "bg-chart-4/10 text-chart-4")}
+                className={cn("chip px-1.5 py-0 text-micro", reason.tone === "ok" ? "chip-jade" : "bg-chart-4/10 text-chart-4")}
               >
                 {reason.label}
               </span>
             )}
-            {item.protocol && <span className="chip chip-violet px-1.5 py-0 text-[10px]">{item.protocol}</span>}
+            {item.protocol && <span className="chip chip-violet px-1.5 py-0 text-micro">{item.protocol}</span>}
             {item.txId && (
               <button
                 type="button"
@@ -301,20 +301,20 @@ function FlowRow({
             )}
           </p>
           {item.justification?.note ? (
-            <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">Justificatif : {item.justification.note}</p>
+            <p className="mt-0.5 text-micro leading-relaxed text-muted-foreground">Justificatif : {item.justification.note}</p>
           ) : (
-            !pointed && <p className="mt-0.5 text-[11px] leading-relaxed text-faint">{reason.hint}</p>
+            !pointed && <p className="mt-0.5 text-micro leading-relaxed text-faint">{reason.hint}</p>
           )}
           {!item.justification && item.suggestion && (
-            <p className="mt-1.5 flex flex-wrap items-center gap-2 rounded-lg bg-violet/5 px-2.5 py-1.5 text-[11px] text-foreground">
+            <p className="mt-1.5 flex flex-wrap items-center gap-2 rounded-lg bg-violet/5 px-2.5 py-1.5 text-micro text-foreground">
               <span>
                 Piste : {direction === "in" ? "envoi de" : "réception de"}{" "}
-                <span className="num font-bold">{qty.format(item.suggestion.quantity)} {item.asset}</span> depuis{" "}
-                <span className="font-bold">{nameOf(item.suggestion.account)}</span> le{" "}
+                <span className="num font-semibold">{qty.format(item.suggestion.quantity)} {item.asset}</span> depuis{" "}
+                <span className="font-semibold">{nameOf(item.suggestion.account)}</span> le{" "}
                 <span className="num">{dateLabel(item.suggestion.date)}</span>.
               </span>
               {item.id && (
-                <button type="button" onClick={() => void confirmSuggestion()} className="font-bold text-violet hover:underline">
+                <button type="button" onClick={() => void confirmSuggestion()} className="font-semibold text-violet hover:underline">
                   C&apos;est mon transfert
                 </button>
               )}
@@ -322,7 +322,7 @@ function FlowRow({
           )}
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1.5">
-          <span className="num text-[13px] font-bold text-foreground">
+          <span className="num text-body font-semibold text-foreground">
             {item.valueEur !== null ? eur.format(item.valueEur) : "cours inconnu"}
           </span>
           <span className="flex items-center gap-1">
@@ -330,7 +330,7 @@ function FlowRow({
               type="button"
               onClick={onToggle}
               aria-expanded={expanded}
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold text-muted-foreground hover:bg-surface hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-micro font-semibold text-muted-foreground hover:bg-surface hover:text-foreground"
             >
               <Search className="size-3" />
               Approfondir
@@ -340,7 +340,7 @@ function FlowRow({
                 type="button"
                 onClick={onJustify}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-colors",
+                  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-micro font-semibold transition-colors",
                   item.justification ? "text-jade hover:bg-jade/10" : "bg-violet text-white hover:brightness-110"
                 )}
               >
@@ -353,7 +353,7 @@ function FlowRow({
       </div>
 
       {expanded && (
-        <dl className="mt-2.5 grid gap-x-6 gap-y-2 rounded-xl border border-line bg-card px-3.5 py-3 text-[12px] sm:grid-cols-2">
+        <dl className="mt-2.5 grid gap-x-6 gap-y-2 rounded-xl border border-line bg-card px-3.5 py-3 text-caption sm:grid-cols-2">
           <Detail label="Compte">
             {nameOf(item.account)}
             {BLOCKCHAIN_NETWORKS[provider] && <span className="text-muted-foreground"> · {BLOCKCHAIN_NETWORKS[provider]}</span>}
@@ -363,7 +363,7 @@ function FlowRow({
             <Detail label="Transaction">
               <span className="font-mono">{shortTx(item.txId)}</span>
               {txUrl && (
-                <a href={txUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 font-bold text-violet hover:underline">
+                <a href={txUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 font-semibold text-violet hover:underline">
                   Explorateur <ExternalLink className="size-3" />
                 </a>
               )}
@@ -374,7 +374,7 @@ function FlowRow({
               <>
                 <span className="font-mono">{shortAddress(item.counterparty)}</span>
                 {addressUrl && (
-                  <a href={addressUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 font-bold text-violet hover:underline">
+                  <a href={addressUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 font-semibold text-violet hover:underline">
                     Historique de l&apos;adresse <ExternalLink className="size-3" />
                   </a>
                 )}
@@ -406,7 +406,7 @@ function FlowRow({
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-faint">{label}</dt>
+      <dt className="text-micro font-semibold text-faint">{label}</dt>
       <dd className="mt-0.5 break-words text-foreground">{children}</dd>
     </div>
   );
@@ -427,7 +427,7 @@ export function ServiceSwaps({ swaps }: { swaps: ServiceSwap[] }) {
 
   const side = (flow: ServiceSwap["given"], sign: "−" | "+") => (
     <span className="min-w-0">
-      <span className="font-bold text-foreground">
+      <span className="font-semibold text-foreground">
         {sign}
         <span className="num">{qty.format(flow.quantity)}</span> {flow.asset}
       </span>
@@ -437,7 +437,7 @@ export function ServiceSwaps({ swaps }: { swaps: ServiceSwap[] }) {
           type="button"
           onClick={() => copyTx(flow.txId!)}
           title={`Copier ${flow.txId}`}
-          className="ml-1.5 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-foreground"
+          className="ml-1.5 inline-flex items-center gap-1 font-mono text-micro text-muted-foreground hover:text-foreground"
         >
           {shortTx(flow.txId)}
           <Copy className="size-3" />
@@ -452,7 +452,7 @@ export function ServiceSwaps({ swaps }: { swaps: ServiceSwap[] }) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline"
       >
         {open ? "Masquer" : swaps.length > 1 ? `Voir les ${swaps.length} échanges` : "Voir l'échange"}
         <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
@@ -460,13 +460,13 @@ export function ServiceSwaps({ swaps }: { swaps: ServiceSwap[] }) {
       {open && (
         <ul className="mt-2 divide-y divide-line overflow-hidden rounded-xl border border-line">
           {swaps.map((swap, i) => (
-            <li key={i} className="px-3.5 py-2.5 text-[13px]">
+            <li key={i} className="px-3.5 py-2.5 text-body">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {side(swap.given, "−")}
                 <ArrowRight className="size-3.5 shrink-0 text-faint" aria-label="échangé contre" />
                 {side(swap.received, "+")}
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-micro text-muted-foreground">
                 <span className="num">{dateLabel(swap.date)}</span> · envoyé{" "}
                 <span className="num">{eur.format(swap.givenEur)}</span>, reçu{" "}
                 <span className="num">{eur.format(swap.receivedEur)}</span>

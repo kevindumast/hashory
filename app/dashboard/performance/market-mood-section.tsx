@@ -117,7 +117,7 @@ function ZoneBar({ label, timing }: { label: string; timing: SideTiming }) {
   return (
     <div className="space-y-2 px-5 py-4">
       <div className="flex items-baseline justify-between gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">{label}</span>
+        <span className="text-micro font-semibold text-faint">{label}</span>
         <span className="num text-xs text-muted-foreground">
           {usd(timing.totalUsd)} · {timing.days} jour{timing.days > 1 ? "s" : ""}
         </span>
@@ -133,7 +133,7 @@ function ZoneBar({ label, timing }: { label: string; timing: SideTiming }) {
           ) : null
         )}
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-micro text-muted-foreground">
         {FEAR_GREED_ZONES.filter((zone) => timing.shareByZone[zone.id] > 0).map((zone) => (
           <span key={zone.id} className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ background: ZONE_COLOR[zone.id] }} />
@@ -250,10 +250,10 @@ export function MarketMoodSection({ range }: { range: { fromDay: number; toDay: 
 
             <div className="float-card p-4 sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                <p className="text-micro font-semibold text-faint">
                   Indice Fear &amp; Greed · vos décisions
                 </p>
-                <div className="flex items-center gap-4 text-[11px] text-muted-foreground" aria-hidden>
+                <div className="flex items-center gap-4 text-micro text-muted-foreground" aria-hidden>
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-violet" /> Achat
                   </span>
@@ -389,7 +389,7 @@ export function MarketMoodSection({ range }: { range: { fromDay: number; toDay: 
               </div>
             )}
 
-            <p className="text-[11px] text-faint">
+            <p className="text-micro text-faint">
               Source : alternative.me, une valeur par jour depuis février 2018. Seuls les échanges
               entre monnaie (ou stablecoin) et actif sont comptés.
               {profile && profile.uncoveredDays > 0

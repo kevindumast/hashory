@@ -8,6 +8,7 @@ import { ReactNode, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { convexClient, isConvexConfigured } from "@/convex/client";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { FluidProvider } from "@/lib/fluid-provider";
 import { ClerkUserSync } from "@/components/auth/clerk-user-sync";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -52,11 +53,15 @@ export function Providers({ children }: ProvidersProps) {
     };
   }, []);
 
+  // Fluid Functionalism : mouvement réduit selon le système
+  // (`MotionConfig reducedMotion="user"`), forme et taille des contrôles.
   const tooltipWrapped = (
-    <TooltipProvider delayDuration={150}>
-      {children}
-      <Toaster />
-    </TooltipProvider>
+    <FluidProvider shape="rounded" size="default">
+      <TooltipProvider>
+        {children}
+        <Toaster />
+      </TooltipProvider>
+    </FluidProvider>
   );
 
   if (!publishableKey) {
