@@ -11,7 +11,7 @@ import { useDashboardData } from "@/components/dashboard/dashboard-data-context"
 import { isActivePath, mobileMore as moreItems, mobileTabs as primaryTabs } from "@/components/dashboard/nav-config"
 
 const tabClass =
-  "pressable relative flex h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full text-[11px] font-bold"
+  "pressable relative flex h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full text-micro font-semibold"
 
 /**
  * Barre d'onglets flottante, mobile uniquement. Une pilule posée en bas de
@@ -96,7 +96,7 @@ export function BottomNav() {
                   onClick={() => setMoreOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "pressable flex flex-col gap-3 rounded-2xl p-4 text-sm font-bold",
+                    "pressable flex flex-col gap-3 rounded-2xl p-4 text-sm font-semibold",
                     active ? "bg-violet-soft text-foreground" : "bg-surface text-foreground hover:bg-muted"
                   )}
                 >
@@ -116,7 +116,7 @@ export function BottomNav() {
               setMoreOpen(false)
               openDialog()
             }}
-            className="pressable mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-bold text-background hover:opacity-90"
+            className="pressable mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background hover:opacity-90"
           >
             <Plug className="size-4" />
             Connecter une source

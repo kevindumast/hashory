@@ -125,11 +125,11 @@ export default function PricingPage() {
                 </div>
 
                 <p className="mt-6 flex items-baseline gap-x-2">
-                  <span className="text-5xl font-bold tracking-[-0.03em] text-foreground">
+                  <span className="text-5xl font-semibold text-foreground">
                     {tier.price}
                   </span>
                   {tier.priceFrequency && (
-                    <span className="num text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                    <span className="text-micro text-muted-foreground">
                       {tier.priceFrequency}
                     </span>
                   )}
@@ -155,7 +155,7 @@ export default function PricingPage() {
                   asChild
                   size="lg"
                   className="mt-8 w-full"
-                  variant={tier.recommended ? "default" : "outline"}
+                  variant={tier.recommended ? "primary" : "tertiary"}
                 >
                   <Link href={tier.ctaHref}>{tier.cta}</Link>
                 </Button>

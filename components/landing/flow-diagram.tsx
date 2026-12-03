@@ -64,8 +64,8 @@ export function FlowDiagram() {
       </svg>
 
       {/* Libellés de colonne */}
-      <span className="eyebrow absolute left-0 top-0 -translate-y-8 text-[11px]">Sources</span>
-      <span className="eyebrow absolute right-0 top-0 -translate-y-8 text-[11px] text-jade">
+      <span className="eyebrow absolute left-0 top-0 -translate-y-8">Sources</span>
+      <span className="eyebrow absolute right-0 top-0 -translate-y-8">
         Lectures
       </span>
 
@@ -96,7 +96,7 @@ export function FlowDiagram() {
           <div className="absolute -inset-10 rounded-full bg-violet/15 blur-2xl" />
           <HashoryLogo size={52} className="relative" />
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-foreground">
+        <span className="text-micro font-semibold text-foreground">
           Hashory
         </span>
       </div>
@@ -113,11 +113,11 @@ export function FlowDiagram() {
 
       {/* Carte d'état, comme un relevé de terminal */}
       <div className="float-card absolute bottom-0 right-0 w-[min(100%,15rem)] rounded-2xl px-4 py-3.5">
-        <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-jade">
+        <p className="flex items-center gap-2 text-micro font-semibold text-jade">
           <span className="pulse-ring size-1.5 rounded-full bg-jade" />
           Synchronisation active
         </p>
-        <div className="mt-2 space-y-1 text-[13px] text-muted-foreground">
+        <div className="mt-2 space-y-1 text-body text-muted-foreground">
           <div>
             Sources : <span className="text-slate">exchanges, wallets, CSV</span>
           </div>

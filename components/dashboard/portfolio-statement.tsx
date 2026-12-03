@@ -69,10 +69,10 @@ function Figure({
 }) {
   return (
     <div className="flex flex-col gap-1 bg-card px-5 py-4">
-      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">{label}</span>
+      <span className="text-micro font-semibold text-faint">{label}</span>
       <span
         className={cn(
-          "num text-lg font-semibold tracking-[-0.02em] sm:text-xl",
+          "num text-lg font-semibold sm:text-xl",
           tone === "positive" && "text-positive",
           tone === "negative" && "text-negative",
           tone === "muted" && "text-muted-foreground",
@@ -249,7 +249,7 @@ export function PortfolioStatement({
             </div>
           </div>
 
-          <p className="num mt-3 text-4xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl">
+          <p className="num mt-3 text-4xl font-semibold text-foreground sm:text-5xl">
             {hasPrices ? fmt.format(figures.value) : "—"}
           </p>
 
@@ -308,10 +308,10 @@ export function PortfolioStatement({
         {liquidation && liquidation.proceeds > 0 && (
           <div className="p-3 sm:p-4">
             <div className="rounded-2xl bg-surface px-4 py-4 sm:px-5">
-              <p className="eyebrow text-jade">Si vous liquidiez tout aujourd&apos;hui</p>
+              <p className="eyebrow">Si vous liquidiez tout aujourd&apos;hui</p>
 
               <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="num text-3xl font-bold tracking-[-0.03em] text-foreground">
+                <span className="num text-3xl font-semibold text-foreground">
                   {fmt.format(liquidation.net)}
                 </span>
                 <span className="text-sm text-muted-foreground">en poche</span>
@@ -345,7 +345,7 @@ export function PortfolioStatement({
                 />
                 <span className="bg-negative" style={{ width: `${liquidationShare(liquidation.tax)}%` }} />
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground" aria-hidden>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-micro text-muted-foreground" aria-hidden>
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full bg-slate/40" /> Capital
                 </span>

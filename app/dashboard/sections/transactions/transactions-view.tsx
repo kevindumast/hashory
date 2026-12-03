@@ -38,7 +38,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { type TransactionEntry, currencyFormatter } from "@/hooks/dashboard/useDashboardMetrics"
 import { EUR_STABLECOINS, USD_STABLECOINS, isFiat, normalizeAsset } from "@/lib/ledger"
@@ -214,7 +214,7 @@ const TAB_HINTS: Partial<Record<TabId, React.ReactNode>> = {
     <>
       Cessions de crypto contre une monnaie ayant cours légal (art. 150 VH bis du CGI). Les échanges
       crypto contre crypto ne sont pas imposables. Le calcul qui fait foi est dans la{" "}
-      <Link href="/dashboard/tax-report" className="font-bold text-foreground underline underline-offset-4">
+      <Link href="/dashboard/tax-report" className="font-semibold text-foreground underline underline-offset-4">
         déclaration fiscale
       </Link>
       .
@@ -655,7 +655,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                 aria-selected={active}
                 onClick={() => setTab(id)}
                 className={cn(
-                  "inline-flex h-8 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-colors md:flex-none",
+                  "inline-flex h-8 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors md:flex-none",
                   active ? "bg-card text-foreground ring-1 ring-line" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -676,7 +676,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={handleExport} disabled={exportRows.length === 0} className="flex-1 md:flex-none">
+          <Button variant="tertiary" onClick={handleExport} disabled={exportRows.length === 0} className="flex-1 md:flex-none">
             <Download />
             {selected.size > 0 ? "Exporter la sélection" : "Exporter"}
             <span className="num rounded-full bg-surface px-1.5 text-xs leading-5 text-muted-foreground">{exportRows.length}</span>
@@ -736,7 +736,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
           />
         )}
         {activeFilters > 0 && (
-          <button type="button" onClick={resetFilters} className="px-2 text-sm font-bold text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={resetFilters} className="px-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
             Réinitialiser
           </button>
         )}
@@ -744,7 +744,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
         <div className="ml-auto flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="hidden md:inline-flex">
+              <Button variant="tertiary" className="hidden md:inline-flex">
                 <Columns3 />
                 Colonnes
                 {hiddenColumns.length > 0 && (
@@ -798,14 +798,14 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
         </div>
       </div>
 
-      {hint && <p className="border-b border-line bg-surface px-4 py-2.5 text-[13px] leading-relaxed text-muted-foreground md:px-5">{hint}</p>}
+      {hint && <p className="border-b border-line bg-surface px-4 py-2.5 text-body leading-relaxed text-muted-foreground md:px-5">{hint}</p>}
 
       {selected.size > 0 && (
         <div className="flex items-center gap-3 border-b border-line bg-violet-soft px-4 py-2 text-sm md:px-5">
-          <span className="font-bold text-violet">
+          <span className="font-semibold text-violet">
             <span className="num">{selected.size}</span> sélectionnée{selected.size > 1 ? "s" : ""}
           </span>
-          <button type="button" onClick={() => setSelected(new Set())} className="font-bold text-violet/80 hover:text-violet">
+          <button type="button" onClick={() => setSelected(new Set())} className="font-semibold text-violet/80 hover:text-violet">
             Tout désélectionner
           </button>
         </div>
@@ -839,17 +839,17 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                     <KindIcon kind={row.kind} className="mt-0.5" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-bold text-foreground">{row.label}</span>
-                        <span className="num shrink-0 whitespace-nowrap text-[11px] text-muted-foreground">
+                        <span className="text-sm font-semibold text-foreground">{row.label}</span>
+                        <span className="num shrink-0 whitespace-nowrap text-micro text-muted-foreground">
                           {formatDate(row.timestamp)} · {formatTime(row.timestamp)}
                         </span>
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] font-bold text-foreground">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-body font-semibold text-foreground">
                         {row.out && <FlowText flow={row.out} sign="-" />}
                         {row.out && row.in && <ArrowRight className="size-3 text-muted-foreground" />}
                         {row.in && <FlowText flow={row.in} sign="+" />}
                       </div>
-                      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                      <div className="mt-1 flex items-center justify-between gap-2 text-micro text-muted-foreground">
                         <span className="flex min-w-0 items-center gap-2 truncate">
                           {row.account}
                           <RowFlags row={row} compact />
@@ -868,8 +868,9 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                   <th className="w-12 py-3 pl-5 pr-2">
                     <Checkbox
                       aria-label="Sélectionner les lignes de la page"
-                      checked={headerChecked}
-                      onCheckedChange={(checked) => togglePage(checked === true)}
+                      checked={headerChecked === true}
+                      indeterminate={headerChecked === "indeterminate"}
+                      onCheckedChange={(checked) => togglePage(checked)}
                       className="border-border"
                     />
                   </th>
@@ -929,7 +930,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                                 e.stopPropagation()
                                 setDetailId(row.id)
                               }}
-                              className="text-left text-sm font-bold text-foreground hover:underline hover:underline-offset-4"
+                              className="text-left text-sm font-semibold text-foreground hover:underline hover:underline-offset-4"
                             >
                               {row.label}
                             </button>
@@ -938,8 +939,8 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3">
-                        <div className="num text-[13px] text-foreground">{formatDate(row.timestamp)}</div>
-                        <div className="num text-[11px] text-muted-foreground">{formatTime(row.timestamp)}</div>
+                        <div className="num text-body text-foreground">{formatDate(row.timestamp)}</div>
+                        <div className="num text-micro text-muted-foreground">{formatTime(row.timestamp)}</div>
                       </td>
                       <td className="px-3 py-3">{row.out && <FlowCell flow={row.out} sign="-" iconUrl={getCmcIconUrl(row.out.currency)} />}</td>
                       <td className="w-6 text-center">
@@ -947,14 +948,14 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                       </td>
                       <td className="px-3 py-3">{row.in && <FlowCell flow={row.in} sign="+" iconUrl={getCmcIconUrl(row.in.currency)} />}</td>
                       {isVisible("account") && (
-                        <td className="max-w-40 truncate px-3 py-3 text-[13px] text-muted-foreground">{row.account}</td>
+                        <td className="max-w-40 truncate px-3 py-3 text-body text-muted-foreground">{row.account}</td>
                       )}
                       {isVisible("price") && (
                         <td className="whitespace-nowrap px-3 py-3 text-right">
                           {row.price != null ? (
                             <>
-                              <span className="num text-[13px] text-foreground">{formatPrice(row.price)}</span>
-                              {row.priceCurrency && <span className="ml-1 text-[11px] text-muted-foreground">{row.priceCurrency}</span>}
+                              <span className="num text-body text-foreground">{formatPrice(row.price)}</span>
+                              {row.priceCurrency && <span className="ml-1 text-micro text-muted-foreground">{row.priceCurrency}</span>}
                             </>
                           ) : (
                             <Missing />
@@ -965,8 +966,8 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                         <td className="whitespace-nowrap px-3 py-3 text-right">
                           {row.fee ? (
                             <>
-                              <span className="num text-[13px] text-foreground">{formatFee(row.fee, row.feeAsset)}</span>
-                              {row.feeAsset && <span className="ml-1 text-[11px] text-muted-foreground">{row.feeAsset}</span>}
+                              <span className="num text-body text-foreground">{formatFee(row.fee, row.feeAsset)}</span>
+                              {row.feeAsset && <span className="ml-1 text-micro text-muted-foreground">{row.feeAsset}</span>}
                             </>
                           ) : (
                             <Missing />
@@ -974,12 +975,12 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                         </td>
                       )}
                       {isVisible("usd") && (
-                        <td className="whitespace-nowrap px-3 py-3 text-right text-[13px] font-bold text-foreground">
+                        <td className="whitespace-nowrap px-3 py-3 text-right text-body font-semibold text-foreground">
                           <MoneyValue value={row.valueUsd} approximate={row.approximate} formatter={currencyFormatter} />
                         </td>
                       )}
                       {isVisible("eur") && (
-                        <td className="whitespace-nowrap py-3 pl-3 pr-5 text-right text-[13px] font-bold text-foreground">
+                        <td className="whitespace-nowrap py-3 pl-3 pr-5 text-right text-body font-semibold text-foreground">
                           <MoneyValue value={row.valueEur} approximate={row.approximate} formatter={eurFormatter} />
                         </td>
                       )}
@@ -1017,7 +1018,7 @@ function Th({
     <th
       scope="col"
       className={cn(
-        "whitespace-nowrap px-3 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground",
+        "whitespace-nowrap px-3 py-3 text-micro font-semibold text-muted-foreground",
         align === "right" && "text-right",
         className,
       )}
@@ -1047,7 +1048,7 @@ function SortButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 align-middle uppercase leading-none tracking-[0.14em] transition-colors hover:text-foreground",
+        "inline-flex items-center gap-1.5 align-middle leading-none transition-colors hover:text-foreground",
         active && "text-foreground",
         align === "right" && "flex-row-reverse",
       )}
@@ -1075,15 +1076,13 @@ function FilterSelect({
       <SelectTrigger
         aria-label={label}
         className={cn(
-          "h-9 rounded-full font-bold shadow-none",
+          "h-9 rounded-full font-semibold shadow-none",
           active ? "border-transparent bg-violet-soft text-violet [&_svg]:!text-violet" : "border-border bg-card",
         )}
-      >
-        <SelectValue />
-      </SelectTrigger>
+      />
       <SelectContent className="max-h-72">
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
+        {options.map((option, index) => (
+          <SelectItem key={option.value} index={index} value={option.value}>
             {option.label}
           </SelectItem>
         ))}
@@ -1173,7 +1172,7 @@ function OnchainHint({
       </span>
       <span className="flex flex-wrap gap-1.5">
         {summary.networks.map((network) => (
-          <span key={network.provider} className="chip bg-card text-[11px] text-foreground ring-1 ring-line">
+          <span key={network.provider} className="chip bg-card text-micro text-foreground ring-1 ring-line">
             {network.name}
             <span className="num font-normal text-muted-foreground">{network.count}</span>
           </span>
@@ -1183,19 +1182,19 @@ function OnchainHint({
             type="button"
             onClick={onToggleSwaps}
             aria-pressed={swapsOnly}
-            className={cn("chip text-[11px] transition-colors", swapsOnly ? "bg-jade text-white" : "chip-jade hover:brightness-95")}
+            className={cn("chip text-micro transition-colors", swapsOnly ? "bg-jade text-white" : "chip-jade hover:brightness-95")}
           >
             {swaps} swap{swaps > 1 ? "s" : ""} via un service
             {swapsOnly ? <X className="size-3" /> : <span className="font-normal">· afficher</span>}
           </button>
         )}
         {summary.gasUsd > 0 && (
-          <span className="chip bg-card text-[11px] text-foreground ring-1 ring-line">
+          <span className="chip bg-card text-micro text-foreground ring-1 ring-line">
             Frais réseau <span className="num font-normal text-muted-foreground">{currencyFormatter.format(summary.gasUsd)}</span>
           </span>
         )}
         {summary.spoofed > 0 && (
-          <span className="chip bg-negative/10 text-[11px] text-negative" title="Jetons imitant un vrai symbole, envoyés par des arnaqueurs : Hashory les ignore dans ses calculs.">
+          <span className="chip bg-negative/10 text-micro text-negative" title="Jetons imitant un vrai symbole, envoyés par des arnaqueurs : Hashory les ignore dans ses calculs.">
             {summary.spoofed} faux jeton{summary.spoofed > 1 ? "s" : ""} ignoré{summary.spoofed > 1 ? "s" : ""}
           </span>
         )}
@@ -1208,7 +1207,7 @@ function RowFlags({ row, compact }: { row: Row; compact?: boolean }) {
   if (!row.taxable && row.reasons.length === 0 && !row.swap) return null
   const spoofed = row.reasons.includes("spoofed")
   return (
-    <span className={cn("flex items-center gap-2 text-[11px] font-bold", !compact && "mt-0.5")}>
+    <span className={cn("flex items-center gap-2 text-micro font-semibold", !compact && "mt-0.5")}>
       {row.taxable && <span className="text-violet">Imposable</span>}
       {row.swap && (
         <span className="text-jade" title="Échange via un service (swap, pont) : crypto contre crypto, non imposable : rien à déclarer.">
@@ -1239,7 +1238,7 @@ function TokenAvatar({ symbol, url, size = 28 }: { symbol: string; url: string |
     <span
       aria-hidden
       style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full bg-surface text-[9px] font-bold text-slate"
+      className="flex shrink-0 items-center justify-center rounded-full bg-surface text-[9px] font-semibold text-slate"
     >
       {symbol.slice(0, 3)}
     </span>
@@ -1262,7 +1261,7 @@ function FlowCell({ flow, sign, iconUrl }: { flow: Flow; sign: "+" | "-"; iconUr
   return (
     <div className="flex items-center gap-2.5">
       <TokenAvatar symbol={flow.currency} url={iconUrl} />
-      <span className={cn("text-[13px] font-bold", sign === "+" ? "text-foreground" : "text-slate")}>
+      <span className={cn("text-body font-semibold", sign === "+" ? "text-foreground" : "text-slate")}>
         <FlowText flow={flow} sign={sign} />
       </span>
     </div>
@@ -1328,7 +1327,7 @@ function EmptyState({
       {tab === "review" && <Check className="size-6 text-jade" aria-hidden />}
       <p className="text-sm text-muted-foreground">{message}</p>
       {filtered && (
-        <Button variant="outline" size="sm" onClick={onReset}>
+        <Button variant="tertiary" size="sm" onClick={onReset}>
           Réinitialiser les filtres
         </Button>
       )}
@@ -1369,17 +1368,17 @@ function TransactionDetail({
               {row.in && <DetailFlow title="Entrée" flow={row.in} sign="+" iconUrl={iconUrl(row.in.currency)} />}
 
               {row.taxable && (
-                <p className="rounded-2xl bg-violet-soft p-4 text-[13px] leading-relaxed text-violet">
-                  <span className="font-bold">Cession imposable.</span> Elle entre dans le calcul de votre{" "}
-                  <Link href="/dashboard/tax-report" className="font-bold underline underline-offset-4">
+                <p className="rounded-2xl bg-violet-soft p-4 text-body leading-relaxed text-violet">
+                  <span className="font-semibold">Cession imposable.</span> Elle entre dans le calcul de votre{" "}
+                  <Link href="/dashboard/tax-report" className="font-semibold underline underline-offset-4">
                     déclaration fiscale
                   </Link>
                   .
                 </p>
               )}
               {row.reasons.length > 0 && (
-                <div className="rounded-2xl bg-surface p-4 text-[13px] leading-relaxed text-muted-foreground">
-                  <p className="mb-1 flex items-center gap-1.5 font-bold text-foreground">
+                <div className="rounded-2xl bg-surface p-4 text-body leading-relaxed text-muted-foreground">
+                  <p className="mb-1 flex items-center gap-1.5 font-semibold text-foreground">
                     <CircleAlert className="size-3.5" aria-hidden /> À vérifier
                   </p>
                   <ul className="list-disc pl-5">
@@ -1428,7 +1427,7 @@ function TransactionDetail({
                       href={explorerUrl(row.provider, row.txId)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline"
                     >
                       Voir sur l&apos;explorateur <ExternalLink className="size-3" />
                     </a>
@@ -1440,11 +1439,11 @@ function TransactionDetail({
                   label={row.dex !== undefined ? "Swap sur un DEX" : "Swap via un service"}
                   note="Échange crypto contre crypto : non imposable"
                 >
-                  <span className="text-sm font-bold text-jade">{row.swap}</span>
+                  <span className="text-sm font-semibold text-jade">{row.swap}</span>
                   {row.dex !== undefined && (
                     <span className="mt-1 block text-xs text-muted-foreground">
                       {row.dex ? (
-                        <>DEX utilisé : <span className="font-bold text-foreground">{row.dex}</span></>
+                        <>DEX utilisé : <span className="font-semibold text-foreground">{row.dex}</span></>
                       ) : (
                         "DEX non reconnu : le contrat appelé est indiqué ci-dessous."
                       )}
@@ -1463,7 +1462,7 @@ function TransactionDetail({
                       href={addressExplorerUrl(row.provider, row.counterparty)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline"
                     >
                       Voir l&apos;adresse <ExternalLink className="size-3" />
                     </a>
@@ -1478,7 +1477,7 @@ function TransactionDetail({
                       href={explorerUrl(row.swapReceipt.provider, row.swapReceipt.txId)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-violet hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-violet hover:underline"
                     >
                       Voir sur l&apos;explorateur <ExternalLink className="size-3" />
                     </a>
@@ -1506,8 +1505,8 @@ function DetailFlow({ title, flow, sign, iconUrl }: { title: string; flow: Flow;
     <div className="flex items-center gap-3 rounded-2xl border border-line p-4">
       <TokenAvatar symbol={flow.currency} url={iconUrl} size={36} />
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{title}</p>
-        <p className="text-base font-bold text-foreground">
+        <p className="text-micro font-semibold text-muted-foreground">{title}</p>
+        <p className="text-base font-semibold text-foreground">
           <FlowText flow={flow} sign={sign} />
         </p>
       </div>
@@ -1520,9 +1519,9 @@ function DetailItem({ label, note, children }: { label: string; note?: string; c
     <div className="flex items-start justify-between gap-4 py-3">
       <dt className="shrink-0 text-muted-foreground">
         {label}
-        {note && <span className="block text-[11px] text-faint">{note}</span>}
+        {note && <span className="block text-micro text-faint">{note}</span>}
       </dt>
-      <dd className="min-w-0 text-right font-bold text-foreground">{children}</dd>
+      <dd className="min-w-0 text-right font-semibold text-foreground">{children}</dd>
     </div>
   )
 }

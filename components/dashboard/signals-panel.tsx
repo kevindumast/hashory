@@ -86,13 +86,13 @@ export function SignalItem({ signal, onNavigate }: { signal: Signal; onNavigate?
       <span className="min-w-0 flex-1">
         <span
           className={cn(
-            "chip py-0.5 text-[10px] uppercase tracking-[0.14em]",
+            "chip py-0.5 text-micro",
             SEVERITY_CHIP[signal.severity]
           )}
         >
           {SEVERITY_LABEL[signal.severity]}
         </span>
-        <span className="mt-1.5 block text-sm font-bold leading-snug text-foreground">
+        <span className="mt-1.5 block text-sm font-semibold leading-snug text-foreground">
           {signal.title}
         </span>
         <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">

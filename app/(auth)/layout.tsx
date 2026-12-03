@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
 
         <Link href="/" className="relative flex items-center gap-2.5">
           <HashoryLogo size={28} />
-          <span className="text-sm font-bold uppercase tracking-[0.28em] text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             {siteConfig.name}
           </span>
         </Link>
@@ -49,7 +49,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
           </ul>
         </div>
 
-        <p className="num relative text-[10px] uppercase tracking-[0.22em] text-muted-foreground/60">
+        <p className="relative text-micro text-muted-foreground/60">
           Open source · Licence MIT · Aucun accès à vos fonds
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
 
         <div className="relative w-full max-w-sm">{children}</div>
 
-        <p className="num mt-10 text-[10px] uppercase tracking-[0.22em] text-muted-foreground/50">
+        <p className="mt-10 text-micro text-muted-foreground/50">
           Lecture seule · Clés chiffrées
         </p>
       </div>

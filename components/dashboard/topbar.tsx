@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AlertCircle, Bell, CheckCircle2, FileSpreadsheet, MessageSquareWarning, PanelLeft, RefreshCw, Search, Sparkles, Sun, Moon } from "lucide-react";
 import { ClerkLoaded, ClerkLoading, UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip } from "@/components/ui/tooltip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -73,8 +73,7 @@ export function DashboardTopbar({
 
   return (
     <header className="sticky top-0 z-30 h-[57px] flex items-center gap-3 border-b border-sidebar-border bg-sidebar/95 backdrop-blur-md px-4">
-      <Tooltip>
-        <TooltipTrigger asChild>
+      <Tooltip side="bottom" content={"Basculer le menu"}>
           <Button
             variant="ghost"
             size="icon"
@@ -84,11 +83,9 @@ export function DashboardTopbar({
           >
             <PanelLeft className="size-4" />
           </Button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom">Basculer le menu</TooltipContent>
-      </Tooltip>
+        </Tooltip>
 
-      <p className="min-w-0 shrink-0 truncate text-[15px] font-bold tracking-tight text-sidebar-foreground lg:w-48">
+      <p className="min-w-0 shrink-0 truncate text-[15px] font-semibold text-sidebar-foreground lg:w-48">
         {pageTitle}
       </p>
 
@@ -101,7 +98,7 @@ export function DashboardTopbar({
         >
           <Search className="size-4 shrink-0" />
           <span className="flex-1 text-left">Rechercher une page, une action…</span>
-          <kbd className="num inline-flex h-5 items-center rounded-md border border-line bg-background px-1.5 text-[10px] text-muted-foreground">
+          <kbd className="num inline-flex h-5 items-center rounded-md border border-line bg-background px-1.5 text-micro text-muted-foreground">
             ⌘K
           </kbd>
         </button>
@@ -133,7 +130,7 @@ export function DashboardTopbar({
             align="end"
             className="max-h-[min(36rem,calc(100dvh-5rem))] overscroll-contain w-[min(24rem,calc(100vw-2rem))] overflow-y-auto scrollbar-subtle rounded-2xl p-2"
           >
-            <DropdownMenuLabel className="eyebrow px-3 pt-2 text-[11px]">
+            <DropdownMenuLabel className="eyebrow px-3 pt-2">
               Points d&apos;attention{signals.length > 0 ? ` · ${signals.length}` : ""}
             </DropdownMenuLabel>
             {signals.length === 0 ? (
@@ -151,7 +148,7 @@ export function DashboardTopbar({
               </ul>
             )}
             <DropdownMenuSeparator className="my-2" />
-            <DropdownMenuLabel className="eyebrow px-3 text-[11px] text-muted-foreground">
+            <DropdownMenuLabel className="eyebrow px-3">
               Synchronisation
             </DropdownMenuLabel>
             {isLoadingIntegrations ? (
@@ -159,7 +156,7 @@ export function DashboardTopbar({
             ) : activity.length === 0 ? (
               <div className="px-2 py-4 text-center">
                 <p className="text-xs text-muted-foreground">Aucune plateforme connectée.</p>
-                <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={onConnectProvider}>
+                <Button variant="ghost" size="compact" className="mt-1" onClick={onConnectProvider}>
                   En connecter une
                 </Button>
               </div>
@@ -188,7 +185,7 @@ export function DashboardTopbar({
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-xs font-medium text-foreground">{label}</p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-micro text-muted-foreground">
                           {item.syncStatus === "error"
                             ? "Échec de la dernière synchronisation"
                             : item.syncStatus === "syncing"
@@ -206,8 +203,7 @@ export function DashboardTopbar({
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
+        <Tooltip side="bottom" content={mounted && (theme === "dark" ? "Mode clair" : "Mode sombre")}>
             <Button
               variant="ghost"
               size="icon"
@@ -227,12 +223,9 @@ export function DashboardTopbar({
             >
               {mounted && (theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />)}
             </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">{mounted && (theme === "dark" ? "Mode clair" : "Mode sombre")}</TooltipContent>
-        </Tooltip>
+          </Tooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
+        <Tooltip side="bottom" content={"Bug ou idée ?"}>
             <Button
               variant="ghost"
               size="icon"
@@ -242,9 +235,7 @@ export function DashboardTopbar({
             >
               <MessageSquareWarning className="size-4" />
             </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">Bug ou idée ?</TooltipContent>
-        </Tooltip>
+          </Tooltip>
 
         <div className="flex items-center pl-1">
           <ClerkLoading>

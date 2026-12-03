@@ -60,12 +60,12 @@ async function copyAmount(label: string, amount: number) {
 function NothingToDeclare({ year, tradeCount, onlyStablecoins }: { year: number; tradeCount: number; onlyStablecoins: boolean }) {
   return (
     <div className="float-card px-5 py-6 sm:px-6">
-      <p className="eyebrow text-jade">Aucun impôt sur les plus-values</p>
+      <p className="eyebrow">Aucun impôt sur les plus-values</p>
       <p className="title mt-3 text-2xl text-foreground sm:text-3xl">Aucune cession imposable en {year}.</p>
       <div className="mt-3 max-w-2xl space-y-2 text-sm leading-relaxed text-muted-foreground">
         {tradeCount > 0 ? (
           <p>
-            <span className="num font-bold text-foreground">{tradeCount}</span> opération{tradeCount > 1 ? "s" : ""} cette
+            <span className="num font-semibold text-foreground">{tradeCount}</span> opération{tradeCount > 1 ? "s" : ""} cette
             année, mais aucune vente contre une monnaie légale.{" "}
             {onlyStablecoins
               ? "Vos échanges sont des conversions entre cryptos et stablecoins (ex : BTC → USDT), non imposables depuis la loi de finances 2019."
@@ -77,7 +77,7 @@ function NothingToDeclare({ year, tradeCount, onlyStablecoins }: { year: number;
         <p>
           Seule une vente contre euros, dollars ou une autre monnaie (ex : BTC → EUR) est une cession imposable. Le
           formulaire 2086 n&apos;est alors pas à remplir, mais{" "}
-          <Link href="#comptes-etranger" className="font-bold text-foreground underline underline-offset-4">
+          <Link href="#comptes-etranger" className="font-semibold text-foreground underline underline-offset-4">
             vos comptes à l&apos;étranger
           </Link>{" "}
           restent à déclarer.
@@ -135,13 +135,13 @@ function FormLines({ report }: { report: Report }) {
       <ul className="divide-y divide-line">
         {lines.map((line) => (
           <li key={line.code} className={cn("flex items-center gap-4 px-5 py-3.5", line.highlight && "bg-surface")}>
-            <span className="chip num w-28 shrink-0 justify-center text-[10px] font-bold">{line.code}</span>
-            <span className={cn("min-w-0 flex-1 text-sm", line.highlight ? "font-bold text-foreground" : "text-muted-foreground")}>
+            <span className="chip num w-28 shrink-0 justify-center text-micro font-semibold">{line.code}</span>
+            <span className={cn("min-w-0 flex-1 text-sm", line.highlight ? "font-semibold text-foreground" : "text-muted-foreground")}>
               {line.label}
             </span>
             <span
               className={cn(
-                "num shrink-0 text-sm font-bold",
+                "num shrink-0 text-sm font-semibold",
                 line.highlight ? (net >= 0 ? "text-positive" : "text-negative") : "text-foreground"
               )}
             >
@@ -188,7 +188,7 @@ function EventsTable({ events }: { events: TaxableEvent[] }) {
                   key={label}
                   scope="col"
                   className={cn(
-                    "whitespace-nowrap px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground",
+                    "whitespace-nowrap px-4 py-3 text-micro font-semibold text-muted-foreground",
                     align === "right" && "text-right"
                   )}
                 >
@@ -202,23 +202,23 @@ function EventsTable({ events }: { events: TaxableEvent[] }) {
               const gain = e.gainLossEur ?? e.gainLossUsd;
               return (
                 <tr key={i} className="border-b border-line transition-colors last:border-b-0 hover:bg-surface">
-                  <td className="num whitespace-nowrap px-4 py-3 text-[13px] text-foreground">
+                  <td className="num whitespace-nowrap px-4 py-3 text-body text-foreground">
                     {new Date(e.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-sm font-bold text-foreground">{e.asset}</span>
-                    <span className="block text-[11px] capitalize text-muted-foreground">{e.source}</span>
+                    <span className="text-sm font-semibold text-foreground">{e.asset}</span>
+                    <span className="block text-micro capitalize text-muted-foreground">{e.source}</span>
                   </td>
-                  <td className="num px-4 py-3 text-right text-[13px] text-muted-foreground">{qty.format(e.quantity)}</td>
-                  <td className="num px-4 py-3 text-right text-[13px] text-foreground">
+                  <td className="num px-4 py-3 text-right text-body text-muted-foreground">{qty.format(e.quantity)}</td>
+                  <td className="num px-4 py-3 text-right text-body text-foreground">
                     {money(e.proceedsEur, e.proceedsUsd)}
                     {e.feesEur > 0 && (
-                      <span className="block text-[11px] text-muted-foreground">dont {eur.format(e.feesEur)} de frais</span>
+                      <span className="block text-micro text-muted-foreground">dont {eur.format(e.feesEur)} de frais</span>
                     )}
                   </td>
-                  <td className="num px-4 py-3 text-right text-[13px] text-muted-foreground">{eur.format(e.portfolioValueEur)}</td>
-                  <td className="num px-4 py-3 text-right text-[13px] text-muted-foreground">{money(e.costBasisEur, e.costBasisUsd)}</td>
-                  <td className={cn("num px-4 py-3 text-right text-[13px] font-bold", gain >= 0 ? "text-positive" : "text-negative")}>
+                  <td className="num px-4 py-3 text-right text-body text-muted-foreground">{eur.format(e.portfolioValueEur)}</td>
+                  <td className="num px-4 py-3 text-right text-body text-muted-foreground">{money(e.costBasisEur, e.costBasisUsd)}</td>
+                  <td className={cn("num px-4 py-3 text-right text-body font-semibold", gain >= 0 ? "text-positive" : "text-negative")}>
                     {gain >= 0 ? "+" : ""}
                     {money(e.gainLossEur, e.gainLossUsd)}
                   </td>
@@ -305,14 +305,14 @@ function Reliability({ result }: { result: TaxReportResult }) {
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
         <p className="text-sm text-foreground">
           {issues === 0 ? (
-            <span className="font-bold text-jade">Calcul complet : rien à signaler.</span>
+            <span className="font-semibold text-jade">Calcul complet : rien à signaler.</span>
           ) : (
             <>
-              <span className="num font-bold">{issues}</span> point{issues > 1 ? "s" : ""} à vérifier avant de déclarer
+              <span className="num font-semibold">{issues}</span> point{issues > 1 ? "s" : ""} à vérifier avant de déclarer
             </>
           )}
         </p>
-        <span className={cn("chip num text-[11px] font-bold", issues === 0 ? "chip-jade" : "bg-chart-4/10 text-chart-4")}>
+        <span className={cn("chip num text-micro font-semibold", issues === 0 ? "chip-jade" : "bg-chart-4/10 text-chart-4")}>
           {checks.length - issues}/{checks.length}
         </span>
       </div>
@@ -325,7 +325,7 @@ function Reliability({ result }: { result: TaxReportResult }) {
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-chart-4" aria-label="À vérifier" />
             )}
             <div className="min-w-0">
-              <p className="text-sm font-bold text-foreground">{check.title}</p>
+              <p className="text-sm font-semibold text-foreground">{check.title}</p>
               <p className="text-xs leading-relaxed text-muted-foreground">{check.ok ? check.okText : check.warnText}</p>
               {(!check.ok || check.alwaysDetail) && check.detail}
             </div>
@@ -335,7 +335,7 @@ function Reliability({ result }: { result: TaxReportResult }) {
           <li className="flex items-start gap-3 px-5 py-3.5">
             <ArrowLeftRight className="mt-0.5 size-4 shrink-0 text-violet" aria-label="Information" />
             <div className="min-w-0">
-              <p className="text-sm font-bold text-foreground">Échanges via un service tiers</p>
+              <p className="text-sm font-semibold text-foreground">Échanges via un service tiers</p>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {swaps.length} envoi{swaps.length > 1 ? "s" : ""} suivi{swaps.length > 1 ? "s" : ""} de la réception d&apos;un
                 autre actif dans les deux heures, pour une valeur voisine : un swap ou un pont, donc un échange crypto
@@ -401,7 +401,7 @@ export function TaxReportView() {
                     onClick={() => setSelectedYear(year)}
                     aria-pressed={effectiveYear === year}
                     className={cn(
-                      "num shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors",
+                      "shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-micro transition-colors",
                       effectiveYear === year ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -410,14 +410,14 @@ export function TaxReportView() {
                 ))}
               </div>
             )}
-            <Button variant="outline" asChild className="rounded-full">
+            <Button variant="tertiary" asChild className="rounded-full">
               <Link href="/dashboard/audit">
                 <ShieldCheck />
                 Dossier de contrôle
               </Link>
             </Button>
             {report && (
-              <Button variant="outline" onClick={() => downloadCsv(taxSheet(report.year, report.events))} className="rounded-full">
+              <Button variant="tertiary" onClick={() => downloadCsv(taxSheet(report.year, report.events))} className="rounded-full">
                 <Download />
                 Exporter
               </Button>
@@ -441,7 +441,7 @@ export function TaxReportView() {
               <ResultMetrics report={report} />
               {report.isBelowThreshold && (
                 <Notice>
-                  <span className="font-bold text-chart-4">Sous le seuil de 305 €</span> — vos cessions (
+                  <span className="font-semibold text-chart-4">Sous le seuil de 305 €</span> — vos cessions (
                   {money(report.totalProceedsEur, report.totalProceedsUsd)}) sont exonérées d&apos;impôt, mais restent à
                   déclarer.
                 </Notice>
@@ -490,7 +490,7 @@ export function TaxReportView() {
 
       <ForeignAccounts index={next()} />
 
-      <p className="max-w-3xl border-t border-line pt-6 text-[11px] leading-relaxed text-faint">
+      <p className="max-w-3xl border-t border-line pt-6 text-micro leading-relaxed text-faint">
         Méthode : le prix total d&apos;acquisition est réparti sur chaque cession au prorata de la valeur globale du
         portefeuille, établie au cours du marché du jour de la cession et convertie en euros au taux BCE de ce même jour.
         Les échanges entre cryptos, stablecoins compris, ne sont pas imposables. Estimation indicative : faites vérifier

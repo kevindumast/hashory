@@ -248,7 +248,7 @@ export default async function ChangelogPage() {
                     >
 
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="num text-xl font-semibold tracking-tight text-foreground">
+                        <h2 className="num text-xl font-semibold text-foreground">
                           {release.version}
                         </h2>
                         {formattedDate ? (

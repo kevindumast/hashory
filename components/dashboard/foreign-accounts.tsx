@@ -142,7 +142,7 @@ export function ForeignAccounts({ index }: { index: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SectionLabel index={index}>Comptes à l&apos;étranger</SectionLabel>
           <Button
-            variant="outline"
+            variant="tertiary"
             onClick={() =>
               downloadCsv(
                 foreignAccountsSheet(
@@ -162,7 +162,7 @@ export function ForeignAccounts({ index }: { index: string }) {
       <Reveal delay={40}>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Indépendamment de l&apos;impôt, chaque compte ouvert chez une plateforme établie hors de France se
-          déclare sur le formulaire <span className="font-bold text-foreground">3916-bis</span>, même inactif ou
+          déclare sur le formulaire <span className="font-semibold text-foreground">3916-bis</span>, même inactif ou
           vide. L&apos;oubli coûte <span className="num text-foreground">{eur.format(FINE_PER_ACCOUNT_EUR)}</span>{" "}
           par compte. Liste établie pour la déclaration {filingYear}, sur les revenus {incomeYear}.
         </p>
@@ -174,14 +174,14 @@ export function ForeignAccounts({ index }: { index: string }) {
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line px-5 py-4">
               <p className="text-sm text-foreground">
                 {pending.length === 0 ? (
-                  <span className="font-bold text-jade">Tous vos comptes sont cochés pour {filingYear}.</span>
+                  <span className="font-semibold text-jade">Tous vos comptes sont cochés pour {filingYear}.</span>
                 ) : (
                   <>
-                    <span className="num font-bold">{pendingDeclare}</span> compte{pendingDeclare > 1 ? "s" : ""} à
+                    <span className="num font-semibold">{pendingDeclare}</span> compte{pendingDeclare > 1 ? "s" : ""} à
                     déclarer
                     {pendingVerify > 0 && (
                       <>
-                        , <span className="num font-bold">{pendingVerify}</span> à vérifier
+                        , <span className="num font-semibold">{pendingVerify}</span> à vérifier
                       </>
                     )}
                   </>
@@ -217,7 +217,7 @@ export function ForeignAccounts({ index }: { index: string }) {
       {later.length > 0 && (
         <Reveal delay={100}>
           <div className="float-card overflow-hidden">
-            <p className="border-b border-line px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+            <p className="border-b border-line px-5 py-3 text-micro font-semibold text-faint">
               Plus ou pas encore à déclarer
             </p>
             <ul className="divide-y divide-line">
@@ -231,12 +231,12 @@ export function ForeignAccounts({ index }: { index: string }) {
 
       {exempt.length > 0 && (
         <p className="text-xs leading-relaxed text-muted-foreground">
-          <span className="font-bold text-foreground">Non concernés :</span> {exempt.map((row) => row.name).join(", ")}{" "}
+          <span className="font-semibold text-foreground">Non concernés :</span> {exempt.map((row) => row.name).join(", ")}{" "}
           — auto-garde ou prestataire établi en France.
         </p>
       )}
 
-      <p className="text-[11px] leading-relaxed text-faint">
+      <p className="text-micro leading-relaxed text-faint">
         Entités indicatives : celle qui tient votre compte dépend de sa date d&apos;ouverture et figure dans vos
         conditions d&apos;utilisation. Le formulaire demande aussi son adresse. Ce n&apos;est pas un conseil fiscal.
       </p>
@@ -268,8 +268,8 @@ function AccountRow({
     <li className={cn("flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start sm:justify-between", declared && "opacity-60")}>
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-foreground">{row.name}</span>
-          <span className={cn("chip text-[10px] font-bold uppercase tracking-[0.12em]", STATUS[row.status].className)}>
+          <span className="text-sm font-semibold text-foreground">{row.name}</span>
+          <span className={cn("chip text-micro font-semibold", STATUS[row.status].className)}>
             {STATUS[row.status].label}
           </span>
         </div>
@@ -360,7 +360,7 @@ function ClosingDate({ row }: { row: ForeignAccountRow }) {
       {row.closedAt ? (
         <>
           <span className="text-foreground">Clôturé le {dateLabel(row.closedAt)}.</span>{" "}
-          <button type="button" onClick={() => setEditing(true)} className="cursor-pointer font-bold text-violet hover:underline">
+          <button type="button" onClick={() => setEditing(true)} className="cursor-pointer font-semibold text-violet hover:underline">
             Modifier
           </button>
           <span className="text-faint"> · </span>
@@ -374,7 +374,7 @@ function ClosingDate({ row }: { row: ForeignAccountRow }) {
           </button>
         </>
       ) : (
-        <button type="button" onClick={() => setEditing(true)} className="cursor-pointer font-bold text-violet hover:underline">
+        <button type="button" onClick={() => setEditing(true)} className="cursor-pointer font-semibold text-violet hover:underline">
           Compte clôturé ? Indiquer la date
         </button>
       )}

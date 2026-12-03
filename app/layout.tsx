@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Carlito, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -8,16 +8,16 @@ import { RootLayoutClient } from "./layout-client";
 import { getSiteUrl, siteConfig } from "@/lib/site";
 import { THEME_COLORS } from "@/lib/theme";
 
-// Calibri d'abord (installée sur Windows et macOS avec Office), Carlito
-// ensuite : métriquement identique, elle garantit le même rendu ailleurs.
-const sans = Carlito({
-  variable: "--font-carlito",
+// Inter variable avec l'axe de taille optique (`opsz`) : la police du
+// système Fluid Functionalism. Le gras d'un libellé change sans l'élargir.
+const sans = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-// Police tabulaire dédiée aux valeurs chiffrées (P&L, prix, quantités).
+// Police à chasse fixe pour le code (clés d'API, commandes).
 const mono = JetBrains_Mono({
   variable: "--font-numeric",
   subsets: ["latin"],

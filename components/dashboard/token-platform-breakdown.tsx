@@ -44,7 +44,7 @@ export function TokenPlatformBreakdown({
 
   return (
     <div className="mt-4 border-t border-border/40 pt-4">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-2">
+      <p className="text-micro text-muted-foreground mb-2">
         Répartition par plateforme
       </p>
 
@@ -86,7 +86,7 @@ export function TokenPlatformBreakdown({
                     style={{ width: `${Math.round(share * 100)}%` }}
                   />
                 </span>
-                <span className="num text-[11px] text-muted-foreground tabular-nums w-9 text-right">
+                <span className="num text-micro text-muted-foreground tabular-nums w-9 text-right">
                   {(share * 100).toFixed(0)}%
                 </span>
               </span>
@@ -96,7 +96,7 @@ export function TokenPlatformBreakdown({
       </ul>
 
       {held.rows.length > 1 && (
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-2 text-micro text-muted-foreground">
           {held.rows.length} plateformes détiennent ce jeton — total{" "}
           <span className="num">
             {held.total.toLocaleString("fr-FR", { maximumFractionDigits: 6 })}

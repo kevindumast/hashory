@@ -123,7 +123,7 @@ export function OnboardingHero() {
       </Reveal>
 
       <Reveal delay={160} className="mt-12">
-        <p className="eyebrow mb-4 text-muted-foreground">Sources disponibles</p>
+        <p className="eyebrow mb-4">Sources disponibles</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {QUICK_PROVIDERS.map((provider) => (
             <GlowCard key={provider.id} className="rounded-2xl border border-line bg-card">
@@ -140,8 +140,8 @@ export function OnboardingHero() {
                   className="size-6 shrink-0 rounded-full"
                   unoptimized
                 />
-                <span className="flex-1 text-sm font-bold text-foreground">{provider.label}</span>
-                <span className="chip py-0.5 text-[11px]">{provider.kind}</span>
+                <span className="flex-1 text-sm font-semibold text-foreground">{provider.label}</span>
+                <span className="chip py-0.5 text-micro">{provider.kind}</span>
               </button>
             </GlowCard>
           ))}
@@ -149,27 +149,25 @@ export function OnboardingHero() {
       </Reveal>
 
       <Reveal delay={240} className="mt-10 flex flex-wrap items-center gap-4">
-        <Button size="lg" onClick={openDialog} className="cursor-pointer px-7">
-          <Plug className="mr-2 size-4" />
+        <Button leadingIcon={Plug} size="lg" onClick={openDialog} className="cursor-pointer px-7">
           Connecter une plateforme
         </Button>
-        <p className="num text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+        <p className="text-micro text-muted-foreground/60">
           Lecture seule · Clés chiffrées · Aucun accès à vos fonds
         </p>
       </Reveal>
 
       <Reveal delay={320} className="mt-14 border-t border-border/60 pt-6">
-        <p className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground/60">
+        <p className="text-micro text-muted-foreground/60">
           Pas de clé API sous la main ?
         </p>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
           Importez un export CSV depuis Bitstack, Finary ou KuCoin — l&apos;historique est
           reconstruit à l&apos;identique, transaction par transaction.
         </p>
-        <Button asChild variant="link" size="sm" className="mt-2 h-auto p-0">
+        <Button trailingIcon={ArrowRight} asChild variant="ghost" size="compact" className="-ml-3 mt-2">
           <Link href="/dashboard/accounts">
             Importer un fichier
-            <ArrowRight className="ml-1 size-3.5" />
           </Link>
         </Button>
       </Reveal>
@@ -214,7 +212,7 @@ export function OnboardingChecklist({ className }: { className?: string }) {
       aria-label="Progression de la configuration"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="num text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+        <p className="text-micro text-muted-foreground">
           Configuration ·{" "}
           <span className="text-primary">
             {completed}/{total}
@@ -225,7 +223,7 @@ export function OnboardingChecklist({ className }: { className?: string }) {
           type="button"
           onClick={dismiss}
           title="Ne plus afficher"
-          className="num cursor-pointer text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 transition-colors hover:text-foreground"
+          className="cursor-pointer text-micro text-muted-foreground/60 transition-colors hover:text-foreground"
         >
           Ne plus afficher
         </button>
@@ -247,7 +245,7 @@ export function OnboardingChecklist({ className }: { className?: string }) {
             <>
               <span
                 className={cn(
-                  "num shrink-0 text-[10px]",
+                  "num shrink-0 text-micro",
                   step.done ? "text-positive" : "text-muted-foreground/50"
                 )}
               >
@@ -262,7 +260,7 @@ export function OnboardingChecklist({ className }: { className?: string }) {
                 >
                   {step.label}
                 </span>
-                <span className="block truncate text-[11px] text-muted-foreground/70">
+                <span className="block truncate text-micro text-muted-foreground/70">
                   {step.description}
                 </span>
               </span>

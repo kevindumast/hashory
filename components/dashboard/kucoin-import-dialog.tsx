@@ -124,7 +124,7 @@ async function readExport(file: File): Promise<string[][]> {
 export function KucoinImportDialog({ open, onOpenChange, integrationId, onSuccess }: KucoinImportDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] max-w-lg gap-4 overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90dvh] gap-4 overflow-y-auto">
         <DialogHeader className="space-y-1">
           <DialogTitle className="title text-2xl leading-tight">Importer des exports KuCoin</DialogTitle>
           <DialogDescription className="text-xs">{IMPORT_HINT}</DialogDescription>

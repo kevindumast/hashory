@@ -70,7 +70,7 @@ function ReadinessRing({ score }: { score: number }) {
         strokeDasharray={`${circumference * score} ${circumference}`}
         transform="rotate(-90 50 50)"
       />
-      <text x="50" y="54" textAnchor="middle" className="num fill-foreground text-[20px] font-bold">
+      <text x="50" y="54" textAnchor="middle" className="num fill-foreground text-[20px] font-semibold">
         {pct.format(score)}
       </text>
     </svg>
@@ -135,7 +135,7 @@ export function AuditView() {
             Votre dossier de <span className="text-violet">contrôle</span>
           </h1>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" asChild className="rounded-full">
+            <Button variant="tertiary" asChild className="rounded-full">
               <Link href="/dashboard/tax-report">
                 <FileText />
                 Déclaration
@@ -174,7 +174,7 @@ export function AuditView() {
                 <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   {pending > 0 ? (
                     <>
-                      Environ <span className="num font-bold text-foreground">{eur.format(readiness.pendingEur)}</span> de
+                      Environ <span className="num font-semibold text-foreground">{eur.format(readiness.pendingEur)}</span> de
                       mouvements sans explication. Chaque pointage, avec la référence de sa pièce, rapproche le dossier de ce
                       qu&apos;exigerait un contrôle.
                     </>
@@ -182,7 +182,7 @@ export function AuditView() {
                     "Chaque mouvement a une origine ou une destination connue. Gardez les pièces citées ci-dessous."
                   )}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
+                <div className="mt-3 flex flex-wrap gap-2 text-micro">
                   <span className="chip chip-jade">
                     <Stamp className="size-3" />
                     {pointed.length} pointage{pointed.length > 1 ? "s" : ""}
@@ -205,12 +205,12 @@ export function AuditView() {
                   <div className="flex items-start gap-3">
                     <StatusIcon status={check.status} />
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-foreground">{check.title}</p>
+                      <p className="text-sm font-semibold text-foreground">{check.title}</p>
                       <p className="text-xs leading-relaxed text-muted-foreground">{check.detail}</p>
                     </div>
                   </div>
                   <p className="pl-7 text-xs leading-relaxed text-muted-foreground sm:pl-0">
-                    <span className="font-bold text-foreground">Pièce à garder : </span>
+                    <span className="font-semibold text-foreground">Pièce à garder : </span>
                     {check.evidence}
                   </p>
                 </li>
@@ -228,7 +228,7 @@ export function AuditView() {
         <Reveal delay={60}>
           <div className="float-card divide-y divide-line">
             <div className="px-5 py-4 sm:px-6">
-              <p className="text-sm font-bold text-foreground">Entrées sans prix d&apos;acquisition connu</p>
+              <p className="text-sm font-semibold text-foreground">Entrées sans prix d&apos;acquisition connu</p>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {result.unknownCostInflows.count === 0
                   ? "Rien à justifier."
@@ -243,7 +243,7 @@ export function AuditView() {
               />
             </div>
             <div className="px-5 py-4 sm:px-6">
-              <p className="text-sm font-bold text-foreground">Envois vers un compte non suivi</p>
+              <p className="text-sm font-semibold text-foreground">Envois vers un compte non suivi</p>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {result.untrackedOutflows.count === 0
                   ? "Rien à justifier."
@@ -271,7 +271,7 @@ export function AuditView() {
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
               <p className="text-sm text-muted-foreground">
                 Prix total d&apos;acquisition versé :{" "}
-                <span className="num text-lg font-bold text-foreground">{eurCents.format(audit?.totalAcquiredEur ?? 0)}</span>
+                <span className="num text-lg font-semibold text-foreground">{eurCents.format(audit?.totalAcquiredEur ?? 0)}</span>
               </p>
               <p className="text-xs text-muted-foreground">Par mois, compte et actif : rapprochez chaque ligne d&apos;un relevé.</p>
             </div>
@@ -289,7 +289,7 @@ export function AuditView() {
                           key={label}
                           scope="col"
                           className={cn(
-                            "whitespace-nowrap px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground",
+                            "whitespace-nowrap px-4 py-3 text-micro font-semibold text-muted-foreground",
                             index >= 3 && index <= 5 && "text-right"
                           )}
                         >
@@ -301,16 +301,16 @@ export function AuditView() {
                   <tbody>
                     {visibleAcquisitions.map((row) => (
                       <tr key={`${row.month}-${row.account}-${row.asset}-${row.kind}`} className="border-b border-line last:border-b-0 hover:bg-surface">
-                        <td className="num whitespace-nowrap px-4 py-2.5 text-[13px]">
+                        <td className="num whitespace-nowrap px-4 py-2.5 text-body">
                           {new Date(`${row.month}-01T00:00:00Z`).toLocaleDateString("fr-FR", { month: "short", year: "numeric" })}
                         </td>
-                        <td className="px-4 py-2.5 text-[13px]">{nameOf(row.account)}</td>
-                        <td className="px-4 py-2.5 text-[13px] font-bold">{row.asset}</td>
-                        <td className="num px-4 py-2.5 text-right text-[13px] text-muted-foreground">{row.count}</td>
-                        <td className="num px-4 py-2.5 text-right text-[13px] text-muted-foreground">{qty.format(row.quantity)}</td>
-                        <td className="num px-4 py-2.5 text-right text-[13px] font-bold">{eurCents.format(row.costEur)}</td>
+                        <td className="px-4 py-2.5 text-body">{nameOf(row.account)}</td>
+                        <td className="px-4 py-2.5 text-body font-semibold">{row.asset}</td>
+                        <td className="num px-4 py-2.5 text-right text-body text-muted-foreground">{row.count}</td>
+                        <td className="num px-4 py-2.5 text-right text-body text-muted-foreground">{qty.format(row.quantity)}</td>
+                        <td className="num px-4 py-2.5 text-right text-body font-semibold">{eurCents.format(row.costEur)}</td>
                         <td className="px-4 py-2.5">
-                          <span className={cn("chip px-1.5 py-0 text-[10px]", row.kind === "fiat" ? "bg-surface text-foreground" : "chip-jade")}>
+                          <span className={cn("chip px-1.5 py-0 text-micro", row.kind === "fiat" ? "bg-surface text-foreground" : "chip-jade")}>
                             {row.kind === "fiat" ? "Achat" : "Pointage"}
                           </span>
                         </td>
@@ -324,7 +324,7 @@ export function AuditView() {
               <button
                 type="button"
                 onClick={() => setShowAllAcquisitions((value) => !value)}
-                className="w-full border-t border-line px-5 py-2.5 text-xs font-bold text-violet hover:bg-surface"
+                className="w-full border-t border-line px-5 py-2.5 text-xs font-semibold text-violet hover:bg-surface"
               >
                 {showAllAcquisitions ? "Réduire" : `Voir les ${acquisitions.length} lignes`}
               </button>
@@ -349,8 +349,8 @@ export function AuditView() {
                 {pointed.map(({ item, direction }) => (
                   <li key={`${direction}-${item.id}`} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-6">
                     <div className="min-w-0">
-                      <p className="text-[13px] text-foreground">
-                        <span className="num font-bold">
+                      <p className="text-body text-foreground">
+                        <span className="num font-semibold">
                           {direction === "in" ? "+" : "−"}
                           {qty.format(item.quantity)} {item.asset}
                         </span>
@@ -360,12 +360,12 @@ export function AuditView() {
                           {new Date(item.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}
                         </span>
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-micro text-muted-foreground">
                         {item.justification?.note ? `Justificatif : ${item.justification.note}` : "Aucune pièce notée : ajoutez-en une."}
                       </p>
                     </div>
                     {item.justification?.costEur !== undefined && (
-                      <span className="num text-[13px] font-bold">{eurCents.format(item.justification.costEur)}</span>
+                      <span className="num text-body font-semibold">{eurCents.format(item.justification.costEur)}</span>
                     )}
                   </li>
                 ))}
@@ -375,7 +375,7 @@ export function AuditView() {
         </Reveal>
       </section>
 
-      <p className="max-w-3xl border-t border-line pt-6 text-[11px] leading-relaxed text-faint">
+      <p className="max-w-3xl border-t border-line pt-6 text-micro leading-relaxed text-faint">
         Le dossier reprend les données de vos comptes connectés et vos pointages. En cas de contrôle, c&apos;est à vous
         d&apos;apporter les pièces : relevés des plateformes, virements bancaires, factures. Hashory ne les conserve pas à
         votre place. Estimation indicative : faites vérifier les montants avant de déclarer.

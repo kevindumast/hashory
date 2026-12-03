@@ -73,7 +73,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-md gap-4">
+      <DialogContent size="lg" className="gap-4">
         <DialogHeader className="space-y-1">
           <DialogTitle className="title text-2xl leading-tight">Bug ou idée ?</DialogTitle>
           <DialogDescription className="text-xs">

@@ -28,7 +28,7 @@ export function CurrencyToggle({
               : "Devise de référence des calculs"
           }
           className={cn(
-            "num cursor-pointer rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors",
+            "cursor-pointer rounded-full px-2.5 py-1 text-micro transition-colors",
             value === currency
               ? "bg-card text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"

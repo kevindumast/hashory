@@ -7,54 +7,66 @@ texte est d'une seule encre bleu nuit, et deux couleurs portent le sens :
 - **violet** pour ce qui se *lit* : sources, sur-titres, mise en avant ;
 - **jade** pour ce qui se *calcule* : gains, synchronisation, résultats.
 
+Depuis décembre 2026, l'interface suit le système **Fluid Functionalism**
+(<https://www.fluidfunctionalism.com>) : composants du registre `@fluid`,
+ressorts à trois vitesses, survol qui glisse d'un élément à l'autre, graisse
+qui change sans décaler la mise en page. Le skill est dans
+`.claude/skills/fluid-functionalism/` : lisez-le avant d'écrire une
+interaction à la main. La palette Hashory (encre, violet, jade) reste celle
+ci-dessous, conformément au système (« Theming is stock shadcn »).
+
 Ce document fait foi pour toute nouvelle page ou tout nouveau composant.
 
 ---
 
 ## 1. Typographie
 
-Une seule famille pour le texte, une mono pour les chiffres.
+Une seule famille : **Inter variable**, chargée avec son axe de taille
+optique (`next/font/google`, `axes: ["opsz"]`). JetBrains Mono ne sert plus
+qu'au code (clés d'API, commandes) via `font-mono`.
 
-| Rôle | Classe | Police | Usage |
-| --- | --- | --- | --- |
-| Texte et titres | `font-sans` (défaut) | Calibri, puis Carlito | Tout, des titres aux libellés |
-| Données | `.num` | JetBrains Mono | Montants, quantités, pourcentages, codes |
+| Rôle | Utilitaire | Taille / interligne |
+| --- | --- | --- |
+| display | `text-display` | 28 / 34 px |
+| title | `text-title` | 16 / 22 px |
+| subtitle | `text-subtitle` | 14 / 20 px |
+| body | `text-body` | 13 / 20 px |
+| caption | `text-caption` | 12 / 16 px |
+| micro | `text-micro` | 11 / 14 px |
 
-Calibri est servie d'abord quand elle est installée (Windows, macOS avec
-Office) ; Carlito, métriquement identique, garantit le même rendu ailleurs.
+Dans un composant client, `useSize().type.<rôle>` donne la même chose en
+suivant la taille compacte ; côté serveur, `typeClass(role)` de
+`@/lib/type-scale`. Les grands titres marketing gardent les tailles
+Tailwind (`text-4xl`…) avec la classe `.title`.
 
-**Titres** — la classe `.title` : gras, interligne `1.05`, approche qui
-dépend de la taille (−0,018em à 20 px, −0,03em à 36 px, plafond −0,04em).
-Le grand titre du hero descend à `-0.035em` et `leading-[1]`. Les petits
-textes (`text-xs`) prennent une légère approche positive.
+**Règles (Fluid Functionalism)**
 
-```tsx
-<h2 className="title text-4xl text-foreground sm:text-5xl">
-  Un outil financier mérite d&apos;être <span className="text-jade">vérifiable</span>.
-</h2>
-```
+- Trois graisses : normale pour le texte, **demi-gras** (`font-semibold`)
+  pour les titres et l'élément sélectionné, gras réservé au style display.
+  Pas de `font-bold` dans les composants.
+- Deux couleurs de texte : `text-foreground` et `text-muted-foreground`.
+  Jamais un palier d'opacité de l'une d'elles.
+- **Ni capitales, ni approche** (`uppercase`, `tracking-*`) : elles ont été
+  retirées partout.
+- Jamais de taille en dur (`text-[13px]`) : un rôle à la place.
+- Un libellé qui devient gras à la sélection passe par `WeightLabel`
+  (`components/weight-label.tsx`, motif « ghost span ») pour ne pas décaler
+  ses voisins.
+- Toute valeur chiffrée porte `.num` : chiffres tabulaires d'Inter, les
+  colonnes s'alignent et les nombres ne sautent pas à la mise à jour.
 
-Un ou deux mots par titre peuvent prendre un accent (violet ou jade). Jamais
-plus : c'est le mot qui porte l'idée, pas une décoration.
+Un ou deux mots par grand titre peuvent prendre un accent (violet ou jade).
 
-**Règles**
+## 2. Étiquettes de section
 
-- Toute valeur chiffrée porte `.num` : les colonnes s'alignent et les nombres
-  ne sautent plus quand ils se mettent à jour.
-- Un `.num` combiné à `uppercase` redevient une étiquette en sans-serif grasse
-  (règle dans `globals.css`) : ne l'utilisez pas pour forcer de la mono.
-
-## 2. Sur-titres
-
-Le sur-titre est la signature de la DA : capitales grasses, espacement
-`0.22em`, en violet. Un par section, au-dessus du titre.
+L'ancien sur-titre en capitales espacées a disparu. La classe `.eyebrow`
+reste pour ne pas toucher chaque page, mais elle rend désormais une
+étiquette `caption` demi-grasse, en `muted-foreground`, sans capitales ni
+approche.
 
 ```tsx
 <p className="eyebrow mb-5">Comment ça marche</p>
 ```
-
-Variante neutre : `eyebrow text-muted-foreground` ; variante jade :
-`eyebrow text-jade`.
 
 ## 3. Surfaces
 
@@ -75,7 +87,7 @@ et dures. La seule ombre est `--shadow-float`.
 ## 4. Pastilles
 
 Les étiquettes, filtres et états sont des pastilles douces : fond teinté,
-texte de la même teinte, gras.
+texte de la même teinte, demi-gras, rôle `caption`.
 
 ```tsx
 <span className="chip chip-violet">Agrégation</span>
@@ -83,13 +95,42 @@ texte de la même teinte, gras.
 <span className="chip">CSV</span>
 ```
 
-## 5. Boutons et rayons
+Dans un tableau, préférez le `Badge` `@fluid` en `variant="ghost"`.
 
-- Les boutons sont des **pilules** (`rounded-full`), en gras.
-- L'action principale est à **l'encre** (`variant="default"`) — pas en
-  violet. Le violet est une couleur de lecture, pas d'action.
-- L'action secondaire est `variant="outline"`.
-- `--radius` vaut `0.75rem` : champs et menus en héritent.
+## 5. Composants `@fluid`
+
+Installés depuis le registre Fluid Functionalism (saveur **Radix**, déclarée
+dans `components.json` sous `@fluid`) dans `components/ui/` :
+`button`, `tooltip`, `switch`, `checkbox`, `tabs`, `dialog`, `select`,
+`accordion`, `input`, `table`, `card`, `badge`, `scroll-area`, `skeleton`,
+avec les systèmes `springs`, `use-fluid-hover`, `size-context`,
+`type-scale`, `typography`, `reveal`, `surfaces`, `tokens` et
+`fluid-provider`. `dropdown-menu`, `sheet`, `avatar`, `label`,
+`separator`, `progress`, `chart` et `sonner` restent ceux de shadcn.
+
+**Ne modifiez pas ces fichiers** pour changer un timing ou un survol :
+enveloppez-les. Une réinstallation (`--overwrite`) écraserait la
+modification. Pour les mettre à jour, suivez « When asked to update » du
+skill.
+
+- **Boutons** : `variant` vaut `primary` (encre, par défaut), `secondary`,
+  `tertiary` (contour, l'ancien `outline`), `ghost` ou `destructive`. Deux
+  tailles : `default` (36 px) et `compact` (28 px) ; `sm`/`lg` restent
+  acceptés et se rabattent dessus. Les icônes passent par `leadingIcon` /
+  `trailingIcon` dans un composant client ; dans un composant serveur,
+  mettez l'icône dans le libellé (une fonction ne franchit pas la frontière).
+- **Switch** : `label` (visible) et `onToggle` remplacent `onCheckedChange`.
+- **Tabs** : `Tabs` contrôlé (`selectedIndex`, `onSelect`) avec des
+  `TabsItem` et des `TabsPanel` liés par `idPrefix`.
+- **Tooltip** : `<Tooltip content="…" side="right">{déclencheur}</Tooltip>`,
+  un seul enfant. Plusieurs boutons à icône côte à côte : `TooltipGroup`.
+- **Select** : `SelectTrigger` affiche la valeur lui-même ; chaque
+  `SelectItem` porte son `index`.
+- **Dialog** : la largeur passe par `size` (`sm` 400, `lg` 540, `xl` 880),
+  `position="top"` pour une palette.
+- **Formes** : `FluidProvider` (dans `app/providers.tsx`) fixe la forme
+  `rounded` et la taille `default` ; `--radius` vaut toujours `0.75rem`.
+- Les fonds d'état sont `bg-hover` et `bg-active`, pas des gris ad hoc.
 
 ## 6. Couleur
 
@@ -103,7 +144,7 @@ Tous les jetons sont dans `app/globals.css`, déclinés en clair et en sombre.
 | `faint` | Mentions discrètes, valeurs barrées |
 | `line` | Bordures de carte, à peine visibles |
 | `surface` | Bandes grises, blocs secondaires |
-| `violet` / `violet-soft` | Accent de lecture |
+| `violet` / `violet-soft` | Accent de lecture ; c'est aussi `--fluid-accent` (focus, interrupteur actif) |
 | `jade` / `jade-soft` | Accent de calcul ; sert aussi de `positive` |
 | `negative` | Pertes et erreurs uniquement |
 
@@ -114,88 +155,60 @@ Tous les jetons sont dans `app/globals.css`, déclinés en clair et en sombre.
 
 ## 7. Mouvement
 
-Le mouvement accompagne la lecture et répond au geste ; il ne décore pas.
-Les règles viennent des skills `apple-design`, `emil-design-eng`,
-`mobile-native` et `gestures` (`.claude/skills/`).
+Le mouvement rend un changement d'état lisible ; il ne décore pas.
 
-**Jetons** (`app/globals.css`) — jamais de courbe ni de durée en dur.
+**Ressorts** (`@/lib/springs`) — jamais de durée écrite à la main en JS.
 
 | Jeton | Valeur | Usage |
 | --- | --- | --- |
-| `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Tout ce qui entre ou sort, l'appui |
-| `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Ce qui se déplace à l'écran |
-| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Feuilles et tiroirs (courbe iOS) |
-| `--duration-press` | 140 ms | Retour d'appui |
-| `--duration-tooltip` / `-exit` | 150 / 100 ms | Infobulles |
-| `--duration-popover` / `-exit` | 180 / 120 ms | Menus, listes |
-| `--duration-modal` / `-exit` | 220 / 160 ms | Modales |
-| `--duration-sheet` / `-exit` | 500 / 300 ms | Feuilles attachées à un bord |
-| `--duration-theme` | 250 ms | Fondu clair ↔ sombre |
+| `spring.fast` | 0,08 s, sans rebond | Survol, focus, infobulles, cases, accordéon |
+| `spring.moderate` | 0,16 s, sans rebond | Onglets, interrupteur, menus, tiroir |
+| `spring.slow` | 0,24 s, rebond 0,12 | Dialogues, panneaux, révélations de page |
+
+Chaque ressort a une sortie plus rapide (`spring.<palier>.exit`). Plus
+l'élément est grand, plus le ressort est lent.
+
+**Survol fluide** — une liste, un menu ou une barre de liens a **un seul**
+fond de survol qui glisse sous le curseur, jamais un `:hover` par ligne.
+Pour du code maison : `FluidHoverList` / `FluidHoverItem`
+(`components/fluid-hover-list.tsx`), qui enveloppent `useFluidHover` et
+`FluidHoverHighlight`. Les éléments se touchent (gap 0). En place : la barre
+de navigation du site, le menu mobile, la navigation du tableau de bord.
+
+**Révélations** — `@fluid/reveal` :
+
+- l'application porte `reveal-product` sur `<main>` : la page se fond une
+  fois à l'arrivée, rien n'apparaît au défilement (le composant `Reveal`
+  y est neutralisé) ;
+- la page d'accueil garde `Reveal` au défilement, avec les valeurs de
+  `reveal-landing` (12 px, échelle 0,94, `spring.slow`) ;
+- le titre principal (LCP) n'est jamais révélé, et on n'anime jamais mot à
+  mot : `WordReveal` pose désormais son titre sans mouvement.
 
 **Règles**
 
-- La sortie est toujours plus rapide que l'entrée. Jamais `ease-in`.
-- On n'anime que `transform` et `opacity` (hauteur mesurée d'un accordéon
-  exceptée). Jamais `transition-all`.
-- Tailwind v4 écrit `scale-*`, `translate-*`, `rotate-*` dans les propriétés
-  `scale`, `translate`, `rotate` : c'est elles qu'on nomme dans
-  `transition-[…]`, pas `transform`.
-- Sur un élément animé par images clés (`animate-in`), la durée passe par
-  `animation-duration-(--duration-…)`, pas `duration-*` : ce dernier pose
-  aussi `transition-duration`, ce qui fait tout transitionner.
-- Tout élément pressable porte `pressable` (`scale: 0.97` à l'appui). Une
-  petite icône porte `touch-target` (zone tactile de 44 px au doigt).
-- Les menus, listes et infobulles partent de leur déclencheur
-  (`origin-(--radix-…-transform-origin)`), depuis 95 % et jamais de
-  `scale(0)`. Les modales restent centrées.
-- Rien d'animé sur une action au clavier fréquente : la palette ⌘K s'ouvre
-  avec `animated={false}`. Une seconde infobulle voisine s'ouvre sans délai
-  ni animation.
+- On n'anime que `transform` et `opacity`. Jamais `transition-all`.
+- Une icône qui change (copier → coché) : les deux glyphes dans la même
+  case, fondu avec un léger flou et une échelle.
+- `MotionConfig reducedMotion="user"` est posé à la racine par
+  `FluidProvider` : fondus conservés, déplacements coupés.
+- Les jetons CSS historiques (`--ease-out`, `--duration-*`) restent pour
+  le CSS écrit à la main (feuilles, thème) ; un nouveau composant React
+  prend un ressort.
 - `hover:` ne s'applique qu'aux pointeurs précis (`(hover: hover) and
-  (pointer: fine)`, variante redéfinie globalement). En CSS écrit à la main,
-  mettre le `:hover` dans ce même `@media`.
-- Une feuille du bas (`SheetContent side="bottom"`) se ferme d'un glisser :
-  suivi 1:1, résistance vers le haut, voile lié à la position, élan projeté,
-  rattrapable en vol. Son contenu ne doit pas défiler ; un enfant qui garde
-  ses gestes porte `data-sheet-no-drag`.
-- Cascades : écarts qui raccourcissent (`staggerDelay`, `wordDelay`), une
-  seule entrée par conteneur.
+  (pointer: fine)`, variante redéfinie globalement).
+- Une feuille du bas (`SheetContent side="bottom"`) se ferme d'un glisser,
+  suivi 1:1 et rattrapable en vol ; un enfant qui garde ses gestes porte
+  `data-sheet-no-drag`.
 
 **Préférences système** — gérées globalement dans `globals.css` :
-`prefers-reduced-motion` (fondus conservés, déplacements, zooms et boucles
-coupés), `prefers-reduced-transparency` (surfaces `data-material` opaques,
-sans flou), `prefers-contrast: more` (bordures et textes secondaires
-renforcés).
+`prefers-reduced-motion`, `prefers-reduced-transparency`,
+`prefers-contrast: more`.
 
-| Composant | Usage |
-| --- | --- |
-| `WordReveal` | Titres de section : les mots montent un à un, segments teintables |
-| `Reveal` | Apparition au défilement, en cascade (`delay={staggerDelay(index)}`) |
-| `ScrollProgress` | Filet de lecture violet → jade sous l'en-tête |
-| `GlowCard` | Carte interactive qui se soulève légèrement au survol |
-| `NumberTicker` | Comptage des grandes valeurs. Options **sérialisables** (`prefix`, `suffix`, `decimals`) : une fonction ne franchit pas la frontière serveur → client |
-| `Odometer` | Compteur à rouleaux pour les chiffres clés de la page d'accueil (les unités tournent en dernier). Mêmes options sérialisables que `NumberTicker` |
-| `RollingText` | Libellé dont les lettres roulent d'une ligne au survol du parent `group` : liens de navigation, CTA principaux |
-| `ScrollStack` | Étapes empilées au défilement (`sticky`), la carte recouverte recule légèrement |
-| `CapabilityIndex` | Fonctionnalités en index numéroté : panneau latéral au survol sur grand écran, accordéon au toucher |
-
-Ces quatre composants sont repris de React Bits (`Counter`, `ScrollStack`),
-Skiper UI (« Rolling text », « Animated number », « Card stack scroll »,
-« Hover expand ») et Vengeance UI (« Image reveal list »), puis réécrits
-aux jetons et aux règles ci-dessus : pas de dépendance ajoutée. Avant d'en
-reprendre un autre, vérifiez qu'il respecte les interdits de la section 3
-(la plupart des effets WebGL, halos, curseurs et bordures lumineuses de
-ces bibliothèques ne passent pas).
-
-Dans « Le problème », l'ancienne façon de faire est barrée au crayon ligne
-après ligne (`.strike-draw`), puis la coche se trace (`.check-draw`).
-
-```tsx
-<WordReveal
-  className="title text-4xl sm:text-5xl"
-  segments={[{ text: "Trois étapes," }, { text: "deux minutes.", tone: "violet" }]}
-/>
-```
+Les composants de `components/motion` (`Odometer`, `NumberTicker`,
+`ScrollStack`, `GlowCard`, `ScrollProgress`) restent sur la page
+d'accueil. `RollingText` n'est plus utilisé : un libellé ne s'anime pas au
+survol.
 
 ## 8. Thèmes
 
@@ -216,3 +229,5 @@ tenir le contraste sur fond bleu nuit. Clerk suit le thème actif
   `globals.css`) — ne le neutralisez pas.
 - Les schémas décoratifs portent `aria-hidden` ; les titres découpés par
   `WordReveal` restent lisibles d'un bloc.
+- Chaque bouton à icône seule a un `aria-label` et une infobulle aux mêmes
+  mots.

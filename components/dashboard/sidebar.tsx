@@ -7,7 +7,9 @@ import { useUser, useClerk } from "@clerk/nextjs"
 import { cn } from "@/lib/utils"
 import { formatRelative } from "@/lib/format-relative"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Tooltip } from "@/components/ui/tooltip"
+import { FluidHoverItem, FluidHoverList } from "@/components/fluid-hover-list"
+import { WeightLabel } from "@/components/weight-label"
 import { HashoryLogo } from "@/components/hashory-logo"
 import { useDashboardData } from "@/components/dashboard/dashboard-data-context"
 import { useProviderDialog } from "@/components/dashboard/provider-dialog-context"
@@ -43,7 +45,7 @@ export function Sidebar({ collapsed = false }: SidebarProps) {
   const transactionCount = useTransactionBadge()
 
   return (
-    <aside className="hidden md:flex h-full w-full flex-col bg-sidebar border-r border-sidebar-border tracking-tight antialiased">
+    <aside className="hidden md:flex h-full w-full flex-col bg-sidebar border-r border-sidebar-border antialiased">
       {/* Logo */}
       <Link
         href="/dashboard"
@@ -54,7 +56,7 @@ export function Sidebar({ collapsed = false }: SidebarProps) {
         )}
       >
         <HashoryLogo size={26} />
-        {!collapsed && <span className="text-base font-bold tracking-tight text-sidebar-foreground">Hashory</span>}
+        {!collapsed && <span className="text-base font-semibold text-sidebar-foreground">Hashory</span>}
       </Link>
 
       {/* Nav */}
@@ -67,19 +69,22 @@ export function Sidebar({ collapsed = false }: SidebarProps) {
             {collapsed ? (
               index > 0 && <span aria-hidden className="mx-auto mb-3 block h-px w-6 bg-line" />
             ) : (
-              <p className="eyebrow mb-1.5 px-3 text-[10px] text-muted-foreground">{section.title}</p>
+              <p className="eyebrow mb-1 px-3">{section.title}</p>
             )}
-            <div className="flex flex-col gap-0.5">
-              {section.links.map((link) => (
-                <SidebarLink
-                  key={link.href}
-                  item={link}
-                  active={link.href === activeHref}
-                  collapsed={collapsed}
-                  badge={link.href === "/dashboard/transactions" ? transactionCount : null}
-                />
+            {/* Fluid Functionalism : un seul fond de survol par groupe, qui
+                glisse d'un lien à l'autre. Les liens se touchent. */}
+            <FluidHoverList className="flex flex-col">
+              {section.links.map((link, linkIndex) => (
+                <FluidHoverItem key={link.href} index={linkIndex}>
+                  <SidebarLink
+                    item={link}
+                    active={link.href === activeHref}
+                    collapsed={collapsed}
+                    badge={link.href === "/dashboard/transactions" ? transactionCount : null}
+                  />
+                </FluidHoverItem>
               ))}
-            </div>
+            </FluidHoverList>
           </div>
         ))}
       </nav>
@@ -106,32 +111,25 @@ function SidebarLink({
       aria-current={active ? "page" : undefined}
       aria-label={collapsed ? label : undefined}
       className={cn(
-        "relative isolate flex h-9 items-center gap-3 rounded-xl text-sm transition-colors",
+        "relative isolate flex h-9 items-center gap-2.5 rounded-lg text-body transition-colors duration-80",
         collapsed ? "justify-center" : "px-3",
-        active
-          ? "font-bold text-sidebar-foreground"
-          : "text-muted-foreground hover:bg-surface/60 hover:text-sidebar-foreground"
+        active ? "text-sidebar-foreground" : "text-muted-foreground hover:text-sidebar-foreground"
       )}
     >
-      {/* Pas de pilule qui glisse : la navigation (souvent au clavier)
-          coïncide avec le chargement de la page. */}
-      {active && <span aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-surface" />}
-      <Icon className={cn("size-[18px] shrink-0", active && "text-violet")} strokeWidth={active ? 2.3 : 2} />
-      {!collapsed && <span className="flex-1 truncate">{label}</span>}
+      {/* La page active garde un fond plein (`bg-active`) ; le survol, lui,
+          est le fond partagé qui glisse dans la liste. */}
+      {active && <span aria-hidden className="absolute inset-0 -z-10 rounded-lg bg-active" />}
+      <Icon className="size-4 shrink-0" strokeWidth={active ? 2 : 1.75} />
+      {!collapsed && <WeightLabel active={active}>{label}</WeightLabel>}
       {!collapsed && badge && (
-        <span className="num rounded-md bg-background/70 px-1.5 text-[11px] font-medium text-muted-foreground">
-          {badge}
-        </span>
+        <span className="num text-caption text-muted-foreground">{badge}</span>
       )}
     </Link>
   )
 
   if (!collapsed) return link
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>{link}</TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
-    </Tooltip>
+    <Tooltip side="right" content={label}>{link}</Tooltip>
   )
 }
 
@@ -167,7 +165,7 @@ function SyncFooter({ collapsed }: { collapsed: boolean }) {
       onClick={openDialog}
       aria-label={collapsed ? "Connecter une source" : undefined}
       className={cn(
-        "flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground text-sm font-bold text-background transition-opacity hover:opacity-90",
+        "flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground text-sm font-semibold text-background transition-opacity hover:opacity-90",
         collapsed && "mx-auto w-9"
       )}
     >
@@ -180,19 +178,13 @@ function SyncFooter({ collapsed }: { collapsed: boolean }) {
     return (
       <div className="flex flex-col items-center gap-3 border-t border-sidebar-border px-3 py-3">
         {integrations.length > 0 && (
-          <Tooltip>
-            <TooltipTrigger asChild>
+          <Tooltip side="right" content={status}>
               <Link href="/dashboard/accounts" aria-label={status} className="flex size-9 items-center justify-center rounded-xl hover:bg-surface/60">
                 <span className={cn("size-2 rounded-full", dot)} />
               </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">{status}</TooltipContent>
-          </Tooltip>
+            </Tooltip>
         )}
-        <Tooltip>
-          <TooltipTrigger asChild>{connect}</TooltipTrigger>
-          <TooltipContent side="right">Connecter une source</TooltipContent>
-        </Tooltip>
+        <Tooltip side="right" content={"Connecter une source"}>{connect}</Tooltip>
       </div>
     )
   }
@@ -206,10 +198,10 @@ function SyncFooter({ collapsed }: { collapsed: boolean }) {
         >
           <span className={cn("size-2 shrink-0 rounded-full", dot)} aria-hidden />
           <span className="min-w-0 flex-1">
-            <span className="block text-xs font-bold text-sidebar-foreground">
+            <span className="block text-xs font-semibold text-sidebar-foreground">
               {integrations.length} source{integrations.length > 1 ? "s" : ""}
             </span>
-            <span className="block truncate text-[11px] text-muted-foreground">{status}</span>
+            <span className="block truncate text-micro text-muted-foreground">{status}</span>
           </span>
         </Link>
       )}
@@ -248,17 +240,17 @@ function UserMenu({ compact = false }: { compact?: boolean }) {
         <button className="flex w-full cursor-pointer items-center gap-2.5 px-2 py-2 transition-colors hover:bg-muted/20">
           <Avatar className="h-7 w-7 border border-sidebar-border shrink-0">
             {user?.imageUrl ? <AvatarImage src={user.imageUrl} alt={displayName} /> : null}
-            <AvatarFallback className="bg-muted text-sidebar-primary text-[10px] font-bold">
+            <AvatarFallback className="bg-muted text-sidebar-primary text-micro font-semibold">
               {initials}
             </AvatarFallback>
           </Avatar>
           {!compact && (
             <>
               <div className="flex-1 min-w-0 text-left">
-                <p className="text-[12px] font-medium text-sidebar-foreground truncate leading-tight">
+                <p className="text-caption font-medium text-sidebar-foreground truncate leading-tight">
                   {displayName}
                 </p>
-                <p className="text-[10px] text-muted-foreground truncate leading-tight">{email}</p>
+                <p className="text-micro text-muted-foreground truncate leading-tight">{email}</p>
               </div>
               <MoreHorizontal className="size-3.5 text-muted-foreground shrink-0" />
             </>
@@ -309,7 +301,7 @@ export function MobileNav({ onOpenFeedback }: { onOpenFeedback: () => void }) {
     >
       <Link href="/dashboard" aria-label="Retour à la synthèse" className="flex items-center gap-2.5">
         <HashoryLogo size={32} />
-        <span className="text-lg font-bold tracking-tight text-sidebar-foreground">Hashory</span>
+        <span className="text-lg font-semibold text-sidebar-foreground">Hashory</span>
       </Link>
       <div className="flex items-center gap-1">
         <PrivacyToggle />

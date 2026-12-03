@@ -178,8 +178,9 @@ export function CommandPalette({ open, onOpenChange, onConnectProvider }: Comman
       {/* Ouverte au clavier des dizaines de fois par jour : aucune animation. */}
       <DialogContent
         showCloseButton={false}
-        animated={false}
-        className="top-[15%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
+        position="top"
+        size="lg"
+        className="gap-0 overflow-hidden p-0"
         onKeyDown={handleKeyDown}
       >
         <DialogTitle className="sr-only">Palette de commandes</DialogTitle>
@@ -194,7 +195,7 @@ export function CommandPalette({ open, onOpenChange, onConnectProvider }: Comman
             aria-label="Rechercher une commande"
             className="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
-          <kbd className="hidden shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline-block">
+          <kbd className="hidden shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-micro text-muted-foreground sm:inline-block">
             ESC
           </kbd>
         </div>
@@ -212,7 +213,7 @@ export function CommandPalette({ open, onOpenChange, onConnectProvider }: Comman
               return (
                 <div key={item.id}>
                   {showGroup && (
-                    <p className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="px-3 pb-1 pt-3 text-micro font-semibold text-muted-foreground">
                       {item.group}
                     </p>
                   )}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy, ShieldCheck } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsItem, TabsPanel } from "@/components/ui/tabs";
 import { MCP_PATH } from "@/lib/mcp-auth";
 import { cn } from "@/lib/utils";
 
@@ -54,12 +54,12 @@ function CopyField({ value, label }: { value: string; label: string }) {
 
   return (
     <div className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-4 pr-1">
-      <code className="num min-w-0 flex-1 truncate text-[13px] text-foreground">{value}</code>
+      <code className="num min-w-0 flex-1 truncate text-body text-foreground">{value}</code>
       <button
         type="button"
         onClick={handleCopy}
         aria-label={copied ? `${label} copiée` : `Copier ${label}`}
-        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-surface px-3 text-xs font-bold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-surface px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         {copied ? <Check className="h-3.5 w-3.5 text-jade" /> : <Copy className="h-3.5 w-3.5" />}
         {copied ? "Copié" : "Copier"}
@@ -73,7 +73,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
     <ol className="mt-4 space-y-3">
       {items.map((item, index) => (
         <li key={index} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-          <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-jade-soft text-xs font-bold text-jade">
+          <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-jade-soft text-xs font-semibold text-jade">
             {index + 1}
           </span>
           <div className="min-w-0 flex-1 pt-0.5">{item}</div>
@@ -83,16 +83,17 @@ function Steps({ items }: { items: React.ReactNode[] }) {
   );
 }
 
-const strong = (text: string) => <span className="font-bold text-foreground">{text}</span>;
+const strong = (text: string) => <span className="font-semibold text-foreground">{text}</span>;
 
 export function ClaudeConnectorGuide({ compact = false }: { compact?: boolean }) {
   const url = useMcpUrl();
   const command = `claude mcp add --transport http hashory ${url}`;
+  const [tab, setTab] = useState(0);
 
   return (
     <div className={cn("space-y-8", compact && "space-y-6")}>
       <section>
-        <h2 className="text-lg font-bold text-foreground">1. Copiez l&apos;adresse du connecteur</h2>
+        <h2 className="text-lg font-semibold text-foreground">1. Copiez l&apos;adresse du connecteur</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           C&apos;est la seule information à donner à Claude. Elle est la même pour tous les
           utilisateurs : c&apos;est la connexion à votre compte qui choisit les données.
@@ -103,14 +104,13 @@ export function ClaudeConnectorGuide({ compact = false }: { compact?: boolean })
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-foreground">2. Ajoutez-le dans Claude</h2>
-        <Tabs defaultValue="app" className="mt-4">
-          <TabsList>
-            <TabsTrigger value="app" className="cursor-pointer px-4">claude.ai et Desktop</TabsTrigger>
-            <TabsTrigger value="code" className="cursor-pointer px-4">Claude Code</TabsTrigger>
-          </TabsList>
+        <h2 className="text-lg font-semibold text-foreground">2. Ajoutez-le dans Claude</h2>
+        <Tabs selectedIndex={tab} onSelect={setTab} idPrefix="claude-guide" className="mt-4">
+          <TabsItem index={0} label="claude.ai et Desktop" />
+          <TabsItem index={1} label="Claude Code" />
+        </Tabs>
 
-          <TabsContent value="app">
+        <TabsPanel index={0} selectedIndex={tab} idPrefix="claude-guide" className="mt-4">
             <Steps
               items={[
                 <>Ouvrez {strong("Paramètres → Connecteurs")} dans claude.ai ou l&apos;application Claude Desktop.</>,
@@ -123,9 +123,9 @@ export function ClaudeConnectorGuide({ compact = false }: { compact?: boolean })
               Les connecteurs personnalisés dépendent de votre offre Claude. En équipe ou en
               entreprise, un administrateur peut devoir ajouter le connecteur pour l&apos;organisation.
             </p>
-          </TabsContent>
+        </TabsPanel>
 
-          <TabsContent value="code">
+        <TabsPanel index={1} selectedIndex={tab} idPrefix="claude-guide" className="mt-4">
             <Steps
               items={[
                 <>
@@ -137,12 +137,11 @@ export function ClaudeConnectorGuide({ compact = false }: { compact?: boolean })
                 <>Lancez Claude Code, tapez {strong("/mcp")}, sélectionnez « hashory » puis {strong("Authenticate")} : connectez-vous à Hashory dans le navigateur.</>,
               ]}
             />
-          </TabsContent>
-        </Tabs>
+        </TabsPanel>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-foreground">3. Posez vos questions</h2>
+        <h2 className="text-lg font-semibold text-foreground">3. Posez vos questions</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {EXAMPLES.map((example) => (
             <li key={example} className="rounded-2xl bg-surface px-4 py-3 text-sm text-foreground">
@@ -153,11 +152,11 @@ export function ClaudeConnectorGuide({ compact = false }: { compact?: boolean })
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-foreground">Ce que Claude peut consulter</h2>
+        <h2 className="text-lg font-semibold text-foreground">Ce que Claude peut consulter</h2>
         <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-card">
           {TOOLS.map((tool) => (
             <div key={tool.name} className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:gap-4">
-              <span className="w-32 shrink-0 text-sm font-bold text-foreground">{tool.name}</span>
+              <span className="w-32 shrink-0 text-sm font-semibold text-foreground">{tool.name}</span>
               <span className="text-sm text-muted-foreground">{tool.detail}</span>
             </div>
           ))}

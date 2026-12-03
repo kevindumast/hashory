@@ -50,15 +50,15 @@ export function HeroPreview() {
         {/* Barre de fenêtre */}
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-violet-soft text-[11px] font-bold text-violet">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-violet-soft text-micro font-semibold text-violet">
               PF
             </span>
             <div>
-              <p className="text-sm font-bold leading-tight text-foreground">Portefeuille global</p>
+              <p className="text-sm font-semibold leading-tight text-foreground">Portefeuille global</p>
               <p className="text-xs text-muted-foreground">Toutes sources confondues</p>
             </div>
           </div>
-          <span className="chip py-1 text-[10px] uppercase tracking-[0.16em] text-faint">
+          <span className="chip py-1 text-micro text-faint">
             Démo illustrative
           </span>
         </div>
@@ -70,12 +70,12 @@ export function HeroPreview() {
               key={source}
               {...rise(-4, reduce)}
               transition={{ delay: 0.35 + index * 0.06, duration: 0.4, ease: EASE_OUT }}
-              className="chip chip-violet py-0.5 text-[11px]"
+              className="chip chip-violet py-0.5 text-micro"
             >
               {source}
             </motion.span>
           ))}
-          <span className="ml-auto flex items-center gap-1.5 text-[11px] font-bold text-positive">
+          <span className="ml-auto flex items-center gap-1.5 text-micro font-semibold text-positive">
             <span className="size-1.5 rounded-full bg-positive pulse-ring" />
             Synchronisé
           </span>
@@ -90,10 +90,10 @@ export function HeroPreview() {
               transition={{ delay: 0.5 + index * 0.08, duration: 0.5, ease: EASE_OUT }}
               className="flex flex-col gap-1 bg-card px-5 py-4"
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+              <span className="text-micro font-semibold text-faint">
                 {metric.label}
               </span>
-              <span className="text-xl font-bold tracking-[-0.02em] text-foreground sm:text-2xl">
+              <span className="text-xl font-semibold text-foreground sm:text-2xl">
                 <NumberTicker
                   value={metric.value}
                   onViewport={false}
@@ -103,7 +103,7 @@ export function HeroPreview() {
                 />
               </span>
               <span
-                className={`text-xs font-bold ${metric.positive ? "text-positive" : "text-negative"}`}
+                className={`text-xs font-semibold ${metric.positive ? "text-positive" : "text-negative"}`}
               >
                 {metric.delta}
               </span>
@@ -155,9 +155,9 @@ export function HeroPreview() {
               transition={{ delay: 0.9 + index * 0.06, duration: 0.5, ease: EASE_OUT }}
               className="rounded-xl bg-surface px-3 py-2.5 text-left"
             >
-              <p className="text-xs font-bold text-slate">{item.asset}</p>
+              <p className="text-xs font-semibold text-slate">{item.asset}</p>
               <p className="num text-sm font-semibold text-foreground">{item.pct} %</p>
-              <p className="num text-[10px] text-muted-foreground">
+              <p className="num text-micro text-muted-foreground">
                 € {item.value.toLocaleString("fr-FR")}
               </p>
             </motion.div>
