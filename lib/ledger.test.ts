@@ -8,6 +8,7 @@ import {
   normalizeAsset,
   reconcileBalances,
   splitPair,
+  withdrawalFee,
   type ExchangeOperation,
   type LedgerInput,
   type TransferOperation,
@@ -315,5 +316,16 @@ describe("cohérence des soldes", () => {
     assert.deepEqual(gaps.map((gap) => [gap.asset, gap.computed, gap.reported]), [["USDC", 112.17, 0]]);
     // Un compte qui ne publie rien n'est pas contrôlé.
     assert.deepEqual(reconcileBalances(computed, [], 0.01, { includeUnreported: true }), []);
+  });
+});
+
+describe("frais de retrait", () => {
+  it("ignore des frais Finary en euros rangés dans l'actif retiré", () => {
+    assert.equal(withdrawalFee({ amount: 0.00313273, fee: 0.6 }, "finary"), 0);
+  });
+
+  it("ignore des frais supérieurs au montant, garde les frais plausibles", () => {
+    assert.equal(withdrawalFee({ amount: 0.01, fee: 0.84 }, "binance"), 0);
+    assert.equal(withdrawalFee({ amount: 0.0085, fee: 0.0015 }, "binance"), 0.0015);
   });
 });

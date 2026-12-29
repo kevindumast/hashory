@@ -2,6 +2,7 @@ import { internalMutation, internalQuery, query } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { optionalUserId } from "./auth";
+import { withdrawalFee } from "../lib/ledger";
 
 export const getByWithdrawId = internalQuery({
   args: {
@@ -111,7 +112,9 @@ export const listByUser = query({
         addressTag: record.addressTag ?? null,
         applyTime: record.applyTime,
         updateTime: record.updateTime ?? null,
-        fee: record.fee,
+        // Même règle que le grand livre : sans elle, des frais Finary en euros
+        // s'affichaient comme des BTC (60 000 $ de frais dans la rétrospective).
+        fee: withdrawalFee(record, integration.provider),
         txId: record.txId ?? null,
         counterparty: record.counterparty ?? null,
         protocol: record.protocol ?? null,
