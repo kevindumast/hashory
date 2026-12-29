@@ -68,7 +68,7 @@ export const DATA_PROVIDERS = [
     label: "TaoStats",
     purpose: "Soldes et transferts Bittensor.",
     serves: ["Bittensor"],
-    signupUrl: "https://dash.taostats.io",
+    signupUrl: "https://taostats.io/pro/api-keys",
     placeholder: "Clé d'API TaoStats",
   },
 ] as const satisfies readonly DataProviderDefinition[];

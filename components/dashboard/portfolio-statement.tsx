@@ -157,19 +157,21 @@ export function PortfolioStatement({
         cost,
         realized,
         unrealized: unrealizedPnlUsd,
-        total: totalProfitUsd,
+        // Sans cours, le résultat compterait le portefeuille pour zéro : une
+        // fausse perte de tout le capital, le temps du chargement.
+        total: hasPrices ? totalProfitUsd : null,
         percent: profitPercent,
       };
     }
     const unrealized = hasPrices ? value - cost : null;
-    const total = hasPrices ? value - cost + realized : totalProfitUsd * rate;
+    const total = hasPrices ? value - cost + realized : null;
     return {
       value,
       cost,
       realized,
       unrealized,
       total,
-      percent: cost > 0 ? (total / cost) * 100 : profitPercent,
+      percent: cost > 0 && total !== null ? (total / cost) * 100 : profitPercent,
     };
   }, [tokens, currency, rate, totalValueUsd, costBasisUsd, realizedPnlUsd, unrealizedPnlUsd, totalProfitUsd, profitPercent, hasPrices]);
 
@@ -257,12 +259,19 @@ export function PortfolioStatement({
             <span
               className={cn(
                 "chip num",
-                figures.total >= 0 ? "chip-jade" : "bg-negative/10 text-negative"
+                figures.total !== null &&
+                  (figures.total >= 0 ? "chip-jade" : "bg-negative/10 text-negative")
               )}
             >
-              {signed(fmt, figures.total)}
-              <span className="opacity-60">·</span>
-              {percent(figures.percent)}
+              {figures.total === null ? (
+                "—"
+              ) : (
+                <>
+                  {signed(fmt, figures.total)}
+                  <span className="opacity-60">·</span>
+                  {percent(figures.percent)}
+                </>
+              )}
             </span>
             <span className="text-xs text-muted-foreground">Résultat total</span>
           </div>

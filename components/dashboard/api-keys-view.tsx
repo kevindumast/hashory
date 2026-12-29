@@ -153,7 +153,7 @@ function ProviderKeyCard({
           onChange={(event) => setValue(event.target.value)}
           placeholder={saved ? "Remplacer par une nouvelle clé" : provider.placeholder}
           aria-label={`Clé d'API ${provider.label}`}
-          className="num h-10 flex-1 rounded-full px-4"
+          className="num h-10 shrink-0 rounded-full px-4 sm:flex-1"
         />
         <Button type="submit" disabled={!value.trim() || isSaving} className="h-10 px-5">
           {saved ? "Remplacer" : "Enregistrer"}

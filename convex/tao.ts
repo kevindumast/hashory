@@ -1,28 +1,10 @@
 import { action } from "./_generated/server";
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { api, internal } from "./_generated/api";
 import { decryptSecret } from "./utils/encryption";
 import { requireUserId } from "./auth";
 import { rejectedDataProviderKey, requireDataProviderKey } from "./dataProviderKeys";
-
-const TAOSTATS_API_BASE = "https://api.taostats.io/api/transfer/v1";
-const RAO_PER_TAO = 1_000_000_000;
-const PAGE_SIZE = 200;
-
-interface TaoTransfer {
-  id: string;
-  to: { ss58: string; hex: string };
-  from: { ss58: string; hex: string };
-  block_number: number;
-  timestamp: string;
-  amount: string;
-  fee: string;
-  transaction_hash: string;
-}
-
-interface TaoTransferResponse {
-  data: TaoTransfer[];
-}
+import { parseTaoTransfers, taoTransfersUrl, type TaoTransferResponse } from "../lib/taostats";
 
 interface SyncCursor {
   lastBlockNumber: number;
@@ -73,94 +55,38 @@ export const syncTaoWallet = action({
       const lastBlockNumber = previousCursor?.lastBlockNumber ?? 0;
 
       let newMaxBlockNumber = lastBlockNumber;
-      let page = 1;
-      let hasMore = true;
+      let page: number | null = 1;
+      const chargedExtrinsics = new Set<string>();
 
-      while (hasMore) {
-        const url = `${TAOSTATS_API_BASE}?address=${walletAddress}&page=${page}&limit=${PAGE_SIZE}`;
-
-        const response = await fetch(url, {
+      while (page !== null) {
+        const response: Response = await fetch(taoTransfersUrl(walletAddress, lastBlockNumber, page), {
           headers: { Authorization: apiKey, Accept: "application/json" },
+          signal: AbortSignal.timeout(30_000),
         });
         if (response.status === 401 || response.status === 403) {
           throw rejectedDataProviderKey("taostats");
         }
+        if (response.status === 429) {
+          throw new ConvexError({
+            message: "TaoStats limite le nombre de requêtes de votre clé : réessayez dans quelques minutes.",
+          });
+        }
         if (!response.ok) {
-          throw new Error(`Taostats API error: ${response.statusText}`);
+          console.error("[tao] réponse TaoStats", response.status, (await response.text()).slice(0, 300));
+          throw new ConvexError({ message: `TaoStats ne répond pas correctement (erreur ${response.status}).` });
         }
 
-        const data = (await response.json()) as TaoTransferResponse;
-        const transfers = Array.isArray(data.data) ? data.data : [];
-
-        if (transfers.length === 0) {
-          hasMore = false;
-          break;
+        const { data, pagination } = (await response.json()) as TaoTransferResponse;
+        // Une réponse d'un autre format ne doit pas passer pour « aucun virement ».
+        if (!Array.isArray(data)) {
+          throw new ConvexError({ message: "TaoStats a renvoyé une réponse inattendue." });
         }
 
-        let reachedKnown = false;
-
-        const deposits: Array<{
-          depositId: string;
-          coin: string;
-          amount: number;
-          network: string;
-          status: string;
-          insertTime: number;
-          txId: string;
-        }> = [];
-        const withdrawals: Array<{
-          withdrawId: string;
-          coin: string;
-          amount: number;
-          network: string;
-          status: string;
-          applyTime: number;
-          txId: string;
-          fee: number;
-        }> = [];
-
-        for (const transfer of transfers) {
-          const blockNumber = transfer.block_number;
-
-          if (blockNumber <= lastBlockNumber) {
-            reachedKnown = true;
-            continue;
-          }
-
-          if (blockNumber > newMaxBlockNumber) {
-            newMaxBlockNumber = blockNumber;
-          }
-
-          const timestamp = new Date(transfer.timestamp).getTime();
-          const amountTao = Number(BigInt(transfer.amount)) / RAO_PER_TAO;
-          const to = transfer.to.ss58;
-          const from = transfer.from.ss58;
-
-          if (to === walletAddress && from !== walletAddress) {
-            deposits.push({
-              depositId: `${transfer.id}-in`,
-              coin: "TAO",
-              amount: amountTao,
-              network: "tao",
-              status: "CONFIRMED",
-              insertTime: timestamp,
-              txId: transfer.transaction_hash,
-            });
-          } else if (from === walletAddress) {
-            const feeTao = Number(BigInt(transfer.fee)) / RAO_PER_TAO;
-            withdrawals.push({
-              withdrawId: `${transfer.id}-out`,
-              coin: "TAO",
-              amount: amountTao,
-              network: "tao",
-              status: "CONFIRMED",
-              applyTime: timestamp,
-              txId: transfer.transaction_hash,
-              fee: feeTao,
-            });
-          }
+        for (const transfer of data) {
+          newMaxBlockNumber = Math.max(newMaxBlockNumber, transfer.block_number);
         }
 
+        const { deposits, withdrawals } = parseTaoTransfers(data, walletAddress, chargedExtrinsics);
         if (deposits.length > 0 || withdrawals.length > 0) {
           await ctx.runMutation(api.blockchainSync.bulkInsertTransactions, {
             integrationId: args.integrationId,
@@ -169,11 +95,7 @@ export const syncTaoWallet = action({
           });
         }
 
-        if (reachedKnown || transfers.length < PAGE_SIZE) {
-          hasMore = false;
-        } else {
-          page++;
-        }
+        page = data.length > 0 ? (pagination?.next_page ?? null) : null;
       }
 
       const newCursor: SyncCursor = { lastBlockNumber: newMaxBlockNumber };

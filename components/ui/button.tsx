@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Children,
   cloneElement,
   forwardRef,
   isValidElement,
@@ -216,6 +217,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           : null;
     const Comp = asChildElement ? Slot : "button";
     const label = asChildElement ? asChildElement.props.children : children;
+    // An icon passed as a child (<Plus /> Ajouter) must sit beside the text:
+    // svgs are display:block, so in a plain span they stack above it.
+    const hasInlineElements = Children.toArray(label).some((child) => typeof child === "object");
     // Resolve the size: explicit prop (legacy aliases mapped onto the
     // canonical ladder) > surrounding SizeProvider > default.
     const contextSize = useSizeVariant();
@@ -260,7 +264,15 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             bgClass
           )}
         />
-        <span className="relative inline-flex items-center justify-center gap-[inherit]">
+        <span
+          className={cn(
+            "relative inline-flex items-center justify-center gap-[inherit]",
+            // Icons with no size of their own follow the button's.
+            isCompact
+              ? "[&_svg:not([class*='size-'],[class*='_w-'],[width='14'])]:size-3.5"
+              : "[&_svg:not([class*='size-'],[class*='_w-'],[width='16'])]:size-4"
+          )}
+        >
           {loading ? (
             <>
               <span className="flex items-center justify-center gap-[inherit] opacity-0">
@@ -316,7 +328,15 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                   on the label span (a blockified flex item), not the flex root.
                   The button's height is fixed (h-*), so this doesn't change
                   layout — it just centers the cap-to-baseline box optically. */}
-              <span className="[text-box:trim-both_cap_alphabetic]">{label}</span>
+              <span
+                className={
+                  hasInlineElements
+                    ? "inline-flex items-center gap-[inherit]"
+                    : "[text-box:trim-both_cap_alphabetic]"
+                }
+              >
+                {label}
+              </span>
               {TrailingIcon && (
                 <TrailingIcon
                   size={iconSize}
