@@ -232,6 +232,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isCompact =
       resolvedSize === "compact" || resolvedSize === "icon-compact";
     const iconSize = isCompact ? 14 : 16;
+    // An icon-only button takes its icon either way: as its child, or through
+    // leadingIcon/trailingIcon. Without this, the latter renders an empty button.
+    const OnlyIcon = LeadingIcon ?? TrailingIcon;
+    const iconOnlyLabel =
+      isIconOnly && OnlyIcon && Children.toArray(label).length === 0 ? <OnlyIcon size={iconSize} /> : label;
     const hasShortcut = !isIconOnly && shortcut != null && shortcut.length > 0;
     // The caps sit on the button's own fill: light on a primary button,
     // the usual tint on the others.
@@ -279,7 +284,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 {LeadingIcon && !isIconOnly && (
                   <LeadingIcon size={iconSize} strokeWidth={2} />
                 )}
-                {label}
+                {iconOnlyLabel}
                 {TrailingIcon && !isIconOnly && (
                   <TrailingIcon size={iconSize} strokeWidth={2} />
                 )}
@@ -313,7 +318,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             </>
           ) : isIconOnly ? (
             <span className="[&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-80 group-hover:[&_svg]:stroke-[2]">
-              {label}
+              {iconOnlyLabel}
             </span>
           ) : (
             <>

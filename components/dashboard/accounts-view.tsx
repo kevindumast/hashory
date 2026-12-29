@@ -753,12 +753,12 @@ export function AccountsView() {
 
                     {/* Status & Actions */}
                     <div className="flex items-center justify-end gap-3">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-2.5 gap-y-1.5">
                         <span className="text-caption text-muted-foreground whitespace-nowrap">
                           {account.syncEnabled === false ? "En pause" : account.lastSync}
                         </span>
                         {account.syncEnabled === false ? (
-                          <span className="border border-border px-2 py-0.5 text-micro text-muted-foreground">
+                          <span className="rounded-full border border-border px-2 py-0.5 text-micro text-muted-foreground">
                             Non synchronisé
                           </span>
                         ) : account.missingKey ? (
@@ -802,7 +802,7 @@ export function AccountsView() {
                             variant="ghost"
                             size="icon"
                             aria-label="Actions sur le compte"
-                            className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
+                            className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
                           >
                             </Button>
                         </DropdownMenuTrigger>
@@ -844,6 +844,8 @@ export function AccountsView() {
                             </DropdownMenuItem>
                           )}
                           {account.type !== "File" && (<>
+                          {/* Synchros partielles : elles n'existent que pour Binance. */}
+                          {account.platformId === "binance" && (<>
                           <DropdownMenuItem
                             onClick={() => handleSyncFiatOnly(account.id)}
                             disabled={account.status === "syncing"}
@@ -879,6 +881,7 @@ export function AccountsView() {
                           >
                             <span className="text-sm">Sync Trades spot</span>
                           </DropdownMenuItem>
+                          </>)}
                           {account.platformId === "kucoin" && (
                           <DropdownMenuItem
                             onClick={() => handleSyncKucoinConverts(account.id)}

@@ -636,7 +636,10 @@ export function pairOnchainSwaps(operations: Operation[], providers: Record<stri
  * Et des frais réseau supérieurs au montant envoyé ne sont jamais dans
  * l'actif retiré.
  */
-function withdrawalFee(withdrawal: LedgerTransferInput, provider: string | undefined): number {
+export function withdrawalFee(
+  withdrawal: Pick<LedgerTransferInput, "amount" | "fee">,
+  provider: string | undefined
+): number {
   const fee = positive(withdrawal.fee);
   if (provider === "finary") return 0;
   return fee > withdrawal.amount ? 0 : fee;
