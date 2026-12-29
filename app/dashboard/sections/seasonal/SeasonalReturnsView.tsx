@@ -25,6 +25,8 @@ type Props = {
 function cellColor(v: number | null) {
   if (v === null) return "bg-muted/20 text-muted-foreground/40";
   if (v === 0) return "bg-muted/30 text-muted-foreground";
+  // Au-delà, le fond est trop proche de la teinte du texte pour rester lisible.
+  if (Math.abs(v) >= 12) return "text-foreground";
   return v > 0 ? "text-positive" : "text-negative";
 }
 

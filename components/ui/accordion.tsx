@@ -577,7 +577,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
         <div
           ref={ref}
           className={cn(
-            "w-72 max-w-full flex flex-col gap-0.5",
+            "w-full flex flex-col gap-0.5",
             className
           )}
           {...props}
@@ -725,7 +725,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             {...(props as React.ComponentProps<typeof AccordionPrimitive.Trigger>)}
           >
             {/* Label with dual-layer text */}
-            <span className={cn("inline-grid flex-1 text-left", sizeClasses.text)}>
+            <span className={cn("inline-grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] text-left", sizeClasses.text)}>
               <span
                 className="col-start-1 row-start-1 invisible"
                 style={{ fontVariationSettings: fontWeights.semibold }}

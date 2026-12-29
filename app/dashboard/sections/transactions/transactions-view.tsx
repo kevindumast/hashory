@@ -642,6 +642,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
 
   return (
     <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-card">
+      <h1 className="sr-only">Transactions</h1>
       {/* En-tête : onglets et actions */}
       <header className="flex flex-col gap-3 border-b border-line px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
         <div role="tablist" aria-label="Vue des transactions" className="no-scrollbar inline-flex w-full overflow-x-auto rounded-full bg-surface p-1 md:w-auto">
@@ -920,7 +921,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                           className="border-border"
                         />
                       </td>
-                      <td className="px-3 py-3">
+                      <td className="px-2 py-3">
                         <div className="flex items-center gap-3">
                           <KindIcon kind={row.kind} />
                           <div className="flex flex-col">
@@ -938,20 +939,20 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                           </div>
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3">
+                      <td className="whitespace-nowrap px-2 py-3">
                         <div className="num text-body text-foreground">{formatDate(row.timestamp)}</div>
                         <div className="num text-micro text-muted-foreground">{formatTime(row.timestamp)}</div>
                       </td>
-                      <td className="px-3 py-3">{row.out && <FlowCell flow={row.out} sign="-" iconUrl={getCmcIconUrl(row.out.currency)} />}</td>
+                      <td className="px-2 py-3">{row.out && <FlowCell flow={row.out} sign="-" iconUrl={getCmcIconUrl(row.out.currency)} />}</td>
                       <td className="w-6 text-center">
                         {row.out && row.in && <ArrowRight className="inline size-3.5 text-faint" aria-hidden />}
                       </td>
-                      <td className="px-3 py-3">{row.in && <FlowCell flow={row.in} sign="+" iconUrl={getCmcIconUrl(row.in.currency)} />}</td>
+                      <td className="px-2 py-3">{row.in && <FlowCell flow={row.in} sign="+" iconUrl={getCmcIconUrl(row.in.currency)} />}</td>
                       {isVisible("account") && (
-                        <td className="max-w-40 truncate px-3 py-3 text-body text-muted-foreground">{row.account}</td>
+                        <td className="max-w-40 truncate px-2 py-3 text-body text-muted-foreground">{row.account}</td>
                       )}
                       {isVisible("price") && (
-                        <td className="whitespace-nowrap px-3 py-3 text-right">
+                        <td className="whitespace-nowrap px-2 py-3 text-right">
                           {row.price != null ? (
                             <>
                               <span className="num text-body text-foreground">{formatPrice(row.price)}</span>
@@ -963,7 +964,7 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                         </td>
                       )}
                       {isVisible("fee") && (
-                        <td className="whitespace-nowrap px-3 py-3 text-right">
+                        <td className="whitespace-nowrap px-2 py-3 text-right">
                           {row.fee ? (
                             <>
                               <span className="num text-body text-foreground">{formatFee(row.fee, row.feeAsset)}</span>
@@ -975,12 +976,12 @@ export function TransactionsView({ transactions, isLoading, initialSymbol }: Tra
                         </td>
                       )}
                       {isVisible("usd") && (
-                        <td className="whitespace-nowrap px-3 py-3 text-right text-body font-semibold text-foreground">
+                        <td className="whitespace-nowrap px-2 py-3 text-right text-body font-semibold text-foreground">
                           <MoneyValue value={row.valueUsd} approximate={row.approximate} formatter={currencyFormatter} />
                         </td>
                       )}
                       {isVisible("eur") && (
-                        <td className="whitespace-nowrap py-3 pl-3 pr-5 text-right text-body font-semibold text-foreground">
+                        <td className="whitespace-nowrap py-3 pl-2 pr-5 text-right text-body font-semibold text-foreground">
                           <MoneyValue value={row.valueEur} approximate={row.approximate} formatter={eurFormatter} />
                         </td>
                       )}
@@ -1018,7 +1019,7 @@ function Th({
     <th
       scope="col"
       className={cn(
-        "whitespace-nowrap px-3 py-3 text-micro font-semibold text-muted-foreground",
+        "whitespace-nowrap px-2 py-3 text-micro font-semibold text-muted-foreground",
         align === "right" && "text-right",
         className,
       )}

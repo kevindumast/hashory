@@ -149,7 +149,10 @@ const EMPTY_DRAWDOWN: DrawdownProfile = {
  * fenêtre, la valorisation des positions et la mise en forme.
  */
 export function usePortfolioAnalytics(windowId: AnalysisWindowId = "all"): PortfolioAnalytics {
-  const { portfolioTokens, isLoading: isLoadingPortfolio, currentPrices } = useDashboardData();
+  const { portfolioTokens, isLoading: isLoadingData, currentPrices, pricesLoading } = useDashboardData();
+  // Avant les premiers cours, tout le portefeuille vaudrait zéro.
+  const isLoadingPortfolio =
+    isLoadingData || (pricesLoading && Object.keys(currentPrices).length === 0);
   const { snapshots, isComputing } = usePortfolioSnapshots();
 
   // ── Valorisation des positions ────────────────────────────────

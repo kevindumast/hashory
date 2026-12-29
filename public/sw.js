@@ -2,7 +2,7 @@
 // feuilles de style n'existaient plus, et gardait leurs 404 — la page
 // s'affichait sans CSS. Le changer de nom l'efface à l'activation.
 const CACHE_NAME = "oracly-pwa-cache-v2";
-const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icons/oracly-icon.svg"];
+const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icons/hashory-icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

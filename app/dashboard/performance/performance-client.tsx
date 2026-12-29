@@ -15,6 +15,9 @@ import { cn } from "@/lib/utils";
 import { Metric, MetricGrid, Notice, SectionLabel } from "./ui";
 import { MarketMoodSection } from "./market-mood-section";
 
+const decimal = (value: number, digits: number) =>
+  value.toLocaleString("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
 const percent = (value: number, digits = 1) =>
   `${value >= 0 ? "+" : ""}${(value * 100).toLocaleString("fr-FR", {
     minimumFractionDigits: digits,
@@ -262,7 +265,7 @@ export function PerformanceClient() {
                       content={
                         <ChartTooltipContent
                           className="num"
-                          formatter={(value: number) => value.toFixed(1)}
+                          formatter={(value: number) => decimal(value, 1)}
                         />
                       }
                     />
@@ -336,7 +339,7 @@ export function PerformanceClient() {
               hint={
                 portfolioBeta === null
                   ? "Référence indisponible."
-                  : `Une baisse de 10 % de BTC vous coûte environ ${(portfolioBeta * 10).toFixed(1)} %.`
+                  : `Une baisse de 10 % de BTC vous coûte environ ${decimal(portfolioBeta * 10, 1)} %.`
               }
             />
           </MetricGrid>
@@ -464,14 +467,14 @@ export function PerformanceClient() {
               <div className="float-card grid gap-px overflow-hidden bg-line">
                 <Metric
                   label="Positions effectives"
-                  value={assetConcentration.effectiveCount.toFixed(1)}
+                  value={decimal(assetConcentration.effectiveCount, 1)}
                   hint={`Sur ${assetConcentration.weights.length} ligne${
                     assetConcentration.weights.length > 1 ? "s" : ""
                   } détenue${assetConcentration.weights.length > 1 ? "s" : ""}. Un écart marqué signale une diversification illusoire.`}
                 />
                 <Metric
                   label="Choc sur la première position"
-                  value={topAssetShock ? `−${(topAssetShock.impact * 100).toFixed(1)} %` : "—"}
+                  value={topAssetShock ? `−${decimal(topAssetShock.impact * 100, 1)} %` : "—"}
                   tone={topAssetShock && topAssetShock.impact > 0.15 ? "negative" : "neutral"}
                   hint={
                     topAssetShock
@@ -548,7 +551,7 @@ export function PerformanceClient() {
                           )}
                         </td>
                         <td className="num py-3 pr-4 text-right text-sm text-muted-foreground">
-                          {(row.weight * 100).toFixed(1)} %
+                          {decimal(row.weight * 100, 1)} %
                         </td>
                         <td
                           className={cn(
@@ -673,7 +676,7 @@ export function PerformanceClient() {
                                   : "var(--foreground)",
                             }}
                           >
-                            {rowIndex === columnIndex ? "—" : value.toFixed(2)}
+                            {rowIndex === columnIndex ? "—" : decimal(value, 2)}
                           </td>
                         ))}
                       </tr>

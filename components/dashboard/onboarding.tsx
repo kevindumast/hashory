@@ -275,14 +275,14 @@ export function OnboardingChecklist({ className }: { className?: string }) {
 
           if (step.done) {
             return (
-              <li key={step.id} className={rowClasses}>
+              <li key={step.id} className={cn(rowClasses, "min-w-0")}>
                 {content}
               </li>
             );
           }
 
           return (
-            <li key={step.id}>
+            <li key={step.id} className="min-w-0">
               {step.href ? (
                 <Link href={step.href} className={cn(rowClasses, "w-full hover:bg-muted/20")}>
                   {content}

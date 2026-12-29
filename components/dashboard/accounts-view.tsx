@@ -600,7 +600,7 @@ export function AccountsView() {
         <div
           role="tablist"
           aria-label="Affichage des comptes"
-          className="flex items-center bg-muted p-1 rounded-md h-[42px]"
+          className="flex w-fit items-center bg-muted p-1 rounded-md h-[42px]"
         >
           <button
             role="tab"
@@ -1047,7 +1047,10 @@ function MissingKeyChip({ provider }: { provider: string }) {
       className="chip chip-violet whitespace-nowrap py-0.5 text-micro hover:opacity-80"
     >
       <KeyRound className="h-3 w-3" />
-      Clé <span className="hidden sm:inline">{dataProviderLabel(provider)}</span> requise
+      {/* Un seul élément : l'écart de la pastille doublait les espaces. */}
+      <span>
+        Clé <span className="hidden sm:inline">{dataProviderLabel(provider)} </span>requise
+      </span>
     </Link>
   )
 }
@@ -1055,7 +1058,7 @@ function MissingKeyChip({ provider }: { provider: string }) {
 function StatusBadge({ status, showText }: { status: AccountStatus, showText?: boolean }) {
   if (status === 'synced') {
     return (
-      <div className="flex items-center gap-1.5 border border-positive/40 px-2 py-0.5 text-micro text-positive">
+      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-positive/10 text-positive border border-positive/20">
         <Check className="w-3.5 h-3.5" />
         {showText && <span className="text-caption font-medium">Synchronisé</span>}
       </div>
@@ -1063,7 +1066,7 @@ function StatusBadge({ status, showText }: { status: AccountStatus, showText?: b
   }
   if (status === 'syncing') {
     return (
-      <div className="flex items-center gap-1.5 border border-chart-4/40 px-2 py-0.5 text-micro text-chart-4">
+      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-chart-4/10 text-chart-4 border border-chart-4/20">
         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
         {showText && <span className="text-caption font-medium">Synchronisation…</span>}
       </div>

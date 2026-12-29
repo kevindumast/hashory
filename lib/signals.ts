@@ -122,7 +122,7 @@ export function computeSignals(input: SignalInput): Signal[] {
       id: "concentration-asset",
       severity: "warning",
       title: `${input.topAsset.key} pèse ${(input.topAsset.weight * 100).toFixed(0)} % du portefeuille`,
-      detail: `Votre portefeuille se comporte comme ${input.effectiveCount.toFixed(1)} position${plural} effective${plural}, quel que soit le nombre de lignes détenues.`,
+      detail: `Votre portefeuille se comporte comme ${input.effectiveCount.toFixed(1).replace(".", ",")} position${plural} effective${plural}, quel que soit le nombre de lignes détenues.`,
       href: "/dashboard/performance",
     });
   }
@@ -143,7 +143,7 @@ export function computeSignals(input: SignalInput): Signal[] {
       id: "correlation",
       severity: "info",
       title: "Vos positions évoluent ensemble",
-      detail: `Corrélation moyenne de ${input.averageCorrelation.toFixed(2)} : une baisse de marché les emportera toutes.`,
+      detail: `Corrélation moyenne de ${input.averageCorrelation.toFixed(2).replace(".", ",")} : une baisse de marché les emportera toutes.`,
       href: "/dashboard/performance",
     });
   }
