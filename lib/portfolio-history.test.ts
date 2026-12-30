@@ -250,6 +250,25 @@ describe("performance du portefeuille", () => {
     close(btc.costUsd, 0.999 * 50_000, 1e-6);
     // Seuls les frais réseau sont perdus.
     close(btc.realizedUsd, -0.001 * 50_000, 1e-6);
+    // Le transfert n'est pas une cession : seul le coût des frais est sorti.
+    close(btc.disposedCostUsd, 0.001 * 50_000, 1e-6);
+  });
+
+  it("garde le coût de ce qui a été vendu, même la ligne soldée", () => {
+    const operations = buildLedger({
+      ...empty,
+      deposits: [{ id: "d", account: "a", asset: "USDT", amount: 1_000, timestamp: day("2025-01-01") }],
+      trades: [
+        { id: "b", account: "a", symbol: "GRTUSDT", side: "BUY", quantity: 1_000, price: 0.2, quoteQuantity: 200, executedAt: day("2025-01-02") },
+        { id: "s", account: "a", symbol: "GRTUSDT", side: "SELL", quantity: 1_000, price: 0.27, quoteQuantity: 270, executedAt: day("2025-01-05") },
+      ],
+    });
+    const book = createPriceBook({ prices: flat("GRT", 0.2, "2025-01-01", "2025-01-10"), fx: [] });
+    const history = buildPortfolioHistory(operations, book, { todayUtc: day("2025-01-10") });
+    const grt = history.positions.find((position) => position.asset === "GRT")!;
+    close(grt.costUsd, 0);
+    close(grt.realizedUsd, 70);
+    close(grt.disposedCostUsd, 200);
   });
 
   it("garde l'historique cohérent avec les soldes du grand livre", () => {

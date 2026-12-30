@@ -66,6 +66,12 @@ export type Position = {
   costUsd: number;
   /** Résultat réalisé sur cet actif depuis le début. */
   realizedUsd: number;
+  /**
+   * Prix de revient de tout ce qui a été cédé, retiré ou payé en frais. Ajouté
+   * à `costUsd`, il donne le capital engagé sur l'actif depuis le début : la
+   * seule base à laquelle rapporter un résultat qui compte les ventes.
+   */
+  disposedCostUsd: number;
 };
 
 export type PortfolioHistory = {
@@ -125,6 +131,7 @@ export function buildPortfolioHistory(
   // l'historique est incomplet.
   const holdings = new Map<string, { account: string; asset: string; quantity: number; costUsd: number }>();
   const realized = new Map<string, number>();
+  const disposedCost = new Map<string, number>();
   const unpriced = new Set<string>();
   let implicitInflowsUsd = 0;
   let dayFlow = 0;
@@ -141,8 +148,10 @@ export function buildPortfolioHistory(
     return created;
   };
 
-  const realize = (asset: string, amount: number) => {
-    realized.set(asset, (realized.get(asset) ?? 0) + amount);
+  /** Réalise une sortie : ce qu'elle rapporte, moins ce qu'elle avait coûté. */
+  const realize = (asset: string, proceeds: number, cost: number) => {
+    realized.set(asset, (realized.get(asset) ?? 0) + proceeds - cost);
+    disposedCost.set(asset, (disposedCost.get(asset) ?? 0) + cost);
   };
 
   const credit = (account: string, asset: string, quantity: number, costUsd: number) => {
@@ -191,9 +200,9 @@ export function buildPortfolioHistory(
       const { account, given, received, fee } = operation;
       const value = exchangeValueUsd(operation, book);
       const cost = debit(account, given.asset, given.quantity, timestamp);
-      realize(given.asset, value - cost);
+      realize(given.asset, value, cost);
       credit(account, received.asset, received.quantity, value);
-      if (fee) realize(fee.asset, -debit(account, fee.asset, fee.quantity, timestamp));
+      if (fee) realize(fee.asset, 0, debit(account, fee.asset, fee.quantity, timestamp));
       return;
     }
 
@@ -207,7 +216,7 @@ export function buildPortfolioHistory(
         // Ce qui arrive emporte son coût ; les frais réseau sont une perte.
         const arrived = sent > 0 ? Math.min(1, deposit.quantity / sent) : 0;
         credit(deposit.account, deposit.asset, deposit.quantity, cost * arrived);
-        realize(withdrawal.asset, -cost * (1 - arrived));
+        realize(withdrawal.asset, 0, cost * (1 - arrived));
         settled.add(withdrawal.id);
         settled.add(deposit.id);
         return;
@@ -226,9 +235,9 @@ export function buildPortfolioHistory(
     // son coût est réalisé. Les frais du retrait sont une perte.
     const value = marketValue(operation.asset, operation.quantity, timestamp);
     const cost = debit(operation.account, operation.asset, operation.quantity, timestamp);
-    realize(operation.asset, value - cost);
+    realize(operation.asset, value, cost);
     if (operation.fee > 0) {
-      realize(operation.asset, -debit(operation.account, operation.asset, operation.fee, timestamp));
+      realize(operation.asset, 0, debit(operation.account, operation.asset, operation.fee, timestamp));
     }
     dayFlow -= value;
   };
@@ -289,7 +298,7 @@ export function buildPortfolioHistory(
   const positionOf = (asset: string) => {
     const existing = byAsset.get(asset);
     if (existing) return existing;
-    const created = { asset, quantity: 0, costUsd: 0, realizedUsd: 0 };
+    const created = { asset, quantity: 0, costUsd: 0, realizedUsd: 0, disposedCostUsd: 0 };
     byAsset.set(asset, created);
     return created;
   };
@@ -299,6 +308,7 @@ export function buildPortfolioHistory(
     position.costUsd += holding.costUsd;
   }
   for (const [asset, amount] of realized) positionOf(asset).realizedUsd += amount;
+  for (const [asset, cost] of disposedCost) positionOf(asset).disposedCostUsd += cost;
 
   return {
     points,

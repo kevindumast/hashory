@@ -24,6 +24,12 @@ const percent = (value: number, digits = 1) =>
     maximumFractionDigits: digits,
   })} %`;
 
+/** Part arrondie à l'unité, sans « -0 % ». */
+const signedShare = (value: number) => {
+  const rounded = Math.round(value * 100);
+  return rounded === 0 ? "0 %" : `${rounded > 0 ? "+" : ""}${rounded.toLocaleString("fr-FR")} %`;
+};
+
 const ratio = (value: number) =>
   value.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -102,6 +108,10 @@ export function PerformanceClient() {
     martin,
     totalValueUsd,
   } = analytics;
+
+  // Toutes les lignes qui comptent : couper aux douze premières, triées du
+  // meilleur au pire résultat, cachait les plus grosses pertes.
+  const attributionRows = attribution.rows.filter((row) => Math.abs(row.pnlUsd) >= 0.5 || row.weight >= 0.001);
   const usdCompact = new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "USD",
@@ -503,12 +513,13 @@ export function PerformanceClient() {
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
             L&apos;intérêt n&apos;est pas le classement des gains, c&apos;est l&apos;écart entre le
             poids d&apos;une ligne et sa contribution. Une position à 5 % du portefeuille qui
-            produit 60 % du résultat ne dit pas la même chose que l&apos;inverse.
+            produit 60 % du résultat ne dit pas la même chose que l&apos;inverse. Le rendement
+            propre rapporte le résultat, ventes comprises, à tout ce que la ligne a coûté.
           </p>
         </Reveal>
 
         <Reveal delay={120}>
-          {attribution.rows.length === 0 ? (
+          {attributionRows.length === 0 ? (
             <Notice>Aucune position valorisée pour le moment.</Notice>
           ) : (
             <div className="float-card overflow-x-auto">
@@ -533,10 +544,12 @@ export function PerformanceClient() {
                   </tr>
                 </thead>
                 <tbody>
-                  {attribution.rows.slice(0, 12).map((row) => {
+                  {attributionRows.map((row) => {
                     // Une ligne dont la part de résultat dépasse nettement le
-                    // poids porte le portefeuille — ou le plombe.
-                    const isDriver = Math.abs(row.shareOfResult) > row.weight * 1.5;
+                    // poids porte le portefeuille — ou le plombe. Sous 5 % du
+                    // résultat, elle ne fait ni l'un ni l'autre.
+                    const share = Math.abs(row.shareOfResult);
+                    const isDriver = share >= 0.05 && share > row.weight * 1.5;
                     return (
                       <tr
                         key={row.key}
@@ -556,10 +569,14 @@ export function PerformanceClient() {
                         <td
                           className={cn(
                             "num hidden py-3 pr-4 text-right text-sm sm:table-cell",
-                            row.ownReturn >= 0 ? "text-positive" : "text-negative"
+                            row.ownReturn === null
+                              ? "text-muted-foreground"
+                              : row.ownReturn >= 0
+                                ? "text-positive"
+                                : "text-negative"
                           )}
                         >
-                          {percent(row.ownReturn)}
+                          {row.ownReturn === null ? "—" : percent(row.ownReturn)}
                         </td>
                         <td
                           className={cn(
@@ -574,7 +591,7 @@ export function PerformanceClient() {
                           })}
                         </td>
                         <td className="num py-3 pr-5 text-right text-sm text-foreground">
-                          {(row.shareOfResult * 100).toFixed(0)} %
+                          {signedShare(row.shareOfResult)}
                         </td>
                       </tr>
                     );

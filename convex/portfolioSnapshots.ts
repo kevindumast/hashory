@@ -29,8 +29,9 @@ import {
  * 8 — détail des opérations derrière les avertissements fiscaux.
  * 9 — frais Bitcoin comptés une fois, échanges via un service, faux jetons écartés.
  * 10 — swaps vers un jeton sans cours : prix déduit de l'échange.
+ * 12 — coût des quantités cédées, pour le rendement de chaque actif.
  */
-const ENGINE_VERSION = 11;
+const ENGINE_VERSION = 12;
 
 /** Périmètre du portefeuille entier. */
 export const ALL_SCOPE = "all";
@@ -87,6 +88,7 @@ export const listPositions = query({
       quantity: row.quantity,
       costUsd: row.costUsd,
       realizedUsd: row.realizedUsd,
+      disposedCostUsd: row.disposedCostUsd ?? null,
       costEur: row.costEur ?? null,
       realizedEur: row.realizedEur ?? null,
     });
@@ -186,16 +188,17 @@ const positionFields = {
   quantity: v.number(),
   costUsd: v.number(),
   realizedUsd: v.number(),
+  disposedCostUsd: v.number(),
   costEur: v.number(),
   realizedEur: v.number(),
 };
 const positionRow = v.object(positionFields);
 
-type PositionRow = { asset: string; quantity: number; costUsd: number; realizedUsd: number; costEur: number; realizedEur: number };
+type PositionRow = { asset: string; quantity: number; costUsd: number; realizedUsd: number; disposedCostUsd: number; costEur: number; realizedEur: number };
 
 /** Réunit les positions en dollars et en euros d'un même périmètre. */
 function mergePositions(
-  usd: { asset: string; quantity: number; costUsd: number; realizedUsd: number }[],
+  usd: { asset: string; quantity: number; costUsd: number; realizedUsd: number; disposedCostUsd: number }[],
   eur: { asset: string; costUsd: number; realizedUsd: number }[]
 ): PositionRow[] {
   const inEur = new Map(eur.map((position) => [position.asset, position]));

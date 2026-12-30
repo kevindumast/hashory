@@ -365,8 +365,8 @@ describe("attribution de performance", () => {
   it("confronte le poids d'une ligne à sa contribution", () => {
     // ALT pèse peu mais a produit l'essentiel du résultat.
     const report = attribution([
-      { key: "BTC", costBasisUsd: 9000, valueUsd: 9500, realizedPnlUsd: 0 },
-      { key: "ALT", costBasisUsd: 1000, valueUsd: 4000, realizedPnlUsd: 0 },
+      { key: "BTC", costBasisUsd: 9000, valueUsd: 9500, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "ALT", costBasisUsd: 1000, valueUsd: 4000, realizedPnlUsd: 0, disposedCostUsd: 0 },
     ]);
 
     const alt = report.rows.find((row) => row.key === "ALT")!;
@@ -377,24 +377,51 @@ describe("attribution de performance", () => {
     close(alt.weight, 4000 / 13500, 1e-9);
     close(alt.shareOfResult, 3000 / 3500, 1e-9);
     assert.ok(alt.shareOfResult > alt.weight * 2, "contribution très supérieure au poids");
-    close(alt.ownReturn, 3, 1e-9);
-    close(btc.ownReturn, 500 / 9000, 1e-9);
+    close(alt.ownReturn!, 3, 1e-9);
+    close(btc.ownReturn!, 500 / 9000, 1e-9);
   });
 
   it("intègre le résultat déjà encaissé", () => {
     const report = attribution([
-      { key: "SOL", costBasisUsd: 1000, valueUsd: 1200, realizedPnlUsd: 800 },
+      { key: "SOL", costBasisUsd: 1000, valueUsd: 1200, realizedPnlUsd: 800, disposedCostUsd: 0 },
     ]);
     // 200 de latent plus 800 de réalisé.
     close(report.rows[0].pnlUsd, 1000, 1e-9);
     close(report.rows[0].contribution, 1, 1e-9);
   });
 
+  it("rapporte le rendement à tout le capital engagé, pas aux miettes restantes", () => {
+    const report = attribution([
+      // GRT : tout vendu avec 70 $ de gain, il reste une poussière.
+      { key: "GRT", costBasisUsd: 8e-8, valueUsd: 4e-9, realizedPnlUsd: 70, disposedCostUsd: 280 },
+      { key: "USDC", costBasisUsd: 0.34, valueUsd: 0.34, realizedPnlUsd: -60, disposedCostUsd: 3000 },
+    ]);
+    close(report.rows[0].ownReturn!, 0.25, 1e-6);
+    assert.ok(report.rows[1].ownReturn! > -0.03);
+  });
+
+  it("n'invente pas de rendement sans capital engagé connu", () => {
+    const report = attribution([
+      { key: "OFFERT", costBasisUsd: 0, valueUsd: 0.2, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "INCONNU", costBasisUsd: 100, valueUsd: 120, realizedPnlUsd: 0, disposedCostUsd: null },
+    ]);
+    assert.deepEqual(report.rows.map((row) => row.ownReturn), [null, null]);
+  });
+
+  it("garde une part positive à un gain quand le portefeuille perd", () => {
+    const report = attribution([
+      { key: "GAIN", costBasisUsd: 100, valueUsd: 200, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "PERTE", costBasisUsd: 1000, valueUsd: 500, realizedPnlUsd: 0, disposedCostUsd: 0 },
+    ]);
+    close(report.rows[0].shareOfResult, 0.25, 1e-9);
+    close(report.rows[1].shareOfResult, -1.25, 1e-9);
+  });
+
   it("classe les gagnants avant les perdants", () => {
     const report = attribution([
-      { key: "PERDANT", costBasisUsd: 1000, valueUsd: 400, realizedPnlUsd: 0 },
-      { key: "GAGNANT", costBasisUsd: 1000, valueUsd: 2500, realizedPnlUsd: 0 },
-      { key: "NEUTRE", costBasisUsd: 1000, valueUsd: 1000, realizedPnlUsd: 0 },
+      { key: "PERDANT", costBasisUsd: 1000, valueUsd: 400, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "GAGNANT", costBasisUsd: 1000, valueUsd: 2500, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "NEUTRE", costBasisUsd: 1000, valueUsd: 1000, realizedPnlUsd: 0, disposedCostUsd: 0 },
     ]);
     assert.deepEqual(
       report.rows.map((row) => row.key),
@@ -407,8 +434,8 @@ describe("attribution de performance", () => {
   it("n'attribue aucune part quand les gains annulent les pertes", () => {
     // Résultat total nul : un ratio y serait explosif et dénué de sens.
     const report = attribution([
-      { key: "A", costBasisUsd: 1000, valueUsd: 1500, realizedPnlUsd: 0 },
-      { key: "B", costBasisUsd: 1000, valueUsd: 500, realizedPnlUsd: 0 },
+      { key: "A", costBasisUsd: 1000, valueUsd: 1500, realizedPnlUsd: 0, disposedCostUsd: 0 },
+      { key: "B", costBasisUsd: 1000, valueUsd: 500, realizedPnlUsd: 0, disposedCostUsd: 0 },
     ]);
     close(report.totalPnlUsd, 0, 1e-9);
     assert.equal(report.rows[0].shareOfResult, 0);

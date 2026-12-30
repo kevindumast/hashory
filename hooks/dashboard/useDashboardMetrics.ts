@@ -251,6 +251,8 @@ export type PortfolioToken = {
   avgCostBasis: number;
   /** PnL réalisé calculé avec AVCO */
   realizedPnlAvco: number;
+  /** Prix de revient des quantités déjà cédées, si le grand livre l'a calculé. */
+  disposedCostUsd: number | null;
   /** Prix de revient moyen en euros historiques, si le grand livre l'a calculé. */
   avgCostBasisEur: number | null;
   /** Résultat réalisé en euros historiques, si le grand livre l'a calculé. */
@@ -1009,6 +1011,7 @@ export function useDashboardMetrics(refreshToken: number) {
               : 0
             : null;
         const realizedPnlEur = ledgerPosition?.realizedEur ?? null;
+        const disposedCostUsd = ledgerPosition?.disposedCostUsd ?? null;
 
         const averageBuyPrice =
           entry.buyQuantity > 0 ? entry.buyValueUsd / entry.buyQuantity : undefined;
@@ -1062,6 +1065,7 @@ export function useDashboardMetrics(refreshToken: number) {
           realizedPnlAvco,
           avgCostBasisEur,
           realizedPnlEur,
+          disposedCostUsd,
           averageBuyPrice,
           averageSellPrice,
           lastActivityAt: entry.lastActivityAt,

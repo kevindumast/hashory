@@ -164,6 +164,7 @@ export function usePortfolioAnalytics(windowId: AnalysisWindowId = "all"): Portf
         valueUsd: token.currentQuantity * (currentPrices[token.symbol] ?? 0),
         costBasisUsd: token.currentQuantity * token.avgCostBasis,
         realizedPnlUsd: token.realizedPnlAvco,
+        disposedCostUsd: token.disposedCostUsd,
         bySource: token.quantityBySource,
       }))
       .filter((holding) => holding.valueUsd > 0);
@@ -237,6 +238,7 @@ export function usePortfolioAnalytics(windowId: AnalysisWindowId = "all"): Portf
           costBasisUsd: holding.costBasisUsd,
           valueUsd: holding.valueUsd,
           realizedPnlUsd: holding.realizedPnlUsd,
+          disposedCostUsd: holding.disposedCostUsd,
         }))
       ),
       assetConcentration,
