@@ -292,6 +292,8 @@ export default defineSchema({
     costUsd: v.number(),
     /** Résultat réalisé cumulé, en dollars. */
     realizedUsd: v.number(),
+    /** Prix de revient des quantités cédées depuis le début, en dollars. */
+    disposedCostUsd: v.optional(v.number()),
     /**
      * Les mêmes, en euros : chaque opération au change de son jour. Un achat
      * payé 30 € coûte 30 €, pas des dollars reconvertis au change du jour.

@@ -493,7 +493,12 @@ export type PositionResult = {
   valueUsd: number;
   /** Résultat déjà encaissé sur cette ligne. */
   realizedPnlUsd: number;
+  /** Prix de revient des quantités déjà cédées ; `null` s'il est inconnu. */
+  disposedCostUsd: number | null;
 };
+
+/** En deçà d'un dollar engagé, un rendement n'a pas de sens. */
+const MIN_ENGAGED_USD = 1;
 
 export type AttributionRow = {
   key: string;
@@ -506,10 +511,18 @@ export type AttributionRow = {
    * ajouté à la performance d'ensemble.
    */
   contribution: number;
-  /** Part du résultat total imputable à cette ligne, positive ou négative. */
+  /**
+   * Part de la ligne dans l'ampleur du résultat total. Son signe suit celui de
+   * la ligne : un gain reste positif même quand le portefeuille perd.
+   */
   shareOfResult: number;
-  /** Rendement propre de la ligne, rapporté à son propre prix de revient. */
-  ownReturn: number;
+  /**
+   * Rendement propre de la ligne : son résultat, ventes comprises, rapporté à
+   * tout ce qu'elle a coûté depuis le début. Rapporté au seul coût de ce qui
+   * reste, il explosait sur une ligne presque soldée (+85 857 260 519 %).
+   * `null` quand le capital engagé est inconnu ou inférieur à un dollar.
+   */
+  ownReturn: number | null;
 };
 
 export type AttributionReport = {
@@ -538,6 +551,12 @@ export function attribution(positions: PositionResult[]): AttributionReport {
 
   const totalPnlUsd = withPnl.reduce((sum, item) => sum + item.pnlUsd, 0);
 
+  const ownReturn = (entry: PositionResult, pnlUsd: number): number | null => {
+    if (entry.disposedCostUsd === null) return null;
+    const engaged = Math.max(0, entry.costBasisUsd) + Math.max(0, entry.disposedCostUsd);
+    return engaged >= MIN_ENGAGED_USD ? pnlUsd / engaged : null;
+  };
+
   const rows = withPnl
     .map(({ entry, pnlUsd }) => ({
       key: entry.key,
@@ -546,8 +565,8 @@ export function attribution(positions: PositionResult[]): AttributionReport {
       contribution: totalCostBasisUsd > 0 ? pnlUsd / totalCostBasisUsd : 0,
       // Le signe se perd si l'on rapporte à un total proche de zéro : on
       // préfère alors n'attribuer aucune part plutôt qu'un ratio explosif.
-      shareOfResult: Math.abs(totalPnlUsd) > 1e-9 ? pnlUsd / totalPnlUsd : 0,
-      ownReturn: entry.costBasisUsd > 0 ? pnlUsd / entry.costBasisUsd : 0,
+      shareOfResult: Math.abs(totalPnlUsd) > 1e-9 ? pnlUsd / Math.abs(totalPnlUsd) : 0,
+      ownReturn: ownReturn(entry, pnlUsd),
     }))
     .sort((a, b) => b.pnlUsd - a.pnlUsd);
 
